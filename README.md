@@ -1,3 +1,7 @@
+# Versi uji 2.0
+
+Ikuti [panduan aktivasi admin](PANDUAN.md). Gunakan server/Code.gs lengkap untuk 2.0. Bagian di bawah merupakan riwayat versi pengurus.
+
 # Absensi Fathul Qorib 1.2
 
 Aplikasi Android 6+ untuk membuka laporan Apps Script. Sambungan /exec menyimpan URL di HP. Pilih Bawaan lalu Simpan untuk memulihkan alamat awal. Menu Ikon mengganti ikon layar utama antara Hadir, Kitab, dan Kalender.

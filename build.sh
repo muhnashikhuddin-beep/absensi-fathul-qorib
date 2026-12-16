@@ -7,7 +7,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work"/{classes,src,dex} out
 "$tools/aapt2" compile --dir res -o "$work/res.zip"
 "$tools/aapt2" link -A assets -I "$android" --java "$work/src" --manifest AndroidManifest.xml -o "$work/base.apk" "$work/res.zip"
-javac -encoding UTF-8 --release 8 -classpath "$android" -d "$work/classes" MainActivity.java $(find "$work/src" -name R.java)
+javac -encoding UTF-8 --release 8 -classpath "$android" -d "$work/classes" MainActivity.java AdminActivity.java $(find "$work/src" -name R.java)
 jar cf "$work/code.jar" -C "$work/classes" .
 "$tools/d8" --min-api 23 --lib "$android" --output "$work/dex" "$work/code.jar"
 zip -q -j "$work/base.apk" "$work/dex/classes.dex"
@@ -23,7 +23,7 @@ else
   keytool -genkeypair -keystore "$work/fq.p12" -storetype PKCS12 -storepass:env FQ_PASSWORD -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Absensi FQ Test"
   type=Uji
 fi
-apk="out/Absensi-FQ-1.2-$type.apk"
+apk="out/Absensi-FQ-2.0-$type.apk"
 "$tools/apksigner" sign --ks "$work/fq.p12" --ks-key-alias "$FQ_ALIAS" --ks-pass env:FQ_PASSWORD --key-pass env:FQ_PASSWORD --out "$apk" "$work/aligned.apk"
 "$tools/apksigner" verify --verbose "$apk"
 "$tools/zipalign" -c 4 "$apk"

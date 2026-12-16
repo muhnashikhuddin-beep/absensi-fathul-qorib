@@ -57,10 +57,10 @@ public class MainActivity extends Activity {
   runOnUiThread(()->{
    if(isFinishing()||isDestroyed())return;
    new AlertDialog.Builder(this).setTitle("Pengaturan")
-    .setItems(new String[]{"Sambungan data","Ikon aplikasi","Salin ringkasan"},(dialog,index)->{
+    .setItems(new String[]{"Sambungan data","Ikon aplikasi","Salin ringkasan","Masuk sebagai Admin"},(dialog,index)->{
       if(index==0)connect();
       else if(index==1)icons();
-      else web.evaluateJavascript("copyDesignSummary()",null);
+      else if(index==2)web.evaluateJavascript("copyDesignSummary()",null);else startActivity(new Intent(this,AdminActivity.class));
     }).setNegativeButton("Tutup",null).show();
   });
  }

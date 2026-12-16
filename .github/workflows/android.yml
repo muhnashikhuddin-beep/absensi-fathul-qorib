@@ -1,7 +1,7 @@
 name: Build Absensi FQ
 on:
   push:
-    branches: [main]
+    branches: [main, uji-admin-2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,6 @@ jobs:
         run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Absensi-FQ-1.2-${{ github.run_number }}
+          name: Absensi-FQ-2.0-${{ github.run_number }}
           path: out/Absensi-FQ-*.apk
           if-no-files-found: error
