@@ -1,0 +1,33 @@
+name: Build Absensi FQ
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;35.0.0"
+      - name: Buat dan verifikasi APK
+        env:
+          FQ_KEYSTORE: ${{ secrets.FQ_KEYSTORE }}
+          FQ_PASSWORD: ${{ secrets.FQ_PASSWORD }}
+          FQ_ALIAS: ${{ secrets.FQ_ALIAS }}
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Absensi-FQ-1.1-${{ github.run_number }}
+          path: out/Absensi-FQ-*.apk
+          if-no-files-found: error
