@@ -573,7 +573,7 @@ function fqAdmin_(p){
   const rev=props.getProperty('FQ_EDIT_REV')||'';
   if(!props.getProperty('FQ_PRIVATE_SHEET'))return fqJson_({error:'Pemilik perlu menjalankan siapkanAdminHP.'});
   if(op==='load'&&!rev)return fqJson_({ok:true,rev,state:null,role});
-  if(op!=='load'&&p.rev!==rev)return fqJson_({error:'Versi pusat berubah. Unduh backup Anda, lalu buka ulang data pusat.'});
+  if(op!=='load'&&op!=='save'&&p.rev!==rev)return fqJson_({error:'Versi pusat berubah. Unduh backup Anda, lalu buka ulang data pusat.'});
   if(op==='publish'){
    if(role==='Operator')return fqJson_({error:'Operator tidak dapat menerbitkan laporan.'});
    const batch=JSON.parse(p.payload);
@@ -595,11 +595,8 @@ function fqAdmin_(p){
   if(op!=='save'||!p.payload||p.payload.length>14000000)throw Error();
   const body=JSON.parse(p.payload);
   if(body.version!==1||!Array.isArray(body.master)||!body.months||!body.settings)throw Error();
-  const packed=packText_(p.payload),next=slot==='FQ_A'?'FQ_B':'FQ_A',chunks=packed.match(/.{1,30000}/g).map(x=>['x:'+x]);
-  const sheet=ss.getSheetByName(next)||ss.insertSheet(next);
-  sheet.clearContents();sheet.getRange(1,1,chunks.length,1).setValues(chunks);SpreadsheetApp.flush();
-  const revision=next+'.'+hashFq_(packed)+'.'+randomFq_().slice(0,10);
-  props.setProperty('FQ_EDIT_REV',revision);return fqJson_({ok:true,rev:revision});
+  if(!body.master.length&&!Object.keys(body.months).length)return fqJson_({error:'Data kosong tidak dapat disimpan.'});
+  return fqJson_(fqEnqueue_(ss,props,email,p.rev,p.payload));
  }catch(e){return fqJson_({error:'Periksa kode, sesi admin, izin dan konfigurasi database pusat.'})}
  finally{if(lock.hasLock())lock.releaseLock()}
 }
@@ -622,4 +619,143 @@ function siapkanAdminHP(){
   }
   console.log('Database kerja dan tab Admin siap. Jangan bagikan spreadsheet database.');
  }finally{lock.releaseLock()}
+}
+
+// Antrian disimpan hanya di database privat. Semua operasi memakai ScriptLock.
+const FQ_COLUMNS_ = ['ID kiriman','Waktu masuk','Admin','Status','Versi asal','Versi hasil','Jumlah bagian','Integritas'];
+function fqQueue_(db){
+ let q=db.getSheetByName('Antrian');
+ if(!q)q=db.insertSheet('Antrian');
+ const head=q.getRange(1,1,1,8);
+ if(!q.getLastRow()){
+  head.setValues([FQ_COLUMNS_]).setBackground('#154d3e').setFontColor('#ffffff').setFontWeight('bold');
+  q.setFrozenRows(1);
+  q.setColumnWidths(1,8,155);
+  q.setColumnWidth(3,225);
+  q.getRange('B:B').setNumberFormat('dd/MM/yyyy HH:mm:ss');
+ }else if(JSON.stringify(head.getValues()[0])!==JSON.stringify(FQ_COLUMNS_))throw Error('Header Antrian berubah');
+ return q;
+}
+function siapkanAntrian(){
+ const p=adminUji_(),lock=LockService.getScriptLock();
+ lock.waitLock(15000);
+ try{
+  const id=p.getProperty('FQ_PRIVATE_SHEET');
+  if(!id||id===p.getProperty('SHEET_ID'))throw Error('Periksa database kerja admin.');
+  const q=fqQueue_(SpreadsheetApp.openById(id));
+  const view=fqMonitor_(p),last=q.getLastRow();
+  if(last>1){
+   const row=q.getRange(last,1,1,8).getValues()[0];
+   if(row[3]==='Menunggu')fqApply_(q.getParent(),q,last,row,p);
+   const rows=q.getRange(2,1,last-1,4).getValues().map((r,i)=>fqStatusRow_(i+2,r[1],r[3]));
+   if(last>view.getMaxRows())view.insertRowsAfter(view.getMaxRows(),last-view.getMaxRows());
+   view.getRange(2,1,rows.length,4).setValues(rows);
+  }
+  SpreadsheetApp.flush();
+ }finally{lock.releaseLock()}
+}
+function fqQueueBody_(q,n,row){
+ const size=row[6];
+ if(!Number.isInteger(size)||size<1||size>1000)throw Error('Ukuran kiriman tidak sah');
+ const data=q.getRange(n,9,1,size).getValues()[0].map(x=>x.slice(2)).join('');
+ if(hashFq_(data)!==row[7])throw Error('Kiriman rusak');
+ return data;
+}
+function fqApply_(db,q,n,row,p){
+ const rev=p.getProperty('FQ_EDIT_REV')||'';
+ const target=row[5];
+ if(rev!==target){
+  if(row[4]!==rev||!fqRole_(row[2].slice(2))){
+   q.getRange(n,4).setValue('Bentrok');
+   SpreadsheetApp.flush();
+   return;
+  }
+  const packed=fqQueueBody_(q,n,row);
+  const slot=rev.split('.')[0]==='FQ_A'?'FQ_B':'FQ_A';
+  if(target!==slot+'.'+row[7]+'.'+row[0].slice(2,12))throw Error('Versi tidak sah');
+  const sheet=db.getSheetByName(slot)||db.insertSheet(slot);
+  const chunks=packed.match(/.{1,30000}/g).map(x=>['x:'+x]);
+  sheet.clearContents();
+  sheet.getRange(1,1,chunks.length,1).setValues(chunks);
+  SpreadsheetApp.flush();
+  p.setProperty('FQ_EDIT_REV',target);
+ }
+ q.getRange(n,4).setValue('Selesai');
+ SpreadsheetApp.flush();
+ q.getRange(n,9,1,row[6]).clearContent();
+ SpreadsheetApp.flush();
+}
+// Tidak menambah baris baru sebelum kiriman terakhir selesai atau ditandai bentrok.
+function fqEnqueue_(db,p,email,base,payload){
+ if(typeof base!=='string'||(base&&!/^FQ_[AB]\.[\w=-]{40,50}\.[\w-]{10}$/.test(base)))throw Error();
+ const q=fqQueue_(db),last=q.getLastRow();
+ if(last>1){
+  const prev=q.getRange(last,1,1,8).getValues()[0];
+  if(prev[3]==='Menunggu'){
+   fqApply_(db,q,last,prev,p);
+   fqShowStatus_(q,last,p);
+  }
+ }
+ const id='q:'+hashFq_(JSON.stringify([email,base,hashFq_(payload)]));
+ let n=last+1;
+ if(last>1){
+  const found=q.getRange(2,1,last-1,1).createTextFinder(id).matchEntireCell(true).matchCase(true).findNext();
+  if(found)n=found.getRow();
+ }
+ if(n>last){
+  const packed=packText_(payload),digest=hashFq_(packed);
+  const chunks=packed.match(/.{1,30000}/g).map(x=>'x:'+x);
+  if(chunks.length>1000)throw Error();
+  const target=(base.startsWith('FQ_A.')?'FQ_B':'FQ_A')+'.'+digest+'.'+id.slice(2,12);
+  const row=[id,new Date(),'@ '+email,'Menunggu',base,target,chunks.length,digest];
+  const cols=q.getMaxColumns();
+  if(cols<8+chunks.length)q.insertColumnsAfter(cols,8+chunks.length-cols);
+  if(n>q.getMaxRows())q.insertRowsAfter(n-1,100);
+  q.getRange(n,1,1,8+chunks.length).setValues([row.concat(chunks)]);
+  SpreadsheetApp.flush();
+  fqApply_(db,q,n,row,p);
+ }
+ fqShowStatus_(q,n,p);
+ const entry=q.getRange(n,4,1,3).getValues()[0];
+ if(entry[0]==='Selesai'&&entry[2]===p.getProperty('FQ_EDIT_REV'))return {ok:true,rev:entry[2],queue:n};
+ return {error:entry[0]==='Bentrok'?'Antrian #'+n+' bentrok. Kiriman disimpan terpisah. Cadangkan draf dan periksa versi pusat.':'Antrian #'+n+' sudah diproses. Muat ulang versi pusat.'};
+}
+// Dari editor terikat, isi properti FQ_BARIS_BENTROK dengan nomor baris yang akan diperiksa.
+function eksporBentrok(){
+ const p=adminUji_(),n=Number(p.getProperty('FQ_BARIS_BENTROK'));
+ if(!Number.isInteger(n)||n<2)throw Error('Isi FQ_BARIS_BENTROK.');
+ const q=SpreadsheetApp.openById(p.getProperty('FQ_PRIVATE_SHEET')).getSheetByName('Antrian');
+ const row=q.getRange(n,1,1,8).getValues()[0];
+ if(row[3]!=='Bentrok')throw Error('Pilih baris Bentrok.');
+ const data=unpackText_(fqQueueBody_(q,n,row));
+ const html=HtmlService.createHtmlOutput('<a download="FQ-Bentrok-'+n+'.json" href="data:application/json;base64,'+Utilities.base64Encode(data,Utilities.Charset.UTF_8)+'">Unduh salinan untuk diperiksa</a>');
+ SpreadsheetApp.getUi().showModalDialog(html,'Antrian #'+n);
+}
+
+function fqStatusRow_(n,date,status){
+ if(!['Menunggu','Bentrok','Selesai'].includes(status))throw Error();
+ return [n,Utilities.formatDate(date,'Asia/Jakarta','dd/MM/yyyy HH:mm:ss'),status,
+ status==='Bentrok'?'Periksa salinan privat sebelum menggabungkan perubahan':status==='Selesai'?'Tersimpan di pusat':'Menunggu proses'];
+}
+function fqMonitor_(p){
+ const ss=SpreadsheetApp.openById(p.getProperty('SHEET_ID'));
+ const h=['No. antrean','Waktu masuk (WIB)','Status','Tindak lanjut'];
+ const v=ss.getSheetByName('Antrian')||ss.insertSheet('Antrian');
+ const head=v.getRange(1,1,1,4);
+ if(!v.getLastRow()){
+  head.setValues([h]).setBackground('#154d3e').setFontColor('#ffffff').setFontWeight('bold');
+  v.setFrozenRows(1);
+  [130,195,130,430].forEach((w,i)=>v.setColumnWidth(i+1,w));
+  v.setRowHeight(1,34);
+ }else if(JSON.stringify(head.getValues()[0])!==JSON.stringify(h))throw Error('Periksa header Antrian');
+ return v;
+}
+
+function fqShowStatus_(q,n,p){
+ try{
+  const view=fqMonitor_(p),row=q.getRange(n,1,1,4).getValues()[0];
+  if(n>view.getMaxRows())view.insertRowsAfter(view.getMaxRows(),n-view.getMaxRows());
+  view.getRange(n,1,1,4).setValues([fqStatusRow_(n,row[1],row[3])]);
+  SpreadsheetApp.flush();
+ }catch(e){console.warn('Perbarui tampilan melalui siapkanAntrian.')}
 }
