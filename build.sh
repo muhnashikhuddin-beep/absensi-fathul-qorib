@@ -23,7 +23,7 @@ else
   keytool -genkeypair -keystore "$work/fq.p12" -storetype PKCS12 -storepass:env FQ_PASSWORD -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Absensi FQ Test"
   type=Uji
 fi
-apk="out/Absensi-FQ-2.0-$type.apk"
+apk="out/Absensi-FQ-2.0.1-$type.apk"
 "$tools/apksigner" sign --ks "$work/fq.p12" --ks-key-alias "$FQ_ALIAS" --ks-pass env:FQ_PASSWORD --key-pass env:FQ_PASSWORD --out "$apk" "$work/aligned.apk"
 "$tools/apksigner" verify --verbose "$apk"
 "$tools/zipalign" -c 4 "$apk"

@@ -60,7 +60,10 @@ public class MainActivity extends Activity {
     .setItems(new String[]{"Sambungan data","Ikon aplikasi","Salin ringkasan","Masuk sebagai Admin"},(dialog,index)->{
       if(index==0)connect();
       else if(index==1)icons();
-      else if(index==2)web.evaluateJavascript("copyDesignSummary()",null);else startActivity(new Intent(this,AdminActivity.class));
+      else if(index==2)web.evaluateJavascript("copyDesignSummary()",null);else {
+       startActivityForResult(new Intent(this,AdminActivity.class),71);
+       releaseViewer();
+      }
     }).setNegativeButton("Tutup",null).show();
   });
  }
@@ -109,12 +112,30 @@ public class MainActivity extends Activity {
  }
  public void onCreate(Bundle state){
   super.onCreate(state);getWindow().setStatusBarColor(0xff07554f);
+  showViewer();
+ }
+ void releaseViewer(){
+  WebView old=web;web=null;
+  if(old!=null){
+   if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);
+   old.destroy();
+  }
+ }
+ protected void onActivityResult(int req,int result,Intent data){
+  super.onActivityResult(req,result,data);
+  if(req==71&&web==null&&!isFinishing())showViewer();
+ }
+ void showViewer(){
   web=new WebView(this);setContentView(web);
   WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);
   settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);
   settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
   web.addJavascriptInterface(this,"AndroidFQ");
   web.setWebViewClient(new WebViewClient(){
+   public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
+    if(v==web){releaseViewer();Button retry=new Button(MainActivity.this);retry.setText("Buka kembali laporan");retry.setOnClickListener(x->showViewer());setContentView(retry);}
+    return true;
+   }
    public boolean shouldOverrideUrlLoading(WebView v,String s){return true;}
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
    public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
@@ -129,9 +150,10 @@ public class MainActivity extends Activity {
   web.loadUrl(ORIGIN+"/index.html");
  }
  public void onBackPressed(){
+  if(web==null){finish();return;}
   web.evaluateJavascript("typeof fqHandleBack==='function' && fqHandleBack()",result->{
    if(!"true".equals(result))finish();
   });
  }
- public void onDestroy(){web.removeJavascriptInterface("AndroidFQ");web.destroy();super.onDestroy();}
+ public void onDestroy(){releaseViewer();super.onDestroy();}
 }
