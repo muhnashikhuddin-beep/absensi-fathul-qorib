@@ -140,7 +140,7 @@ public class AdminActivity extends Activity {
     if(isDestroyed()||isFinishing()||closing)return;
     if(op.equals("addAdmin")){
      String message=r.optBoolean("added")?data+" sudah aktif sebagai Admin. Silakan masuk dengan Google di APK.":
-       r.optString("error","Admin belum ditambahkan. Perbarui deployment Code.gs ke 2.1.1.");
+       r.optString("error","Admin belum ditambahkan. Perbarui deployment Code.gs ke 2.2.0.");
      new AlertDialog.Builder(this).setTitle(r.optBoolean("added")?"Admin ditambahkan":"Periksa penambahan admin")
       .setMessage(message).setPositiveButton("Tutup",null).show();
      return;
@@ -191,7 +191,7 @@ public class AdminActivity extends Activity {
    try{return readPrivate(draftName);}catch(FileNotFoundException ex){return "";}catch(Exception ex){return "invalid";}
   }
   @JavascriptInterface public boolean storeDraft(String data){
-   if(closing||token.isEmpty()||data==null||data.length()>14500000)return false;
+   if(closing||token.isEmpty()||data==null||data.length()>29500000)return false;
    if(data.isEmpty()){file(draftName).delete();return true;}
    return writePrivate(draftName,data);
   }
@@ -199,7 +199,7 @@ public class AdminActivity extends Activity {
    runOnUiThread(()->{if(!closing){closing=true;file("session").delete();recreate();}});
   }
   @JavascriptInterface public void call(String op,String rev,String data,int id){
-   if(!token.isEmpty()&&!closing&&op.matches("save|publish")&&data.length()<=14000000)request(op,rev,data,id);
+   if(!token.isEmpty()&&!closing&&op.matches("save|publish|check")&&data.length()<=14000000)request(op,rev,data,id);
    else runOnUiThread(()->notice("Data terlalu besar atau sesi berakhir."));
   }
   @JavascriptInterface public void leave(){runOnUiThread(()->confirmExit());}

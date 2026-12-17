@@ -292,7 +292,7 @@ body, input, button,select,textarea{font-family:Arial,"Liberation Sans",sans-ser
 @media screen and (max-height:540px){#daily-scroll{max-height:65vh}}
 @media(min-width:761px){.fqPeriod:before{content:' · '}}
 .fqLink>small{margin-right:8px}
-body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Simpan pusat</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Muat ulang tampilan" onclick="render();toast('Tampilan diperbarui')"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.1.1</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
+body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.2.0</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
 'use strict';
 function fqLast(a){return a==null?undefined:a[a.length-1]}
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), str=x=>String(x??'').trim(), pin=x=>str(x).replace(/^0+(?=\d)/,'').replace(/\.0+$/,''), int=x=>Math.max(0,Math.trunc(Number(x)||0));
@@ -308,13 +308,6 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let state={version:1,master:initial,months:{},current:'',settings:{takzir:['G','B'],cap:0,tkMin:1}}, db, folder=null, tab='Dashboard', filters={}, busy=false, saveQueue=Promise.resolve(), timer;
 const tabs=['Dashboard','Import','Perizinan','Data Manual','Laporan Global','Laporan Rinci','Rekap Harian','Data Induk','Perbandingan','Ikhtibar Muhadloroh',"Ikhtibar Ma'had Aly",'Publikasi','Pengaturan'];
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',5500)}
-async function persist(){
- if(revision===null)return false;
- let saved=false;
- try{saved=FQAdmin.storeDraft(JSON.stringify({rev:revision,state}))}catch(e){}
- statusFQ(saved?'Draf di HP · belum dikirim':'Gagal menyimpan draf · buat cadangan');
- return saved;
-}
 function month(){return state.months[state.current]}
 function monthName(m){return MONTHS[m.month-1]+' '+m.year+' H'}
 function modal(html){$('dlg').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
@@ -480,7 +473,7 @@ function fqPanel(m,demo=false){
  <section class="card"><div class="fqFlex"><h2>Kehadiran per ${label}</h2>${demo?'':'<button class="fqSmall" onclick="globalGroup=fqAxis;fqGo(tabs[4])">Laporan global ›</button>'}</div>
  ${records.map((r,j)=>`<button class="fqLink fqFlex" ${act(r)}><small>${String(j+1).padStart(2,'0')}</small><span>${names(r)}<small>${r.total} santri · ${r.complete} lengkap</small></span><b>${cmpFmt(rate(r.a))}${demo||r.k==='—'?'':' ›'}</b></button>`).join('')}</section>`
 }
-function archiveTools(){return adminAccessCard()+`<div class="card no-print" style="max-width:480px;margin:0 auto 12px"><h2>Arsip dan cadangan</h2><p class="muted">Pulihkan backup admin sekali, lalu pilih Simpan pusat agar tersedia di perangkat lain. JSON laporan hanya untuk dibaca.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pulihkan backup<input type="file" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])restore(this.files[0]);this.value=''"></label><label style="position:relative;overflow:hidden;padding:10px">Lihat JSON<input type="file" style="position:absolute;inset:0;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
+function archiveTools(){return adminAccessCard()+`<div class="card no-print" style="max-width:480px;margin:0 auto 12px"><h2>Arsip dan cadangan</h2><p class="muted">Pulihkan backup admin sekali, lalu pilih Sinkronkan agar tersedia di perangkat lain. JSON laporan hanya untuk dibaca.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pulihkan backup<input type="file" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])restore(this.files[0]);this.value=''"></label><label style="position:relative;overflow:hidden;padding:10px">Lihat JSON<input type="file" style="position:absolute;inset:0;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
 function auditNote(m){let notes=[];
  const edits=m.master.filter(s=>m.adjust[s.pin]?.manual&&+s.lokal!==9);if(edits.length)notes.push('Koreksi manual di lokal finger · '+edits.map(s=>'PIN '+esc(s.pin)).join(', ')+'. Lihat Data Manual.');
  const bad=calcMonth(m).filter(r=>r.errors.length);if(bad.length)notes.push('Perlu diperiksa · '+bad.slice(0,4).map(r=>'PIN '+esc(r.pin)+' — '+esc(r.errors.join(', '))).join(' · '));if(m.countFrom>1)notes.push('Rekap mulai tanggal '+m.countFrom+'. Tanggal sebelumnya hanya untuk melihat data finger.');if(m.excelGap&&m.days===30&&dayMode(m,30,0)==="A")notes.push('Excel menghitung tanggal 30 tanpa finger sebagai ghoib bulanan. Ubah lewat Pengaturan bulan.');return notes.length?'<p class="fqMeta">'+notes.join(' ')+'</p>':''}
@@ -875,7 +868,7 @@ function adminAccessCard(){
  if(role!=='Super Admin')return '';
  return `<div class="card no-print"><h2>Kelola Admin</h2><p>Tambahkan pengurus dengan akun Google. Akses admin langsung aktif setelah dikonfirmasi.</p><button class="primary" onclick="FQAdmin.addAdmin()">Tambah admin</button></div>`;
 }
-function settingsView(){return `<div class="cols">${adminAccessCard()}<div class="card"><h2>Penyimpanan</h2><div class="row"><button class="primary" onclick="syncCloud()">Simpan ke pusat</button><button onclick="download('absensi-backup.json',JSON.stringify(state))">Unduh backup JSON</button></div><p>Draf tersimpan di HP. Pilih Simpan ke pusat untuk memperbarui data bersama.</p><label>Buka JSON laporan atau pulihkan backup<input type="file" id="restore"></label><p class="tiny muted">Laporan terbuka untuk dibaca. Backup database hanya mengganti data setelah konfirmasi.</p></div><div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
+function settingsView(){return `<div class="cols">${adminAccessCard()}<div class="card"><h2>Penyimpanan</h2><div class="row"><button class="primary" onclick="syncCloud()">Sinkronkan</button><button onclick="download('absensi-backup.json',JSON.stringify(state))">Unduh backup JSON</button></div><p>Perubahan tersimpan lokal dan disinkronkan saat online.</p><label>Buka JSON laporan atau pulihkan backup<input type="file" id="restore"></label><p class="tiny muted">Laporan terbuka untuk dibaca. Backup database hanya mengganti data setelah konfirmasi.</p></div><div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
 async function chooseFolder(){try{if(!window.showDirectoryPicker)throw Error('Gunakan Chrome/Edge desktop. Alternatif: Unduh backup JSON.');let selected=await window.showDirectoryPicker({mode:'readwrite'});let existing;try{existing=await selected.getFileHandle('absensi-database.json')}catch(e){if(e.name!=='NotFoundError')throw e}if(existing){let raw=JSON.parse(await (await existing.getFile()).text());if(!validState(raw))throw Error('File database yang sudah ada tidak valid. Pilih folder lain agar data asli tidak tertimpa.');if(JSON.stringify(raw)!==JSON.stringify(state)){if(!confirm('Folder ini sudah berisi database berbeda. Muat database folder tersebut? Tekan Batal untuk mempertahankan database saat ini.'))return;clearEntryDrafts();resetMasterWorkspace();state=raw;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||''}}folder=selected;if(db)try{await dbPut('folder',folder)}catch{}await persist();render();toast('Folder dipilih. Database disimpan sebagai absensi-database.json')}catch(e){if(e.name!=='AbortError')toast(e.message)}}
 function syncMaster(){if(month()&&confirm('Ganti snapshot master pada bulan ini?')){month().master=clone(state.master);persist();renderView()}}
 function validState(s){if(!s||s.version!==1||!Array.isArray(s.master)||!s.months||typeof s.months!=='object'||!s.settings||!Array.isArray(s.settings.takzir))return false;return Object.values(s.months).every(m=>m&&[29,30].includes(m.days)&&(m.startDay===undefined||Number.isInteger(m.startDay)&&m.startDay>=1&&m.startDay<=m.days)&&(m.countFrom===undefined||Number.isInteger(m.countFrom)&&m.countFrom>=1&&m.countFrom<=m.days)&&m.month>=1&&m.month<=12&&Array.isArray(m.master)&&Array.isArray(m.files)&&m.files.length===2&&m.files.every(a=>Array.isArray(a)&&a.every(f=>Array.isArray(f.rows)&&Array.isArray(f.headers)&&f.rows.every(r=>Array.isArray(r.days))))&&Array.isArray(m.holidays)&&validSchedule(m)&&m.adjust&&typeof m.adjust==='object')}
@@ -1077,7 +1070,7 @@ function makePublication(all){fqKelasBulan();
 }
 
 async function restore(f){if(!f)return;try{let s=await readFQFile(f);if($('restore'))$('restore').value='';if(s?.format==='fathul-qorib-publication-v1')return openFQViewer(s);if(!validState(s))throw Error('Pilih backup dari Pengaturan atau JSON dari Publikasi. Database tidak diubah.');for(const m of Object.values(s.months)){if(!m.master.every(x=>x&&typeof x.pin==='string'&&typeof x.nama==='string')||m.files.flat().some(f=>f.rows.some(x=>!x||typeof x.pin!=='string'||x.days.length!==f.headers.length)))throw Error('Data bulan atau PIN tidak lengkap. Database tidak diubah.');fingerCalendar(m.files)}
-if(confirm('Ganti seluruh database dengan backup? Perubahan Data Induk, izin dan manual yang belum disimpan akan dibuang.')){clearEntryDrafts();resetMasterWorkspace();state=s;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';const saved=await persist();render();toast(saved?'Backup dipulihkan':'Backup terbuka sementara. Penyimpanan gagal, simpan salinannya.')}}catch(e){toast(e.message)}}
+if(confirm('Ganti seluruh database dengan backup? Perubahan Data Induk, izin dan manual yang belum disimpan akan dibuang.')){clearEntryDrafts();resetMasterWorkspace();holdFQ=true;state=s;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';const saved=await persist();render();toast(saved?'Backup dipulihkan':'Backup terbuka sementara. Penyimpanan gagal, simpan salinannya.')}}catch(e){toast(e.message)}}
 function renderView(){const previous=renderCalcCache;renderCalcCache=new WeakMap();try{return renderViewContent()}finally{renderCalcCache=previous}}
 function renderViewContent(){let m=month(),v=$('view');if(tab==='Data Induk')v.innerHTML=masterView();else if(tab==='Pengaturan')v.innerHTML=settingsView();else if(tab==='Publikasi')v.innerHTML=publicationView();else if(tab==='Perbandingan')v.innerHTML=compareView();else if(Object.values(EXAMS).includes(tab))v.innerHTML=examView(examType());else if(tab==='Dashboard')v.innerHTML=(m?dashboard(m):fqHome(null))+archiveTools();else if(!m)v.innerHTML=noMonth();else if(tab==='Import')v.innerHTML=importView(m);else if(tab==='Rekap Harian')v.innerHTML=dailyView(m);else if(tab==='Laporan Rinci')v.innerHTML=detailView(m);else if(tab==='Laporan Global')v.innerHTML=`<div class="quick-actions no-print"><button onclick="fqGo(tabs[6])">Rekap Harian</button><button onclick="fqGo(tabs[8])">Perbandingan antarbulan</button></div>`+globalView(m);else if(tab==='Perizinan')v.innerHTML=permissionView(m);else if(tab==='Data Manual')v.innerHTML=manualView(m);bindFilters();if(tab==='Data Induk')bindMasterGrid();if($('saveperm')||$('savemanual'))bindGrid();for(let s=0;s<2;s++){let el=$('up'+s);if(el)el.onchange=e=>importFiles(s,[...e.target.files])}if($('masterup'))$('masterup').onchange=e=>masterImport(e.target.files[0]);if($('manualup'))$('manualup').onchange=e=>importManual(e.target.files[0]);if($('groupby'))$('groupby').onchange=e=>{globalGroup=e.target.value;renderView()};if($('comparegroup'))$('comparegroup').onchange=e=>{compareGroup=e.target.value;cmpSelected='TOTAL';renderView()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;renderView()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;renderView()};if($('restore'))$('restore').onchange=e=>restore(e.target.files[0]);if($('tkform'))$('tkform').onsubmit=e=>{e.preventDefault();const min=Number($('tkmin').value),cap=Number($('tkcap').value);if(!Number.isInteger(min)||min<1||!Number.isInteger(cap)||cap<0||(cap>0&&cap<min)){toast('Minimal harus ≥ 1 dan batas maksimal harus 0 atau ≥ minimal.');return}state.settings.takzir=[...e.target.querySelectorAll('input[name=tk]:checked')].map(x=>x.value);state.settings.cap=cap;state.settings.tkMin=min;persist();toast('Pengaturan disimpan')};v.querySelectorAll('.edit-master').forEach(e=>e.onclick=()=>editMaster(e.dataset.pin))}
 // Spreadsheet-style entry: both screens share pending permission and attendance edits.
@@ -1236,6 +1229,7 @@ function makePublication(all){fqKelasBulan();
 }
 let pendingApi=new Map(),reqNo=0,revision=null,role='',directBusy=false;
 function callApi(op,data=''){
+ if(!mobileFQ)return deskRequest(op,data);
  if(data.length>14000000)return Promise.reject(Error('Data terlalu besar. Simpan backup.'));
  return new Promise((resolve,reject)=>{
   const id=++reqNo,timeout=setTimeout(()=>{pendingApi.delete(id);reject(Error('Respons belum diterima. Periksa data pusat sebelum mengulangi.'))},125000);
@@ -1249,7 +1243,7 @@ window.replyPart=(id,part,end)=>{
  clearTimeout(req.timeout);pendingApi.delete(id);
  try{
   const result=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(req.raw),c=>c.charCodeAt(0))));
-  if(!result.ok)throw Error(result.error||'Gagal memproses permintaan.');
+  if(!result.ok)throw Object.assign(Error(result.error||'Gagal memproses permintaan.'),{expired:result.expired});
   req.resolve(result);
  }catch(e){req.reject(e)}
 };
@@ -1257,67 +1251,173 @@ function statusFQ(s){$('cloudStatus').textContent=s;$('storage').textContent=s}
 function publicationView(){
  return '<div class="card"><h2>Publikasi laporan</h2><p>Perubahan di pusat menjadi laporan pengurus setelah diterbitkan.</p>'+(role==='Operator'?'<p>Hubungi admin untuk menerbitkan.</p>':'<div class="row"><button class="primary" onclick="publishDirect(false)">Terbitkan bulan aktif</button><button onclick="publishDirect(true)">Terbitkan semua</button></div>')+'<button onclick="exportPublication(true)">Ekspor laporan JSON</button></div>'
 }
-async function syncCloud(publish=false,all=false){
- if(directBusy)return;
- if(revision===null)return toast('Muat data pusat dahulu.');
- if(permDrafts.size||manualDrafts.size||masterPending())return toast('Simpan perubahan pada formulir terlebih dahulu.');
- if(!validState(state)||(!state.master.length&&!Object.keys(state.months).length))return toast('Lengkapi data sebelum menyimpan.');
- if(!confirm(publish?'Simpan ke pusat dan terbitkan laporan kepada pengurus?':'Simpan seluruh data kerja sebagai versi pusat terbaru?'))return;
- directBusy=true;
+const mobileFQ=!!window.FQAdmin;
+let baseFQ=null,dirtyFQ=false,holdFQ=false,serialFQ=0,autoFQ,readyFQ=false,accountFQ='',blockedFQ=false,raceRetryFQ=false;
+const equalFQ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function hasFQ(s){return !!(s&&(s.master.length||Object.keys(s.months).length))}
+function sameFQ(a,b){return !a||!b?a===b:equalFQ({...a,current:''},{...b,current:''})}
+function editingFQ(){return !!(busy||entrySaving||permDrafts.size||manualDrafts.size||masterPending()||masterEditing||$('dlg').open||document.activeElement?.matches('input,textarea,select,[contenteditable]'))}
+function chooseFQ(label,a,b,manual,details=''){
+ if(!manual)throw Error('Bentrok · tekan Sinkronkan untuk meninjau');
+ const answer=prompt(label+'\n'+details+'\nKetik 1 untuk perangkat ini atau 2 untuk pusat. Batal untuk menunda.');
+ if(answer==='1')return a;
+ if(answer==='2')return b;
+ throw Error('Bentrok ditunda · draf tetap tersimpan');
+}
+function mergeFQ(base,local,remote,manual){
+ if(sameFQ(local,remote))return local;
+ if(!base||!remote) return chooseFQ('Dua database tanpa versi awal bersama. Pilihan berlaku untuk SELURUH database.',local,remote,manual);
+ const pick=(b,l,r,label)=>equalFQ(l,r)||equalFQ(r,b)?l:equalFQ(l,b)?r:chooseFQ(label,l,r,manual);
+ const meta=s=>{const {months,current,...rest}=s;return rest};
+ const out={...pick(meta(base),meta(local),meta(remote),'Pilih seluruh Data Induk dan pengaturan'),months:{},current:local.current};
+ for(const id of new Set([...Object.keys(base.months),...Object.keys(local.months),...Object.keys(remote.months)])){
+  if(['__proto__','prototype','constructor'].includes(id))throw Error('Kode bulan tidak sah');
+  const [b,l,r]=[base,local,remote].map(s=>s.months[id]);
+  const label=monthName(l||r||b);
+  const structure=m=>{const {adjust,...rest}=m;return rest};
+  let result;
+  if(!b||!l||!r||!equalFQ(structure(b),structure(l))||!equalFQ(structure(b),structure(r))){
+   result=pick(b,l,r,label+' · struktur berubah. Pilih seluruh data bulan ini.');
+  }else{
+   const adjust=Object.create(null);
+   for(const pin of new Set([...Object.keys(b.adjust),...Object.keys(l.adjust),...Object.keys(r.adjust)])){
+    const [before,a,c]=[b,l,r].map(m=>m.adjust[pin]);
+    const fmt=x=>x?Object.entries(x).map(([k,v])=>k+' = '+v).join(', '):'kosong';
+    const v=equalFQ(a,c)||equalFQ(before,c)?a:equalFQ(before,a)?c:chooseFQ(label+' · PIN '+pin+' · '+(l.master.find(x=>x.pin===pin)?.nama||''),a,c,manual,'1 Perangkat ini · '+fmt(a)+'\n2 Pusat · '+fmt(c));
+    if(v!==undefined)adjust[pin]=v;
+   }
+   result={...l,adjust};
+  }
+  if(result)out.months[id]=result;
+ }
+ if(!out.months[out.current])out.current=remote.current in out.months?remote.current:Object.keys(out.months)[0]||'';
+ if(!validState(out))throw Error('Hasil gabungan perlu diperiksa.');
+ return out;
+}
+async function cacheFQ(){
+ const data={rev:revision,state,base:dirtyFQ?baseFQ:null,dirty:dirtyFQ,hold:holdFQ,role,account:accountFQ};
  try{
-  const batch=publish?makePublication(all):null;
-  if(publish&&!batch.reports.length)throw Error('Belum ada laporan.');
-  const snapshot=JSON.stringify(state);
-  statusFQ('Menyimpan…');
-  const result=await callApi('save',snapshot);
-  revision=result.rev;
-  if(snapshot===JSON.stringify(state))FQAdmin.storeDraft('');
-  else await persist();
+  if(mobileFQ)return FQAdmin.storeDraft(JSON.stringify(data));
+  await deskWrite(data);return true;
+ }catch(e){return false}
+}
+async function persist(){
+ if(!readyFQ)return false;
+ serialFQ++;dirtyFQ=true;
+ clearTimeout(autoFQ);
+ if(!holdFQ)autoFQ=setTimeout(()=>syncCloud(false,false,true),4500);
+ const saved=await cacheFQ();
+ statusFQ(!saved?'Gagal menyimpan lokal · unduh backup':holdFQ?'Periksa lalu tekan Sinkronkan':'Tersimpan lokal · menunggu sinkronisasi');
+ return saved;
+}
+function acceptFQ(s){
+ state=clone(s);state.master=normalizeMasterKhos(state.master);fqKelasBulan();
+ if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';
+ resetMasterWorkspace();examViewState={muhad:{},maly:{}};render();
+}
+async function loadFQ(){
+ const r=mobileFQ?await (await fetch('/central',{cache:'no-store',credentials:'omit'})).json():await deskRequest('load','');
+ if(!r.ok)throw Error(r.error||'Pusat tidak dapat dimuat');
+ if(r.state&&!validState(r.state)||!r.state&&r.rev)throw Error('Database pusat tidak valid');
+ return r;
+}
+async function syncCloud(publish=false,all=false,automatic=false){
+ if(!readyFQ||directBusy||blockedFQ)return;
+ if(automatic&&(document.hidden||holdFQ))return;
+ if(editingFQ()){if(!automatic)toast('Simpan formulir atau tutup dialog dahulu.');return}
+ if(!mobileFQ&&!deskToken){if(!automatic)deskLogin();return}
+ if(!navigator.onLine){statusFQ('Offline · periksa koneksi');return}
+ if(publish&&!confirm('Sinkronkan dan terbitkan laporan kepada pengurus?'))return;
+ const serial=serialFQ;
+ directBusy=true;$('cloudSave').disabled=true;
+ try{
+  if(!automatic)statusFQ('Memeriksa pusat…');
+  let info=await callApi('check');
+  role=info.role;$('who').textContent=role;
+  if(info.rev!==revision||revision===null){
+   const r=await loadFQ();
+   if(serial!==serialFQ||editingFQ())return statusFQ('Pusat berubah · selesaikan edit dahulu');
+   if(!r.state&&revision)throw Error('Pusat kosong tak terduga · cek database pemilik');
+   if(r.state){
+    let next=dirtyFQ?mergeFQ(baseFQ,state,r.state,!automatic):r.state;
+    if(!next)throw Error('Periksa data sebelum melanjutkan');
+    if(state.current&&next.months[state.current])next={...next,current:state.current};
+    const changed=!sameFQ(next,state);
+    if(changed)acceptFQ(next);
+    dirtyFQ=!sameFQ(next,r.state);baseFQ=clone(r.state);
+    if(!dirtyFQ)holdFQ=false;
+   }
+   revision=r.rev;
+   if(!await cacheFQ())throw Error('Gagal menyimpan lokal · unduh backup');
+  }
+  if(serial!==serialFQ||editingFQ())return statusFQ('Edit baru · sinkronisasi ditunda');
+  if(dirtyFQ&&sameFQ(state,baseFQ)){dirtyFQ=false;holdFQ=false;await cacheFQ()}
+  if(dirtyFQ){
+   if(!validState(state)||!hasFQ(state))throw Error('Database kosong tidak dikirim');
+   if(!revision||holdFQ){
+    if(automatic||!confirm('Kirim database kerja ini ke pusat? '+state.master.length+' santri, '+Object.keys(state.months).length+' bulan.'))return statusFQ('Periksa lalu tekan Sinkronkan');
+   }
+   const snapshot=JSON.stringify(state);
+   statusFQ('Mengirim perubahan…');
+   const result=await callApi('save',snapshot);
+   raceRetryFQ=false;revision=result.rev;baseFQ=JSON.parse(snapshot);
+   dirtyFQ=serialFQ!==serial||!sameFQ(state,baseFQ);
+   if(!dirtyFQ)holdFQ=false;
+   if(!await cacheFQ())throw Error('Pusat tersimpan · gagal menyimpan lokal');
+  }
   if(publish){
-   statusFQ('Mengirim laporan…');
+   if(dirtyFQ||editingFQ()||serial!==serialFQ)throw Error('Ada edit baru · ulangi publikasi');
+   const batch=makePublication(all);
+   if(!batch.reports.length)throw Error('Belum ada laporan');
    const done=await callApi('publish',JSON.stringify(batch));
    toast(done.count+' laporan diterbitkan.');
-  }else toast('Database pusat tersimpan.');
-  statusFQ(snapshot===JSON.stringify(state)?'Tersimpan di pusat':'Ada perubahan baru');
- }catch(e){statusFQ('Periksa sinkronisasi');toast(e.message)}
- finally{directBusy=false}
+  }
+  statusFQ(dirtyFQ?'Ada edit baru':revision?'Tersinkron · '+new Date().toLocaleTimeString('id-ID'):'Pusat kosong · pulihkan backup admin');
+ }catch(e){
+  if(e.message.startsWith('Antrian #')&&e.message.includes('bentrok')&&!holdFQ&&!publish&&!raceRetryFQ){raceRetryFQ=true;
+   statusFQ('Pusat berubah · memeriksa ulang');clearTimeout(autoFQ);autoFQ=setTimeout(backgroundFQ,2000);return
+  }
+  if(e.message.includes('Bentrok')||e.message.includes('bentrok')){holdFQ=true;await cacheFQ()}
+  statusFQ(holdFQ?'Perlu ditinjau · Sinkronkan':dirtyFQ?'Belum terkirim · coba lagi':'Pusat belum diperiksa');
+  if(!automatic||holdFQ)toast(e.message);
+  if(e.expired||/sesi berakhir/i.test(e.message))reauthFQ();
+ }finally{directBusy=false;$('cloudSave').disabled=blockedFQ}
+}
+function reauthFQ(){
+ if(mobileFQ){if(confirm('Sesi berakhir. Masuk lagi dengan akun yang sama?'))FQAdmin.loginAgain()}
+ else {deskToken='';deskLogin()}
 }
 function publishDirect(all){return syncCloud(true,all)}
 async function startAdmin(){
  $('cloudSave').disabled=true;
  try{
-  statusFQ('Memuat data pusat…');
-  const resp=await fetch('/central',{cache:'no-store',credentials:'omit'});
-  if(!resp.ok)throw Error('Permintaan gagal (A06).');
-  const r=await resp.json();
-  if(!r.ok)throw Error(r.error||'Sesi tidak aktif. Masuk kembali.');
-  if(r.state&&!validState(r.state))throw Error('Format database pusat tidak cocok.');
-  role=r.role;revision=r.rev;
-  let source=r.state,local=false,warning='';
-  try{
-   const raw=window.FQAdmin?.draft?.();
-   if(raw){
-    const d=JSON.parse(raw);
-    if(!validState(d.state))throw Error();
-    if(d.rev===revision){source=d.state;local=true}
-    else{
-     warning='Pusat berubah · draf lama terpisah';
-     if(confirm('Data pusat telah berubah. Buka versi pusat dan ekspor draf lama ke JSON? Draf lama akan terganti saat Anda menyimpan perubahan di HP.'))download('Draf-FQ.json',JSON.stringify(d.state));
-    }
-   }
-  }catch(e){warning='Draf tidak terbaca · periksa cadangan'}
-  if(source){state=source;state.master=normalizeMasterKhos(state.master);fqKelasBulan()}
-  $('cloudSave').disabled=false;
-  $('who').textContent=role;
-  render();statusFQ(warning||(local?'Draf dipulihkan · belum dikirim':r.state?'Data pusat dimuat':'Pusat masih kosong'));
-  if(!source)toast('Pilih Pulihkan backup, lalu Simpan pusat.');
- }catch(e){statusFQ('Belum terhubung');$('view').innerHTML='<div class="card"><p>'+esc(e.message)+'</p><button onclick="startAdmin()">Coba lagi</button><button onclick="FQAdmin.loginAgain()">Masuk kembali</button></div>'}
+  const d=mobileFQ?JSON.parse(FQAdmin.draft()||'null'):await deskInit();
+  if(d){
+   if(!validState(d.state)||d.base&&!validState(d.base))throw Error('Draf tidak terbaca. Data lokal dipertahankan.');
+   role=d.role||'Admin';accountFQ=d.account||'';revision=d.rev;dirtyFQ=d.dirty!==false;baseFQ=d.base||(!dirtyFQ&&d.rev?clone(d.state):null);holdFQ=!!d.hold||d.dirty===undefined;
+   acceptFQ(d.state);
+  }else if(mobileFQ){
+   const r=await loadFQ();revision=r.rev;role=r.role;
+   if(r.state){acceptFQ(r.state);baseFQ=clone(state)}else render();
+   if(!await cacheFQ())toast('Penyimpanan lokal gagal');
+  }else render();
+  readyFQ=true;$('who').textContent=role||'Komputer';$('cloudSave').disabled=false;
+  statusFQ(holdFQ?'Perlu ditinjau · Sinkronkan':dirtyFQ?'Belum terkirim':revision?'Salinan lokal':'Hubungkan atau pulihkan backup');
+  if(!mobileFQ&&!deskToken){if(navigator.onLine)deskLogin();else statusFQ('Offline · salinan lokal');return}
+  if(!holdFQ)syncCloud(false,false,true);
+ }catch(e){statusFQ('Belum terhubung');$('view').innerHTML='<div class="card"><p>'+esc(e.message)+'</p><button onclick="location.reload()">Coba lagi</button>'+(mobileFQ?'<button onclick="FQAdmin.loginAgain()">Masuk kembali</button>':'')+'</div>'}
 }
+addEventListener('offline',()=>statusFQ(dirtyFQ?'Offline · belum terkirim':'Offline · salinan lokal'));
+function backgroundFQ(){if(readyFQ&&!document.hidden)syncCloud(false,false,true)}
+addEventListener('online',backgroundFQ);
+document.addEventListener('visibilitychange',backgroundFQ);
+setInterval(backgroundFQ,120000);
 async function exportPublication(all){if(permDrafts.size||manualDrafts.size||masterPending()){toast('Simpan perubahan izin dan manual terlebih dahulu');return;}const a=makePublication(all);if(!a.reports.length){toast('Belum ada laporan');return;}await persist();download('Fathul-Qorib-Laporan-'+(all?'Semua-Bulan':state.current)+'.json',JSON.stringify(a));toast('Laporan JSON tersimpan');}
 
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='s'||!['Perizinan','Data Manual'].includes(tab)||$('dlg').open||!month())return;e.preventDefault();if(e.repeat||entrySaving||!pendingPins().length)return;let active=document.activeElement,tr=active?.closest('[data-permpin],[data-manpin]'),pin=tr?.dataset.permpin||tr?.dataset.manpin,field=active?.dataset.grid,cur=state.current,view=tab;let sc=document.querySelector('.entry-scroll'),top=sc?.scrollTop||0,left=sc?.scrollLeft||0;saveEntries().then(()=>{if(state.current!==cur||tab!==view)return;let box=document.querySelector('.entry-scroll');if(box){box.scrollTop=top;box.scrollLeft=left}if(pin&&field){let row=[...document.querySelectorAll('[data-permpin],[data-manpin]')].find(x=>(x.dataset.permpin||x.dataset.manpin)===pin);let cell=[...(row?.querySelectorAll('[data-grid]')||[])].find(x=>x.dataset.grid===field);if(cell){cell.focus({preventScroll:true});cell.select()}}}).catch(err=>toast('Gagal menyimpan: '+err.message))});
 document.addEventListener('keydown',e=>{if(tab!=='Data Induk'||$('dlg').open||!(e.ctrlKey||e.metaKey)||e.altKey)return;let k=e.key.toLowerCase(),active=document.activeElement;if(['INPUT','TEXTAREA'].includes(active?.tagName)&&!active.dataset.masterCol&&k!=='s')return;if(k==='z'||k==='y'){e.preventDefault();masterHistory(k==='y'||e.shiftKey)}else if(k==='s'&&masterEditing){e.preventDefault();masterSaveBulk()}});
 window.addEventListener('beforeunload',e=>{if(permDrafts.size||manualDrafts.size||masterPending()){e.preventDefault();e.returnValue=''}});
+/*DESKTOP*/
 fqMenuInit();startAdmin();</script><script>(()=>{const el=document.getElementById('appbar');const sync=()=>document.documentElement.style.setProperty('--appbar-height',`${Math.ceil(el.getBoundingClientRect().height)+8}px`);sync();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(sync).observe(el)}else{window.addEventListener('resize',sync)}})();</script><script>
 (()=>{
  const panel=document.getElementById('monthbar');

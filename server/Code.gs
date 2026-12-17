@@ -522,7 +522,7 @@ function fqLogin_(q){
   if(!user.email_verified||!email||!user.sub||!fqRole_(email))return fqPage_('Akun ini tidak terdaftar sebagai admin aktif.');
   const key=randomFq_().slice(0,16);
   cache.put('pair:'+hashFq_(key),email,120);
-  return fqPage_('Salin kode ini ke aplikasi di HP Anda.<h2 style="user-select:all;font-family:monospace">'+key+'</h2>Berlaku sekali selama 2 menit. Jangan bagikan kode ini.');
+  return fqPage_('Salin kode ini ke aplikasi admin di HP atau komputer.<h2 style="user-select:all;font-family:monospace">'+key+'</h2>Berlaku sekali selama 2 menit. Jangan bagikan kode ini.');
  }catch(e){return fqPage_('Login gagal atau kedaluwarsa. Mulai lagi dari aplikasi.')}
 }
 function fqJson_(v){return ContentService.createTextOutput(JSON.stringify(v)).setMimeType(ContentService.MimeType.JSON)}
@@ -572,6 +572,7 @@ function fqAdmin_(p){
   }
   const rev=props.getProperty('FQ_EDIT_REV')||'';
   if(!props.getProperty('FQ_PRIVATE_SHEET'))return fqJson_({error:'Pemilik perlu menjalankan siapkanAdminHP.'});
+  if(op==='check')return fqJson_({ok:true,rev,role});
   if(op==='load'&&!rev)return fqJson_({ok:true,rev,state:null,role});
   if(op!=='load'&&op!=='save'&&p.rev!==rev)return fqJson_({error:'Versi pusat berubah. Unduh backup Anda, lalu buka ulang data pusat.'});
   if(op==='publish'){
