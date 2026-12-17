@@ -652,7 +652,7 @@ function profileCards(rows){
  return `<div class="profile-list">${rows.map(x=>`<button type="button" class="person-row" ${validSid(x.sid)?`data-profile="${esc(x.sid)}"`:'disabled'}><span class="fq-avatar">${esc(initials(x.nama))}</span><span class="fq-person-identity"><strong>${esc(x.nama)}</strong><small>${esc([x.kelas,x.khos,x.lokal?'Lokal '+x.lokal:''].filter(Boolean).join(' · '))}</small></span><span class="person-arrow">›</span></button>`).join('')||'<p>Tidak ada santri sesuai pencarian.</p>'}</div>`;
 }
 let order='nama',showFilters=false;
-const colorMark=['#1F4E3D','#8FA399','#525754'];
+const colorMark=CMP_METRICS.map(m=>m[2]);
 function shortPct(value,total){return total>0&&Number.isFinite(value)?decimals.format(value*100/total)+'%':'—'}
 const opt=(k,l,s)=>`<option value="${esc(k)}" ${s===k?'selected':''}>${esc(l)}</option>`;
 function sortField(n){
@@ -808,7 +808,7 @@ function trendGraph(r){
 }
 
 function fqBreakdown(a,avg){
- const items=[['Hadir',a.hadir,'#1f5945'],['Izin',a.izin,'#ca942c'],['Ghoib',a.G,'#a44946']];
+ const items=CMP_METRICS.map(([key,label,color])=>[label,a[key],color]);
  const valid=a.active>0;
  const pct=n=>valid&&Number.isFinite(n)?(100*n/a.active).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
  const bars=valid?items.filter(([,n])=>n>0).map(([,n,c])=>`<span style="width:${100*n/a.active}%;background:${c}"></span>`).join(''):'';
