@@ -126,6 +126,7 @@ public class MainActivity extends Activity {
  }
  protected void onActivityResult(int req,int result,Intent data){
   super.onActivityResult(req,result,data);
+  if(req==71&&result==RESULT_OK){finishAndRemoveTask();return;}
   if(req==71&&web==null&&!isFinishing())showViewer();
  }
  void showViewer(){

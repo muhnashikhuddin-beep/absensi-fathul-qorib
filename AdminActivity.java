@@ -207,6 +207,7 @@ public class AdminActivity extends Activity {
    else runOnUiThread(()->notice("Data terlalu besar atau sesi berakhir."));
   }
   @JavascriptInterface public void leave(){runOnUiThread(()->confirmExit());}
+  @JavascriptInterface public void signOut(){runOnUiThread(()->confirmLogout());}
   @JavascriptInterface public void save(String name,String content){
    runOnUiThread(()->{
     if(export!=null)return;
@@ -296,10 +297,21 @@ public class AdminActivity extends Activity {
    }
   }
  }
- void confirmExit(){
-  new AlertDialog.Builder(this).setTitle("Keluar dari admin?").setMessage("Pastikan perubahan sudah dikirim ke pusat atau dicadangkan. Sesi dan draf lokal akan dihapus. Untuk kembali tanpa keluar, gunakan tombol kembali HP.").setNegativeButton("Batal",null).setPositiveButton("Keluar",(d,i)->{loggingOut=true;closing=true;file("session").delete();file(draftName).delete();finish();}).show();
+ private AlertDialog exitDialog;
+ void closeApp(){
+  closing=true;
+  setResult(RESULT_OK);
+  finish();
  }
- public void onBackPressed(){if(web==null){if(token.isEmpty())finish();else confirmExit();return;}web.evaluateJavascript("typeof adminBack==='function' && adminBack()",v->{if(!"true".equals(v))finish();});}
+ void confirmExit(){
+  if(closing||isFinishing()||isDestroyed()||(exitDialog!=null&&exitDialog.isShowing()))return;
+  exitDialog=new AlertDialog.Builder(this).setTitle("Keluar dari aplikasi?")
+   .setNegativeButton("Tidak",null).setPositiveButton("Ya",(d,i)->closeApp()).show();
+ }
+ void confirmLogout(){
+  new AlertDialog.Builder(this).setTitle("Keluar dari akun?").setMessage("Sesi dan draf lokal akan dihapus. Sinkronkan dahulu.").setNegativeButton("Tidak",null).setPositiveButton("Ya",(d,i)->{loggingOut=true;closing=true;file("session").delete();file(draftName).delete();closeApp();}).show();
+ }
+ public void onBackPressed(){if(web==null){confirmExit();return;}web.evaluateJavascript("typeof adminBack==='function' && adminBack()",v->{if(!"true".equals(v))confirmExit();});}
  protected void onDestroy(){
   closing=true;releaseWeb();
   if(loggingOut&&!token.isEmpty())queue.execute(()->{try{post("logout","","");}catch(Exception ignored){}token="";});
