@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
  }
  ComponentName alias(int n){return new ComponentName(this,getPackageName()+".Icon"+n);}
  void icons(){
-  String[] labels={"Hadir · Hijau","Kitab · Biru","Kalender · Marun"};
+  String[] labels={"FQ · Hijau","Kitab · Biru","Kalender · Marun"};
   int[] images={R.drawable.hadir,R.drawable.kitab,R.drawable.kalender};
   android.content.pm.PackageManager pm=getPackageManager();
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);

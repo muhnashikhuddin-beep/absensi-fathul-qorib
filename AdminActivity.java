@@ -76,7 +76,11 @@ public class AdminActivity extends Activity {
   }catch(Exception ex){file("session").delete();}
   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setGravity(Gravity.CENTER_VERTICAL);
   int pad=(int)(24*getResources().getDisplayMetrics().density);root.setPadding(pad,pad,pad,pad);
-  TextView title=new TextView(this);title.setText("Admin Fathul Qorib");title.setTextColor(0xff07554f);title.setTextSize(26);root.addView(title);
+  TextView title=new TextView(this);title.setText("Admin Fathul Qorib");title.setTextColor(0xff07554f);title.setTextSize(24);
+  android.graphics.drawable.Drawable logo=getDrawable(R.drawable.hadir);
+  int unit=Math.round(8*getResources().getDisplayMetrics().density);
+  logo.setBounds(0,0,4*unit,4*unit);title.setCompoundDrawables(logo,null,null,null);
+  title.setCompoundDrawablePadding(unit);title.setGravity(android.view.Gravity.CENTER_VERTICAL);root.addView(title);
   TextView info=new TextView(this);info.setText("Pilih akun Google yang terdaftar. Salin kode dari browser, lalu kembali ke sini dalam 2 menit.");info.setPadding(0,pad,0,pad);root.addView(info);
   Button go=new Button(this);go.setText("Masuk dengan Google");
   go.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(MainActivity.HOME+"?fq=login")));}catch(Exception e){notice("Browser tidak tersedia");}});root.addView(go);
