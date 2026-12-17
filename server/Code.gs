@@ -553,6 +553,23 @@ function fqAdmin_(p){
    cache.remove(legacy);
    return fqJson_({expired:true,error:'Sesi berakhir atau akses dicabut. Masuk kembali.'});
   }
+  if(op==='addAdmin'){
+   if(role!=='Super Admin'||email!==props.getProperty('ADMIN_EMAIL'))
+    return fqJson_({error:'Hanya Super Admin yang dapat menambah admin.'});
+   const address=String(p.payload||'').trim().toLowerCase();
+   if(address.length>254||address.includes('..')||!(/^[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:[.][a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(address))||address.includes('.@'))
+    return fqJson_({error:'Periksa alamat email akun Google.'});
+   if(address===email)return fqJson_({error:'Akun ini sudah menjadi Super Admin.'});
+   const admins=SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheetByName('Admin');
+   if(!admins||admins.getRange(1,1,1,3).getDisplayValues()[0].map(v=>v.trim().toLowerCase()).join('|')!=='email|peran|status')
+    return fqJson_({error:'Periksa kolom Email, Peran dan Status pada tab Admin.'});
+   const last=admins.getLastRow();
+   if(last>1&&admins.getRange(2,1,last-1,1).getDisplayValues().some(row=>row[0].trim().toLowerCase()===address))
+    return fqJson_({error:'Email sudah terdaftar. Peran dan status lama tetap dipertahankan.'});
+   admins.appendRow([address,'Admin','Aktif']);
+   SpreadsheetApp.flush();
+   return fqJson_({ok:true,added:true});
+  }
   const rev=props.getProperty('FQ_EDIT_REV')||'';
   if(!props.getProperty('FQ_PRIVATE_SHEET'))return fqJson_({error:'Pemilik perlu menjalankan siapkanAdminHP.'});
   if(op==='load'&&!rev)return fqJson_({ok:true,rev,state:null,role});

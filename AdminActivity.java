@@ -138,6 +138,13 @@ public class AdminActivity extends Activity {
    final JSONObject r=result;
    runOnUiThread(()->{
     if(isDestroyed()||isFinishing()||closing)return;
+    if(op.equals("addAdmin")){
+     String message=r.optBoolean("added")?data+" sudah aktif sebagai Admin. Silakan masuk dengan Google di APK.":
+       r.optString("error","Admin belum ditambahkan. Perbarui deployment Code.gs ke 2.1.1.");
+     new AlertDialog.Builder(this).setTitle(r.optBoolean("added")?"Admin ditambahkan":"Periksa penambahan admin")
+      .setMessage(message).setPositiveButton("Tutup",null).show();
+     return;
+    }
     if(op.equals("login")){
      submit.setEnabled(true);submit.setText("Buka menu admin");
      if(!r.optBoolean("ok")||!r.optString("token").matches("[a-f0-9]{64}")){notice(r.optString("error","Kode tidak berlaku"));return;}
@@ -151,7 +158,34 @@ public class AdminActivity extends Activity {
    });
   });
  }
+ // Only the native confirmation can submit an address. Never accept it from WebView frames.
+ private void addAdminDialog(){
+  if(closing||isFinishing()||token.isEmpty())return;
+  EditText field=new EditText(this);
+  field.setSingleLine();field.setHint("Email akun Google");
+  field.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+  int pad=(int)(24*getResources().getDisplayMetrics().density);
+  AlertDialog form=new AlertDialog.Builder(this).setTitle("Tambah admin")
+   .setMessage("Masukkan akun Google pengurus yang akan diberi akses admin.")
+   .setView(field).setNegativeButton("Batal",null).setPositiveButton("Lanjut",null).create();
+  form.show();
+  field.setPadding(pad,pad/2,pad,pad/2);
+  form.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   String address=field.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+   if(address.length()>254||!address.matches("[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9.-]+")||
+     !android.util.Patterns.EMAIL_ADDRESS.matcher(address).matches()){
+    field.setError("Periksa alamat email");return;
+   }
+   new AlertDialog.Builder(this).setTitle("Beri akses Admin?")
+    .setMessage(address+"\n\nAkun ini dapat melihat dan mengubah data santri serta menerbitkan laporan.")
+    .setNegativeButton("Kembali",null).setPositiveButton("Tambah admin",(d,i)->{
+     form.dismiss();
+     if(!closing&&!isFinishing()){notice("Mendaftarkan admin…");request("addAdmin","",address,0);}
+    }).show();
+  });
+ }
  public class Bridge {
+  @JavascriptInterface public void addAdmin(){runOnUiThread(()->addAdminDialog());}
   @JavascriptInterface public String draft(){
    if(closing||token.isEmpty())return "";
    try{return readPrivate(draftName);}catch(FileNotFoundException ex){return "";}catch(Exception ex){return "invalid";}
