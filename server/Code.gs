@@ -489,6 +489,17 @@ function doPost(e){
 function propsFq_(){return PropertiesService.getScriptProperties()}
 function randomFq_(){return (Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'')}
 function hashFq_(value){return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,value))}
+// Keputusan pencocokan PIN hanya dapat diubah Admin dan Super Admin.
+function fqSameFixLog_(db,rev,body){
+ let previous=[];
+ if(rev){
+  const sheet=db.getSheetByName(rev.split('.')[0]);
+  const packed=sheet.getRange(1,1,sheet.getLastRow(),1).getValues().map(row=>row[0].slice(2)).join('');
+  if(hashFq_(packed)!==rev.split('.')[1])throw Error('Versi pusat tidak cocok');
+  previous=JSON.parse(unpackText_(packed)).fixLog||[];
+ }
+ return JSON.stringify(previous)===JSON.stringify(body.fixLog||[]);
+}
 function fqRole_(mail){
  const p=propsFq_();
  if(mail && mail===p.getProperty('ADMIN_EMAIL'))return 'Super Admin';
@@ -597,6 +608,7 @@ function fqAdmin_(p){
   const body=JSON.parse(p.payload);
   if(body.version!==1||!Array.isArray(body.master)||!body.months||!body.settings)throw Error();
   if(!body.master.length&&!Object.keys(body.months).length)return fqJson_({error:'Data kosong tidak dapat disimpan.'});
+  if(role==='Operator'&&p.rev===rev&&!fqSameFixLog_(ss,rev,body))return fqJson_({error:'Hanya Admin dan Super Admin yang dapat mengubah keputusan Fix Data.'});
   return fqJson_(fqEnqueue_(ss,props,email,p.rev,p.payload));
  }catch(e){return fqJson_({error:'Periksa kode, sesi admin, izin dan konfigurasi database pusat.'})}
  finally{if(lock.hasLock())lock.releaseLock()}
@@ -666,12 +678,18 @@ function fqApply_(db,q,n,row,p){
  const rev=p.getProperty('FQ_EDIT_REV')||'';
  const target=row[5];
  if(rev!==target){
-  if(row[4]!==rev||!fqRole_(row[2].slice(2))){
+  const currentRole=fqRole_(row[2].slice(2));
+  if(row[4]!==rev||!currentRole){
    q.getRange(n,4).setValue('Bentrok');
    SpreadsheetApp.flush();
    return;
   }
   const packed=fqQueueBody_(q,n,row);
+  if(currentRole==='Operator'&&!fqSameFixLog_(db,rev,JSON.parse(unpackText_(packed)))){
+   q.getRange(n,4).setValue('Bentrok');
+   SpreadsheetApp.flush();
+   return;
+  }
   const slot=rev.split('.')[0]==='FQ_A'?'FQ_B':'FQ_A';
   if(target!==slot+'.'+row[7]+'.'+row[0].slice(2,12))throw Error('Versi tidak sah');
   const sheet=db.getSheetByName(slot)||db.insertSheet(slot);
