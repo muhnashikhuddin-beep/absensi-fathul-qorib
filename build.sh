@@ -22,7 +22,7 @@ unset KEYSTORE_B64
 keytool -exportcert -keystore "$work/fq.p12" -storetype PKCS12 -alias "$alias_name" -storepass:env KEYSTORE_PASSWORD -file "$work/cert.der"
 actual=$(sha256sum "$work/cert.der" | cut -d ' ' -f 1)
 [[ "$actual" == "$expected" ]] || { echo "::error::Sertifikat berbeda dari kunci rilis Absensi FQ"; exit 1; }
-apk="out/Absensi-FQ-2.2.15-Signed.apk"
+apk="out/Absensi-FQ-2.2.16-Signed.apk"
 "$tools/apksigner" sign --ks "$work/fq.p12" --ks-type PKCS12 --ks-key-alias "$alias_name" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$work/signed.apk" "$work/aligned.apk"
 "$tools/apksigner" verify --verbose --print-certs "$work/signed.apk" | tee "$work/verify.txt"
 grep -Fxiq "Signer #1 certificate SHA-256 digest: $expected" "$work/verify.txt"
