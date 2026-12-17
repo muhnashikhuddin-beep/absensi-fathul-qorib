@@ -449,6 +449,7 @@ body.menuOpen #fqDock button[aria-current]:not([aria-expanded]){color:var(--mute
 .fq-unit .unitPct,.unitRatio{display:block;margin-top:3px}
 .unitPct{font-size:15px;font-weight:700;color:#17513e}
 .unitRatio{font-size:11px;color:#40584e}
+.fx .fxSource{margin:12px 0 0;padding:10px 0 0;border-top:1px solid #e1ebe5}.fx .fxSource summary{font-size:12px;color:#53685e;font-weight:600}.fx .fxFile{padding:8px 10px;background:#f3f7f5;border-radius:9px;margin-bottom:6px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.fx .fxCaution{background:#fff4de;color:#654315;padding:10px;border-radius:9px}.fxCase .row,.fx .row{flex-wrap:wrap;gap:6px}.fxCase button{font-size:13px;padding:8px 10px}
 .fxLines{margin:10px 0;border:1px solid #dce9e2;border-radius:12px;overflow:hidden}.fxLine{padding:9px 11px;display:grid;gap:3px}.fxLine:first-child{background:#eef6f1}.fxLine+.fxLine{border-top:1px solid #e2ebe5}.fxLine span{font-size:12px;color:#466456}.fxLine b{font-size:13px;overflow-wrap:anywhere}.fxPair details{margin:12px 0}.fxPair .row{display:flex;flex-wrap:wrap;gap:6px}.fxPair .row button{font-size:13px;padding:8px 10px;flex:auto;min-height:44px}
 .fx article{border-top:1px solid #deebe4;padding:14px 0;overflow-wrap:anywhere}.fx p{margin:6px 0 10px;font-size:14px}.fx small{display:block;color:#53665d;line-height:1.5;margin-bottom:9px;overflow-wrap:anywhere}.fx input{width:100%;margin:10px 0}.fx summary{cursor:pointer;font-weight:700}.fx button{min-height:40px}.fx h2{font-size:19px}.fx h3{margin-top:18px}#view button.finger-link{display:inline;background:none;color:#195440;font:inherit;font-weight:700;padding:0;min-height:0;border:0;text-align:left;white-space:normal;text-decoration:underline;text-decoration-color:#bed8ca;text-underline-offset:2px;overflow-wrap:anywhere;box-shadow:none}
 #dlg:has(#fpCalendar){position:fixed;inset:auto 0 0;margin:0 auto;padding:0 14px 16px;border:0;width:min(100%,480px);max-width:100%;max-height:93vh;border-radius:18px 18px 0 0;overscroll-behavior:contain;background:white;color:#20372e}
@@ -466,7 +467,7 @@ body.menuOpen #fqDock button[aria-current]:not([aria-expanded]){color:var(--mute
 .fpGrid span{display:flex;justify-content:center;align-items:center;gap:4px;height:13px;font-size:11px}
 .fpGrid i{width:7px;height:7px;border-radius:50%;border:1.5px solid #234c3d}
 .fpGrid .fpP{background:#195440}.fpGrid .fpL{background:#c7ccc9;border-color:#c7ccc9}
-</style><style>.cmpStrip{height:6px;display:flex;border-radius:4px;overflow:hidden;background:#e5ebe7;margin:0 0 9px}.cmpStrip>span{display:block;flex:0 1 auto}.cmpStrip,body .fqStack,.fqStrip,.att-track{gap:1px;background:#fff}.fqStack>span{flex-shrink:1}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><div id="phoneStatus" role="status">Memuat…</div><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.2.16</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqShade" hidden></div><section id="fqTools" hidden aria-label="Panel bawah"><div id="trayBody" hidden></div><div class="trayBar"><div id="traySearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="trayQuery" type="search" autocomplete="off" enterkeyhint="search"></div><b id="trayTitle" hidden></b><button id="traySave" hidden>Simpan</button><button id="trayToggle" aria-controls="trayBody" aria-expanded="false">Buka ▴</button></div></section><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><div id="menuShade" hidden onclick="closeModal()"></div><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
+</style><style>.cmpStrip{height:6px;display:flex;border-radius:4px;overflow:hidden;background:#e5ebe7;margin:0 0 9px}.cmpStrip>span{display:block;flex:0 1 auto}.cmpStrip,body .fqStack,.fqStrip,.att-track{gap:1px;background:#fff}.fqStack>span{flex-shrink:1}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><div id="phoneStatus" role="status">Memuat…</div><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.2.17</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqShade" hidden></div><section id="fqTools" hidden aria-label="Panel bawah"><div id="trayBody" hidden></div><div class="trayBar"><div id="traySearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="trayQuery" type="search" autocomplete="off" enterkeyhint="search"></div><b id="trayTitle" hidden></b><button id="traySave" hidden>Simpan</button><button id="trayToggle" aria-controls="trayBody" aria-expanded="false">Buka ▴</button></div></section><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><div id="menuShade" hidden onclick="closeModal()"></div><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
 'use strict';
 function fqLast(a){return a==null?undefined:a[a.length-1]}
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), str=x=>String(x??'').trim(), pin=x=>str(x).replace(/^0+(?=\d)/,'').replace(/\.0+$/,''), int=x=>Math.max(0,Math.trunc(Number(x)||0));
@@ -594,6 +595,7 @@ const fxDeferred=new Set();
 function fxShortName(n,full){
  const a=fxNorm(n),b=fxNorm(full);
  if(!a||!b)return false;
+ if(/^m\b/i.test(str(n))&&/^(muhammad|mohammad|muhamad|mohamad)/.test(b)&&a.length>=6&&a.slice(1)===b.replace(/^(muhammad|mohammad|muhamad|mohamad)/,''))return true;
  if(a===b||(a.length>=6&&b.startsWith(a)))return true;
  // Compare ordered words for suggestions only. Keep original spellings in the audit log.
  const words=v=>str(v).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -621,14 +623,14 @@ function fxGroup(items,files,plan){
   const k=fxNorm(s.nama);
   byName.set(k,byName.has(k)?null:s)
  }
- for(const x of items)if(x.reason.startsWith('Nama mesin berbeda ·'))warnings.set(x.p,x);
+ for(const x of items)if(x.reason.startsWith('Nama mesin berbeda ·')||x.reason==='Belum ada fingerprint')warnings.set(x.p,x);
  const suggestions=[];
  for(const x of items){
   if(!x.link||x.reason!=='PIN tidak ada di induk bulan ini'||plan.route.has(x.p))continue;
   const src=files.get(x.p),s=byName.get(fxNorm(x.nama));
   if(!src||!s||!s.lokal||s.status||plan.alerts.has(s.pin)||plan.route.has(s.pin))continue;
   const w=warnings.get(s.pin),target=files.get(s.pin);
-  if(!w||!target||![...target.names].every(n=>fxShortName(n,s.nama)))continue;
+  if(!w||target&&![...target.names].every(n=>fxShortName(n,s.nama)))continue;
   const key=JSON.stringify([x.signature,w.signature]);
   if(rejected.has(key)){x.rejected=s.pin;continue}
   suggestions.push({x,s,w,key});
@@ -641,26 +643,80 @@ function fxGroup(items,files,plan){
 }
 function fxPairRows(p,s){
  const row=(label,id,n)=>'<div class="fxLine"><span>'+label+' · PIN '+esc(id)+'</span><b>'+esc(n)+'</b></div>';
- const machine=id=>!fxContext.files.has(id)&&(+fxContext.m.master.find(v=>v.pin===id)?.lokal===9||fxContext.m.adjust[id]?.manual)?row('Non-finger',id,fxManualInfo(fxContext.m,id)):row('Finger',id,[...fxContext.files.get(id)?.names||[]].join(' / ')||'Belum ada catatan');
- return '<div class="fxLines">'+row('Induk',s.pin,s.nama)+machine(s.pin)+machine(p)+'</div>'
+ const machine=id=>!fxContext.files.has(id)&&(+fxContext.m.master.find(v=>v.pin===id)?.lokal===9||fxContext.m.adjust[id]?.manual)?row('Non-finger',id,fxManualInfo(fxContext.m,id)):row(id===s.pin?'Data induk':'Mesin',id,fxCount(id)+(fxContext.files.has(id)&&[...fxContext.files.get(id).names].some(n=>fxNorm(n)!==fxNorm(s.nama))?' · '+[...fxContext.files.get(id).names].join(' / '):''));
+ return '<div class="fxLines">'+machine(s.pin)+machine(p)+'</div>'
+}
+function fxCount(id){
+ const z=fxContext.files.get(id);
+ if(!z)return 'Tidak ditemukan di berkas mesin';
+ return z.days.size?'Tercatat hadir '+z.days.size+' hari':'Tidak ada tanda hadir'
+}
+function fxDetails(ids,extra=''){
+ const c=fxContext,monthLabel=esc(monthName(c.m));
+ const body=[...new Set(ids)].map(id=>{
+  const z=c.files.get(id);
+  if(!z)return '<p>PIN '+esc(id)+' · Tidak ditemukan di berkas bulan ini.</p>';
+  return '<p><b>PIN '+esc(id)+'</b></p>'+z.parts.map(part=>
+   '<div class="fxFile"><b>'+monthLabel+' · Jam '+part.slot+'</b><div>'+esc(part.file||'Berkas tanpa nama')+'</div><div>'+(part.days.length?'Hadir tanggal '+part.days.join(', '):'Tidak ada tanda hadir')+'</div></div>'
+  ).join('')
+ }).join('');
+ return '<details class="fxSource"><summary>Rincian berkas dan tanggal</summary>'+body+extra+'</details>'
+}
+function fxProblem(x){
+ const r=x.reason;
+ if(r.startsWith('Nama mesin berbeda'))return 'Apakah “'+[...fxContext.files.get(x.p).names].join(' / ')+'” nama santri ini di mesin?';
+ if(r==='PIN tidak ada di induk bulan ini')return 'PIN ini ada di mesin, tetapi belum terdaftar di Data Induk bulan ini. Cari PIN santri yang sesuai.';
+ if(r==='Belum ada fingerprint')return 'Belum ada data mesin untuk santri ini. Periksa PIN lain atau isi Data Manual.';
+ if(r.startsWith('Hanya ada Jam'))return 'Sebagian data absensi belum ditemukan. Periksa apakah santri memakai PIN lain.';
+ if(r.startsWith('Konflik Jam'))return 'Dua catatan absensi tidak cocok. Periksa tanggal yang bermasalah.';
+ if(r.startsWith('Nama sama di induk'))return 'Ada dua PIN dengan nama yang sama. Periksa apakah keduanya milik satu santri.';
+ if(r.includes('melebihi panjang bulan'))return 'Hari aktif lebih banyak dari jumlah hari bulan ini. Periksa Data Manual.';
+ return r
+}
+function fxDelay(i){
+ const c=fxContext,x=c.items[i],key=x.pairKey||x.signature;
+ if($('dlg').open)closeModal();
+ if(fxDeferred.has(key))fxDeferred.delete(key);else fxDeferred.add(key);
+ c.items=fxGroupOrder(c.items);fxPage=0;fxList();
+ toast(fxDeferred.has(key)?'Ditunda sampai akhir daftar selama sesi ini.':'Kasus dikembalikan.')
+}
+function fxJump(i,tabIndex){
+ const x=fxContext.items[i],p=x.pair?.pin||x.p;
+ if($('dlg').open)closeModal();
+ filters[tabs[tabIndex]]={q:p,fixPin:p};entryPages[tabs[tabIndex]]=1;
+ fqGo(tabs[tabIndex])
+}
+function fxTools(x){
+ if(!fxAllowed()||x.i<0)return '';
+ const p=x.pair?.pin||x.p,r=fxContext.rowIndex.get(p);
+ const manual=r&&manualEligible(r)&&x.go!==2;
+ return (manual?'<button onclick="fxJump('+x.i+',3)">Gunakan data manual</button>':'')+
+ (x.go===2?'<button onclick="fxJump('+x.i+',2)">Periksa izin</button>':'')+
+ '<button onclick="fxDelay('+x.i+')">'+(fxDeferred.has(x.pairKey||x.signature)?'Periksa sekarang':'Tunda')+'</button>'
+}
+function fxSingle(x){
+ const canFind=x.link||x.reason==='Belum ada fingerprint';
+ return `<article class="fxCase"><b>${esc(x.nama||'Absensi')} ${x.p?'· PIN '+esc(x.p):''}</b>
+ <p>${esc(fxProblem(x))}</p>${x.p?'<small>'+fxCount(x.p)+'</small>':''}
+ <div class="row"><button class="primary" onclick="fxReview(${x.i})">${canFind?'Cari PIN lain':'Periksa'}</button>${fxTools(x)}</div>
+ ${x.p?fxDetails([x.p]):''}</article>`
 }
 function fxPairCard(x){
- const s=x.pair,paused=fxDeferred.has(x.pairKey);
- return `<article class="fxPair"><b>${esc(s.nama)}</b><p>${esc([s.kelas,s.kamar,s.khos,'Lokal '+s.lokal].filter(Boolean).join(' · '))}</p>
- <small>${paused?'Ditunda · ':''}Nama mesin berbeda dan PIN ${esc(x.p)} belum terdaftar.</small>
+ const s=x.pair,noMarks=!fxContext.files.get(s.pin)?.days.size&&!fxContext.files.get(x.p)?.days.size;
+ return `<article class="fxPair"><b>${esc(s.nama)}</b><p>${esc([s.kelas,s.kamar,'Lokal '+s.lokal].filter(Boolean).join(' · '))}</p>
+ ${fxDeferred.has(x.pairKey)?'<small>Ditunda</small>':''}
+ <p>Apakah kedua PIN ini milik satu santri?</p>
  ${fxPairRows(x.p,s)}
- <details><summary>Lihat tanggal dan berkas</summary>${[s.pin,x.p].map(id=>'<p>PIN '+esc(id)+' · '+esc(fxDates(fxContext.files.get(id)))+'</p>').join('')}</details>
- ${fxAllowed()?`<div class="row"><button class="primary" onclick="fxPairAction(${x.i},'same')">Orang yang sama</button><button onclick="fxPairAction(${x.i},'different')">Orang berbeda</button><button onclick="fxPairAction(${x.i},'later')">${paused?'Periksa sekarang':'Tunda'}</button></div>`:''}</article>`
+ ${noMarks?'<p class="fxCaution">Kedua PIN belum menunjukkan kehadiran. Periksa PIN lain atau Data Manual sebelum menyimpulkan santri ghoib.</p>':''}
+ ${fxAllowed()?`<div class="row"><button class="primary" onclick="fxPairAction(${x.i},'same')">Orang yang sama</button><button onclick="fxPairAction(${x.i},'different')">Orang berbeda</button><button onclick="fxReview(${x.i})">Cari PIN lain</button>${fxTools(x)}</div>`:''}
+ ${fxDetails([s.pin,x.p])}</article>`
 }
+
 function fxPairAction(i,action){
  if(!fxReady())return;
  const c=fxContext,x=c.items[i],s=x.pair;
  if(!s)return;
- if(action==='later'){
-  const paused=fxDeferred.has(x.pairKey);
-  if(paused)fxDeferred.delete(x.pairKey);else fxDeferred.add(x.pairKey);
-  c.items=fxGroupOrder(c.items);fxPage=0;fxList();toast(paused?'Kasus dikembalikan.':'Dipindah ke akhir daftar selama sesi ini.');return
- }
+ 
  if(action==='different'){
   if(confirm('Pisahkan usulan PIN '+x.p+' dan '+s.pin+'? Kedua peringatan tetap dapat diperiksa.'))fxSave({action:'Orang berbeda',from:x.p,rejectedPair:x.pairKey,label:x.nama+' · PIN '+x.p+' dan '+s.pin});
   return
@@ -670,7 +726,7 @@ function fxPairAction(i,action){
   c.candidates=[{s}];c.pending=null;fxPreview(0)
  }
 }
-function fxGroupOrder(items){return items.sort((a,b)=>Number(fxDeferred.has(a.pairKey))-Number(fxDeferred.has(b.pairKey)))}
+function fxGroupOrder(items){return items.sort((a,b)=>Number(fxDeferred.has(a.pairKey||a.signature))-Number(fxDeferred.has(b.pairKey||b.signature)))}
 function fxScan(m){
  const plan=fxPlan(m,state),known=new Map(plan.master.map(s=>[s.pin,s])),files=new Map(),items=[],seen=new Set();
  const ignored=new Set(fxActive(state).filter(e=>!e.to).map(e=>e.signature));
@@ -680,13 +736,14 @@ function fxScan(m){
   const offsets=calendar.byFile.get(f);
   for(const row of f.rows){
    const p=row.pin;
-   if(!files.has(p))files.set(p,{pin:p,names:new Set(),slots:new Set(),sources:new Set(),days:new Set(),cells:new Map(),clash:new Set()});
+   if(!files.has(p))files.set(p,{pin:p,names:new Set(),slots:new Set(),parts:[],sources:new Set(),days:new Set(),cells:new Map(),clash:new Set()});
    const z=files.get(p);z.names.add(row.nama);z.slots.add(slot+1);z.sources.add(f.name);
+   const part={slot:slot+1,file:f.name,days:[]};z.parts.push(part);
    row.days.forEach((v,i)=>{
     if(v!=='A'&&v!=='P')return;
     const d=offsets[i]+(m.startDay||1),k=d*2+slot;
     if(z.cells.has(k)&&z.cells.get(k)!==v)z.clash.add(d);
-    z.cells.set(k,mergeFinger(z.cells.get(k),v));if(v==='P')z.days.add(d)
+    z.cells.set(k,mergeFinger(z.cells.get(k),v));if(v==='P'){z.days.add(d);part.days.push(d)}
    })
   }
  }
@@ -734,7 +791,7 @@ function fxScan(m){
   }
   if(r.errors.length)add(r.pin,r.nama,r.errors.join(' · '),false,r.manual?3:2)
  }
- return {items:fxGroup(items,files,plan),files,plan}
+ return {items:fxGroup(items,files,plan),files,plan,rowIndex:new Map(data.map(r=>[r.pin,r]))}
 }
 let fxContext,fxPage=0,fxQuery='';
 function fxAllowed(){return ['Admin','Super Admin'].includes(role)}
@@ -766,10 +823,10 @@ function fxOldReview(i){
 function fxPerson(s){return [s.nama,'PIN '+s.pin,s.kelas,s.kamar,s.khos,s.lokal&&'Lokal '+s.lokal+(+s.lokal===9?' · Non-finger':'')].filter(Boolean).join(' · ')}
 function fxView(m){
  const scan=fxScan(m),live=fxActive(state),log=state.fixLog||[];
- fxContext={...scan,m,db:state,serial:serialFQ};
+ fxContext={rowIndex:new Map(),...scan,m,db:state,serial:serialFQ};
  fxPage=0;fxQuery='';
  return `<section class="card fx"><h2>Fix Data · ${scan.items.length}</h2><p>${esc(monthName(m))} · Menunggu pemeriksaan</p>
- <small>${fxAllowed()?'Periksa identitas dan tanggal sebelum menggabungkan.':'Hanya Admin dan Super Admin yang dapat menyetujui.'}</small>
+ <small>${fxAllowed()?'Pilih tindakan untuk setiap santri. Penggabungan perlu persetujuan Anda.':'Hanya Admin dan Super Admin yang dapat menyetujui.'}</small>
  ${fxAllowed()?'<button type="button" onclick="fxChooseOld()">Cari pasangan PIN</button>':''}
  <input type="search" placeholder="Cari nama, PIN atau masalah" aria-label="Cari kasus" oninput="fxQuery=this.value;fxPage=0;fxList()">
  <div id="fxList"></div></section>
@@ -777,21 +834,18 @@ function fxView(m){
 }
 function fxList(){
  const all=fxContext.items,rr=all.map((x,i)=>({...x,i})).filter(x=>[x.p,x.nama,x.reason,x.pair?.pin,x.otherReason].join(' ').toLowerCase().includes(fxQuery.toLowerCase()));
- $('fxList').innerHTML=rr.slice(fxPage*15,fxPage*15+15).map(x=>x.pair?fxPairCard(x):`<article><b>${esc(x.nama||'Data finger')} ${x.p?'· PIN '+esc(x.p):''}</b><p>${esc(x.reason)}</p><div class="row"><button class="primary" onclick="fxReview(${x.i})">Periksa</button><button onclick="fqGo(tabs[${x.go}])">${esc(tabs[x.go])}</button></div></article>`).join('')+(rr.length>15?`<div class="row"><button ${!fxPage?'disabled':''} onclick="fxPage--;fxList()">‹</button>${fxPage+1} / ${Math.ceil(rr.length/15)}<button ${(fxPage+1)*15>=rr.length?'disabled':''} onclick="fxPage++;fxList()">›</button></div>`:'')+(!rr.length?'<p>Tidak ada kasus yang cocok.</p>':'')
+ $('fxList').innerHTML=rr.slice(fxPage*15,fxPage*15+15).map(x=>x.pair?fxPairCard(x):fxSingle(x)).join('')+(rr.length>15?`<div class="row"><button ${!fxPage?'disabled':''} onclick="fxPage--;fxList()">‹</button>${fxPage+1} / ${Math.ceil(rr.length/15)}<button ${(fxPage+1)*15>=rr.length?'disabled':''} onclick="fxPage++;fxList()">›</button></div>`:'')+(!rr.length?'<p>Tidak ada kasus yang cocok.</p>':'')
 }
-function fxDates(z){
- if(!z)return 'Tidak ada catatan mesin';
- return 'Jam '+[...z.slots].join(' dan ')+' · Hadir tanggal '+([...z.days].sort((a,b)=>a-b).join(', ')||'—')+' · '+[...z.sources].join(', ')
-}
+
 function fxReview(i){
- const c=fxContext,x=i===-1?c.manualSource:c.items[i];if(!x.p)return fqGo(tabs[1]);
+ const c=fxContext,x=i===-1?{...c.manualSource,i}:{...c.items[i],i,pair:null};if(x.reason==='Belum ada fingerprint')x.link=true;if(!x.p)return fqGo(tabs[1]);
  const z=c.files.get(x.p),prior=x.chosen||[...Object.values(state.months)].sort((a,b)=>b.year-a.year||b.month-a.month).map(m=>m.master.find(s=>s.pin===x.p)).find(s=>s&&fxScore(s.nama,x.nama)>=70);
  const names=[...new Set([...(z?.names||[]),...(prior?[prior.nama]:[]),...(c.m.master.filter(s=>s.pin===x.p).map(s=>s.nama))])];
  if(!names.length)names.push(x.nama);
  c.source={x,names,z,prior};
- modal(`<div class="fx"><div class="row spread"><h2>Periksa identitas</h2><button onclick="closeModal()">Tutup</button></div><b>${esc(x.nama)} · PIN ${esc(x.p)}</b><p>${esc(x.reason)}</p><small>${prior?esc(fxPerson(prior))+'<br>':''}${esc(fxDates(z))}</small>
- ${x.link?`<h3>Calon di induk bulan ini</h3><input id="fxFind" type="search" placeholder="Cari nama atau PIN lain" aria-label="Cari calon"><div id="fxMatches"></div>`:''}
- ${fxAllowed()&&!x.chosen?'<button onclick="fxIgnore()">'+(x.link?'Bukan orang yang sama · lewati kasus':'Tandai sudah diperiksa')+'</button>':''}</div>`);
+ modal(`<div class="fx"><div class="row spread"><h2>Periksa santri</h2><button onclick="closeModal()">Tutup</button></div><b>${esc(x.nama)} · PIN ${esc(x.p)}</b><p>${esc(fxProblem(x))}</p><small>${fxCount(x.p)}</small>
+ ${x.link?`<h3>Cari di Data Induk</h3><input id="fxFind" type="search" placeholder="Nama atau PIN lain" aria-label="Cari calon"><div id="fxMatches"></div>`:''}
+ <div class="row">${fxAllowed()&&!x.chosen?'<button onclick="fxIgnore()">'+(x.link?'Lewati kasus ini':x.reason.startsWith('Nama mesin berbeda')?'Ya, nama ini benar':'Sudah diperiksa')+'</button>':''}${fxTools(x)}</div><div id="fxMore">${fxDetails([x.p])}</div></div>`);
  if(!x.link)return;
  const candidates=c.plan.master.filter(s=>s.lokal&&!s.status&&s.pin!==x.p&&s.pin!==x.rejected).map(s=>{
   const score=Math.max(...names.map(n=>fxScore(n,s.nama)));
@@ -803,7 +857,9 @@ function fxReview(i){
  c.candidates=candidates;
  function draw(){
   const q=fxNorm($('fxFind').value);
-  $('fxMatches').innerHTML=candidates.map((a,j)=>({...a,j})).filter(a=>q?fxNorm(a.s.nama).includes(q)||str(a.s.pin).includes(q):a.score>=60).sort((a,b)=>Number(b.s.pin===q)-Number(a.s.pin===q)).slice(0,8).map(a=>`<article><b>${esc(fxPerson(a.s))}</b><p>Kemiripan nama ${a.score}%${a.extra.length?' · '+a.extra.join(', ')+' sama':''}${a.split?' · Jam saling melengkapi':''}${a.consecutive?' · Tanggal berurutan':''}</p><small>${+a.s.lokal===9?esc(fxManualInfo(c.m,a.s.pin))+'<br>':''}Nama mesin · ${esc([...c.files.get(a.s.pin)?.names||[]].join(' / ')||'—')}<br>${esc(fxDates(c.files.get(a.s.pin)))}</small>${fxAllowed()?'<button class="primary" onclick="fxPreview('+a.j+')">Tinjau penggabungan</button>':''}</article>`).join('')||'<p>Tidak ada calon yang cocok. Cari manual atau periksa Data Induk.</p>'
+  const shown=candidates.map((a,j)=>({...a,j})).filter(a=>q?fxNorm(a.s.nama).includes(q)||str(a.s.pin).includes(q):a.score>=60).sort((a,b)=>Number(b.s.pin===q)-Number(a.s.pin===q)).slice(0,8);
+  $('fxMatches').innerHTML=shown.map(a=>`<article><b>${esc(fxPerson(a.s))}</b><p>${a.score===100?'Nama sama':'Kemiripan nama '+a.score+'%'} · ${fxCount(a.s.pin)}</p><small>${+a.s.lokal===9?esc(fxManualInfo(c.m,a.s.pin)):esc([...(c.files.get(a.s.pin)?.names||[])].join(' / '))}</small>${fxAllowed()?'<button class="primary" onclick="fxPreview('+a.j+')">Tinjau penggabungan</button>':''}</article>`).join('')||'<p>Belum ditemukan. Coba nama atau PIN lain.</p>';
+  $('fxMore').innerHTML=fxDetails([x.p,...shown.map(a=>a.s.pin)])
  }
  $('fxFind').oninput=draw;draw()
 }
@@ -821,7 +877,7 @@ function fxPreview(j){
  if(names.some(n=>fxScore(n,names[0])<60))return alert('Ada nama yang sangat berbeda pada PIN sumber. Periksa berkas finger terlebih dahulu.');
  const verify=!!other&&[...other.names].some(n=>fxScore(n,s.nama)<70&&!fxShortName(n,s.nama));
  c.verifyName=verify;
- const entry={from:x.p,to:s.pin,target:s.nama,targetNames:[...other?.names||[]],names,action:'Gabungkan',label:(x.pair===s||verify)?s.nama+' · Nama mesin '+[...other.names].join(' / '):x.nama+' → '+s.nama};
+ const entry={from:x.p,to:s.pin,target:s.nama,targetNames:[...other?.names||[]],names,action:'Gabungkan',label:(other&&(x.pair===s||verify))?s.nama+' · Nama mesin '+[...other.names].join(' / '):x.nama+' → '+s.nama};
  const test={...state,fixLog:[...(state.fixLog||[]),entry]},plan=fxPlan(c.m,test);
  if(plan.alerts.has(s.pin))return alert(plan.alerts.get(s.pin));
  const overlaps=new Set(),clashes=new Set();
@@ -832,17 +888,19 @@ function fxPreview(j){
  const recap=r=>r.complete?'Hadir '+r.hadir+' · Izin '+r.izin+' · Ghoib '+r.n.G+' · Nilai ta’ziran '+r.tk:(+r.lokal===9&&!r.manual?'Menunggu Data Manual':'Belum lengkap · '+r.errors.join(', '));
  const impact=Object.values(state.months).filter(m=>m.master.some(a=>a.pin===x.p)||m.adjust[x.p]||m.files.flat().some(f=>f.rows.some(r=>r.pin===x.p))).map(m=>monthName(m)+(fxPlan(m,test).alerts.has(s.pin)?' (ditunda)':''));
  c.pending=entry;
- modal(`<div class="fx"><h2>Tinjau penggabungan</h2>${fxPairRows(x.p,s)}<p>${esc(x.nama)} · PIN ${esc(x.p)} → ${esc(fxPerson(s))}</p>
- <p>PIN lama menjadi alias untuk semua bulan dan impor berikutnya selama nama cocok. Berkas asli tetap disimpan.</p>
- <small>${esc(impact.join(', '))}</small>${+s.lokal===9||after.manual?'<article><b>Rekap bulanan dari Data Manual</b><p>Gunakan jumlah satu bulan penuh. Hari finger tidak ditambahkan lagi.</p>'+(after.manual?'':'Lengkapi Data Manual setelah menautkan PIN.')+'</article>':`<article>Tanggal tumpang tindih · ${[...overlaps].join(', ')||'—'}<p>Hadir dan absen berbeda · ${[...clashes].join(', ')||'—'}</p>Setiap jam dihitung sekali. Jika ada catatan hadir, hasilnya hadir.</article>`}
+ const noMarks=!z?.days.size&&!other?.days.size&&!after.manual;
+ modal(`<div class="fx"><h2>Tinjau penggabungan</h2><b>${esc(s.nama)}</b><p>Hubungkan ${esc(x.nama)} (PIN ${esc(x.p)}) ke PIN utama ${esc(s.pin)}.</p>${fxPairRows(x.p,s)}
+ <small>Keputusan berlaku untuk bulan lain dan impor berikutnya selama nama cocok.</small>
+ ${noMarks?'<p class="fxCaution">Tidak ada tanda hadir pada kedua PIN. Periksa jumlah ghoib di bawah sebelum menyetujui.</p>':''}
+ ${+s.lokal===9||after.manual?'<p>Rekap mengikuti Data Manual satu bulan penuh. Hari finger tidak ditambahkan lagi.</p>':overlaps.size?'<p>'+overlaps.size+' tanggal tercatat di kedua PIN. Setiap jam dihitung sekali. Jika ada catatan hadir, hasilnya hadir.</p>':''}
  <article>Sebelum · PIN ${esc(s.pin)}<p>${esc(recap(before))}</p>Sesudah · ${esc(monthName(c.m))}<p>${esc(recap(after))}</p>${after.manual?'Rekap manual tetap berlaku.':''}</article>
  ${verify?`<div style="padding:12px;background:#fff4df;color:#673f14;border-radius:10px;margin-bottom:12px"><b>Nama mesin pada PIN ${esc(s.pin)} berbeda dari induk.</b><p>Periksa nama dan tanggal kedua PIN. Jika ragu, pilih Kembali.</p><label style="display:flex;gap:9px;align-items:center"><input id="fxVerified" type="checkbox" style="width:20px;height:20px;flex:none;margin:0" onchange="$('fxCommit').disabled=!this.checked">Saya sudah memastikan semua nama ini milik satu santri.</label></div>`:''}
- <div class="row"><button onclick="${x.pair===s?'closeModal()':'fxReview('+c.items.indexOf(x)+')'}">Kembali</button><button class="primary" id="fxCommit" ${verify?'disabled':''} onclick="fxApprove()">${x.pair===s?'Setujui dan gabungkan':'Gabungkan'}</button></div></div>`)
+ <div class="row"><button onclick="${x.pair===s?'closeModal()':'fxReview('+x.i+')'}">Kembali</button><button class="primary" id="fxCommit" ${verify?'disabled':''} onclick="fxApprove()">${x.pair===s?'Setujui dan gabungkan':'Gabungkan'}</button></div>${fxDetails([s.pin,x.p],'<p>Bulan terkait · '+esc(impact.join(', '))+'</p><p>Tanggal yang tercatat di kedua PIN · '+([...overlaps].join(', ')||'Tidak ada')+'</p><p>Tanggal dengan catatan berbeda · '+([...clashes].join(', ')||'Tidak ada')+'</p>')}</div>`);
 }
 function fxApprove(){if(fxContext.verifyName&&!$('fxVerified')?.checked)return;if(fxReady()&&fxContext.pending?.to&&(fxContext.source.x.pair||confirm('Pastikan kedua PIN milik santri yang sama. Simpan penggabungan?')))fxSave(fxContext.pending)}
 function fxIgnore(){
  const {x}=fxContext.source;
- if(fxReady()&&confirm('Lewati kasus ini di bulan terpilih tanpa mengubah absensi?'))fxSave({action:'Diperiksa',signature:x.signature,from:x.p,label:x.nama+' · '+x.reason})
+ if(fxReady()&&confirm('Tandai sudah diperiksa untuk bulan ini? Absensi tetap sama.'))fxSave({action:'Diperiksa',signature:x.signature,from:x.p,label:x.nama+' · '+x.reason})
 }
 function fxUndo(i){
  const a=state.fixLog?.[i];if(!fxReady()||!a||!fxActive(state).includes(a))return;
@@ -926,7 +984,7 @@ function takzirMin(){const v=Number(state.settings.tkMin);return Number.isIntege
 function takzirStatus(r){return !r.lokal||r.exempt||!r.complete||r.n.active<=0||!Number.isFinite(r.tk)?'unknown':r.tk>=takzirMin()?'yes':'no'}
 function takzirLabel(k){return k==='yes'?"Kena Ta’ziran":k==='no'?"Tidak kena Ta’ziran":'—'}
 function takzirOptions(v){return [['','Semua'],['yes',"Kena Ta’ziran"],['no',"Tidak kena Ta’ziran"],['unknown','Belum dapat dinilai']].map(([k,l])=>`<option value="${k}" ${k===(v||'')?'selected':''}>${l}</option>`).join('')}
-function filterRows(rows){let f=filters[tab]||{},q=str(f.q).toLowerCase();return rows.filter(s=>(!q||[s.pin,s.nama,s.khos,s.kelas,s.kamar].some(x=>str(x).toLowerCase().includes(q)))&&(!f.lokal||(f.lokal==='__none__'?!str(s.lokal):s.lokal===f.lokal))&&(!f.kelas||s.kelas===f.kelas)&&(!f.khos||s.khos===f.khos)&&(!f.kamar||s.kamar===f.kamar)&&(tab!=='Laporan Rinci'||!f.tk||takzirStatus(s)===f.tk)&&(!f.scope||(f.scope==='corrected'?s.manual&&+s.lokal!==9:f.scope==='complete'?s.complete&&!!s.lokal&&!s.exempt:f.scope==='incomplete'?s.lokal&&!s.exempt&&!s.complete:f.scope==='manual'?+s.lokal===9||(!s.exempt&&s.lokal&&!s.complete):f.scope==='wajib'?s.lokal&&!s.exempt:!s.lokal||s.exempt))).sort((a,b)=>{let k=f.sort||'pin';return ikCollate.compare(str(a[k]),str(b[k]))*(tab==='Data Induk'&&f.dir==='desc'?-1:1)})}
+function filterRows(rows){let f=filters[tab]||{},q=str(f.q).toLowerCase();return rows.filter(s=>(!f.fixPin||q!==str(f.fixPin).toLowerCase()||s.pin===f.fixPin)&&(!q||[s.pin,s.nama,s.khos,s.kelas,s.kamar].some(x=>str(x).toLowerCase().includes(q)))&&(!f.lokal||(f.lokal==='__none__'?!str(s.lokal):s.lokal===f.lokal))&&(!f.kelas||s.kelas===f.kelas)&&(!f.khos||s.khos===f.khos)&&(!f.kamar||s.kamar===f.kamar)&&(tab!=='Laporan Rinci'||!f.tk||takzirStatus(s)===f.tk)&&(!f.scope||(f.scope==='corrected'?s.manual&&+s.lokal!==9:f.scope==='complete'?s.complete&&!!s.lokal&&!s.exempt:f.scope==='incomplete'?s.lokal&&!s.exempt&&!s.complete:f.scope==='manual'?+s.lokal===9||(!s.exempt&&s.lokal&&!s.complete):f.scope==='wajib'?s.lokal&&!s.exempt:!s.lokal||s.exempt))).sort((a,b)=>{let k=f.sort||'pin';return ikCollate.compare(str(a[k]),str(b[k]))*(tab==='Data Induk'&&f.dir==='desc'?-1:1)})}
 function opts(values,v){return '<option value="">Semua</option>'+values.map(x=>`<option ${x===v?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}
 let ikCache=null,ikTimer,ikPrint=false;
 const ikLimit=25,ikCollate=new Intl.Collator('id',{numeric:true});
@@ -1548,7 +1606,7 @@ function adminAccessCard(){
  if(role!=='Super Admin')return '';
  return `<div class="card no-print"><h2>Kelola Admin</h2><p>Tambahkan pengurus dengan akun Google. Akses admin langsung aktif setelah dikonfirmasi.</p><button class="primary" onclick="FQAdmin.addAdmin()">Tambah admin</button></div>`;
 }
-function settingsView(){return `<div class="cols"><div class="card phoneAccount"><div><strong>${esc(role||'Admin')}</strong><small>Fathul Qorib · 2.2.16</small></div><button onclick="FQAdmin.leave()">Keluar</button></div>${typeof FQAdmin.signOut==='function'?'<button class="accountLogout" onclick="FQAdmin.signOut()">Keluar akun</button>':''}${month()?'<div class="card"><h2>'+esc(monthName(month()))+'</h2><button onclick="monthDialog(true)">Pengaturan bulan</button></div>':''}${adminAccessCard()}<div class="card"><h2>Sinkronisasi</h2><p>Perubahan disimpan di perangkat dan disinkronkan saat online.</p><button class="primary" onclick="syncCloud()">Sinkronkan sekarang</button></div>${archiveTools()}<div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
+function settingsView(){return `<div class="cols"><div class="card phoneAccount"><div><strong>${esc(role||'Admin')}</strong><small>Fathul Qorib · 2.2.17</small></div><button onclick="FQAdmin.leave()">Keluar</button></div>${typeof FQAdmin.signOut==='function'?'<button class="accountLogout" onclick="FQAdmin.signOut()">Keluar akun</button>':''}${month()?'<div class="card"><h2>'+esc(monthName(month()))+'</h2><button onclick="monthDialog(true)">Pengaturan bulan</button></div>':''}${adminAccessCard()}<div class="card"><h2>Sinkronisasi</h2><p>Perubahan disimpan di perangkat dan disinkronkan saat online.</p><button class="primary" onclick="syncCloud()">Sinkronkan sekarang</button></div>${archiveTools()}<div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
 async function chooseFolder(){try{if(!window.showDirectoryPicker)throw Error('Gunakan Chrome/Edge desktop. Alternatif: Unduh backup JSON.');let selected=await window.showDirectoryPicker({mode:'readwrite'});let existing;try{existing=await selected.getFileHandle('absensi-database.json')}catch(e){if(e.name!=='NotFoundError')throw e}if(existing){let raw=JSON.parse(await (await existing.getFile()).text());if(!validState(raw))throw Error('File database yang sudah ada tidak valid. Pilih folder lain agar data asli tidak tertimpa.');if(JSON.stringify(raw)!==JSON.stringify(state)){if(!confirm('Folder ini sudah berisi database berbeda. Muat database folder tersebut? Tekan Batal untuk mempertahankan database saat ini.'))return;clearEntryDrafts();resetMasterWorkspace();state=raw;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||''}}folder=selected;if(db)try{await dbPut('folder',folder)}catch{}await persist();render();toast('Folder dipilih. Database disimpan sebagai absensi-database.json')}catch(e){if(e.name!=='AbortError')toast(e.message)}}
 function syncMaster(){if(month()&&confirm('Ganti snapshot master pada bulan ini?')){month().master=clone(state.master);persist();renderView()}}
 function validState(s){if(!s||!fxValid(s.fixLog)||s.version!==1||!Array.isArray(s.master)||!s.months||typeof s.months!=='object'||!s.settings||!Array.isArray(s.settings.takzir))return false;return Object.values(s.months).every(m=>m&&[29,30].includes(m.days)&&(m.startDay===undefined||Number.isInteger(m.startDay)&&m.startDay>=1&&m.startDay<=m.days)&&(m.countFrom===undefined||Number.isInteger(m.countFrom)&&m.countFrom>=1&&m.countFrom<=m.days)&&m.month>=1&&m.month<=12&&Array.isArray(m.master)&&Array.isArray(m.files)&&m.files.length===2&&m.files.every(a=>Array.isArray(a)&&a.every(f=>Array.isArray(f.rows)&&Array.isArray(f.headers)&&f.rows.every(r=>Array.isArray(r.days))))&&Array.isArray(m.holidays)&&validSchedule(m)&&m.adjust&&typeof m.adjust==='object')}
