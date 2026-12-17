@@ -391,6 +391,14 @@ body .scroll{scroll-padding-inline-start:clamp(100px,34vw,172px)}
  body table.exam-table tr>th:nth-child(8){min-width:60px!important}
  body table.exam-table tr>th:nth-child(2) button{max-width:5em}
 }
+</style><style>
+.fqBreakdown{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;color:#4d6059;font:500 12px/1.45 sans-serif;margin-top:7px}
+.fqBreakdown>span{white-space:nowrap}
+body .fqReview{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;white-space:normal;background:#eef5f1;color:#18553f;border:1px solid #d6e6dc;border-radius:10px;font-size:13px;font-weight:650;padding:10px 12px;min-height:44px;margin-top:10px;line-height:1.4}
+.fqReview:after{content:"›";font-size:19px}
+body .fqReview.active{margin:8px 0 12px}
+.fqReview.active:after{content:"×"}
+body .fqCause{display:block;color:#8b461a;white-space:normal;line-height:1.4}
 </style></head><body><div id="appbar"><header><div class="title-wrap"><div class="brand-copy"><div class="eyebrow">Laporan absensi</div><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div></div><div class="header-actions"><button id="copy-summary" style="display:none" aria-label="Salin ringkasan" title="Salin ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button><button id="preferences" title="Pengaturan" aria-label="Pengaturan" style="font-size:22px">⋮</button><button id="refresh" aria-label="Segarkan laporan" title="Segarkan laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg></button><span class="role" id="role">Memuat laporan…</span></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthpanel"><label class="period"><span id="period-icon"></span><select id="monthpick" aria-label="Pilih bulan"></select><select id="examkey" aria-label="Periode Ikhtibar" hidden></select><span id="period-caret"></span></label><button type="button" id="published" title="Informasi waktu muat"></button></section><div id="mobile-subnav" hidden></div><section class="fq-search-area" id="fq-search-area" hidden><div class="fq-search"><span id="search-icon"></span><input id="fq-search" type="search" placeholder="Cari nama atau kelas" aria-label="Cari nama atau kelas"><button id="fq-clear" aria-label="Hapus pencarian" hidden>×</button></div><button id="show-filters" aria-controls="filter-slot">Filter</button></section></div><main><div id="msg" role="status"></div><div id="view" aria-busy="true"></div></main><div id="mobile-bottom" class="mobile-bottom" aria-label="Menu utama"><div class="mobile-nav-items"><button data-mobile="home"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Beranda</button><button data-mobile="report"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Laporan</button><button data-mobile="exam"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></span>Ikhtibar</button><button data-mobile="profile"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-3c0-6 16-6 16 0v3"/></svg></span>Per Santri</button></div></div><dialog id="fq-sheet" aria-label="Rincian santri"><div class="fq-sheet-top"><strong>Rincian santri</strong><div class="fq-handle" aria-hidden="true"></div><button type="button" id="fq-sheet-close" aria-label="Tutup rincian">×</button></div><div class="fq-sheet-body" id="fq-sheet-body"></div></dialog><div id="fq-toast" role="status" aria-live="polite"></div><div id="busy" role="status" aria-live="polite" aria-atomic="true"><div class="fq-loading-card"><span class="fq-spinner" aria-hidden="true"></span><span id="busytext">Memuat laporan…</span></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -683,7 +691,7 @@ function metrics(values,den,units='hari'){
 }
 function cardData(x,r,exam){
  const good=exam?examBucket(x)==='pass':pubTkStatus(r,x)==='no';
- const label=exam?(fqExamStatuses.find(([key])=>key===fqExamStatus(x))?.[1]||x.status||'Belum dinilai'):({yes:'Kena ta’ziran',no:'Tidak kena',unknown:'Belum dinilai'})[pubTkStatus(r,x)];
+ const label=exam?(fqExamStatuses.find(([key])=>key===fqExamStatus(x))?.[1]||x.status||'Belum dinilai'):x.status==='Belum lengkap'?'Belum lengkap':({yes:'Kena ta’ziran',no:'Tidak kena',unknown:'Belum dinilai'})[pubTkStatus(r,x)];
  return {good,label,values:exam?[x.h,x.i,x.g]:[x.hadir,x.izin,x.G],meta:[x.kelas?'Kelas '+x.kelas:'',x.lokal?'Lokal '+x.lokal:'',x.khos,exam&&x.maly?'M. Aly '+x.maly:''].filter(Boolean).join(' · ')};
 }
 function compactCards(rows,r,exam=false){
@@ -758,8 +766,8 @@ function dayReason(x){
 }
 
 function details(r){
- const rr=sorted(r.rows).filter(x=>!tkFilter||pubTkStatus(r,x)===tkFilter);
- return filterFields(r.rows,r)+`<div class="ex-tabs rosterTabs"><button data-roster="month" class="${dayView?'':'active'}">Bulanan</button><button data-roster="day" class="${dayView?'active':''}">Harian</button></div>`+(dayView?dailyRoster(r,rr):sortField(rr.length)+studentList(rr,part=>compactCards(part,r),part=>detailTable(part,r)));
+ const rr=sorted(r.rows).filter(x=>(!tkFilter||pubTkStatus(r,x)===tkFilter)&&(!reviewKind||(reviewKind==='corrected'?x.status==='Manual'&&+x.lokal!==9:x.status==='Belum lengkap')));
+ return (reviewKind?`<button class="fqReview active" data-review="">${reviewKind==='corrected'?'Koreksi manual di lokal finger':'Belum lengkap'} · Tampilkan semua</button>`:'')+filterFields(r.rows,r)+`<div class="ex-tabs rosterTabs"><button data-roster="month" class="${dayView?'':'active'}">Bulanan</button><button data-roster="day" class="${dayView?'active':''}">Harian</button></div>`+(dayView?dailyRoster(r,rr):sortField(rr.length)+studentList(rr,part=>compactCards(part,r),part=>detailTable(part,r)));
 }
 function examView(r){
  const o=examSetting(),rr=fqExamOrdered(filtered(r.rows,false).filter(x=>!o.status||o.status===fqExamStatus(x)||o.status==='group-'+examBucket(x)),o.key,o.dir);
@@ -784,12 +792,25 @@ function trendGraph(r){
  const label=records.map(m=>m.label+' '+decimals.format(m.value)+'%').join(', ');
  return `<svg width="116" height="48" viewBox="0 0 116 48" aria-label="Tren kehadiran, ${esc(label)}" role="img"><title>${esc(label)}</title><path d="M4 44H112" fill="none" stroke="#dedfd9"/><polyline points="${points.map(p=>p.join(',')).join(' ')}" stroke="#1F4E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${i===points.length-1?'#1F4E3D':'white'}" stroke="#1F4E3D" stroke-width="2"/>`).join('')}</svg>`;
 }
+
+function fqBreakdown(a){
+ const pct=n=>a.active>0&&Number.isFinite(n)?(100*n/a.active).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
+ return '<span class="fqBreakdown"><span>Izin '+pct(a.izin)+'</span><span>Ghoib '+pct(a.G)+'</span></span>'
+}
+
+let reviewKind='';
+function fqReadButtons(r){
+ const pending=r.rows.filter(x=>x.status==='Belum lengkap').length;
+ const manual=r.rows.filter(x=>x.status==='Manual'&&+x.lokal!==9).length;
+ return (pending?'<button class="fqReview" data-review="incomplete">'+pending+' santri belum lengkap</button>':'')+
+ (manual?'<button class="fqReview" data-review="corrected">Lihat Data Manual ('+manual+')</button>':'')
+}
 let fqAxis='lokal';function dashboard(r){
  const groups=r.groups?.[fqAxis]||[],a=groups.find(x=>x.k==='TOTAL')||groups[groups.length-1];
  if(!a?.a)return '<div class="card fq-empty">Belum ada rekap kelompok.</div>';
  const v=[a.a.hadir,a.a.izin,a.a.G],average=dailyAverage(a,'hadir');
  const days=a.complete>0&&a.a.active>0?a.a.active/a.complete:null;
- const coverage=[num(a.total)+' santri',days===null?'':(Number.isInteger(days)?num(days):'rata-rata '+dailyNumber(days))+' hari aktif',a.pending?num(a.pending)+' belum lengkap':'',a.exempt?num(a.exempt)+' ma’dzur':''].filter(Boolean);
+ const coverage=[num(a.total)+' santri',days===null?'':(Number.isInteger(days)?num(days):'rata-rata '+dailyNumber(days))+' hari aktif',a.exempt?num(a.exempt)+' ma’dzur':''].filter(Boolean);
  const data=groups.filter(x=>x!==a),rate=x=>x.a.active?Math.min(100,100*x.a.hadir/x.a.active):0;
  const title=x=>esc(fqAxis==='lokal'?(LOC[+x.k]||'Lokal '+x.k):(/^\d+$/.test(x.k)?'Kelas '+x.k:x.k));
  return `<section class="overview"><div class="attendance">
@@ -797,10 +818,10 @@ let fqAxis='lokal';function dashboard(r){
  <p>${coverage.join(' · ')}</p>
  <div class="att-track">${v.map((n,i)=>n>0?`<i style="flex:${Number(n)};background:${colorMark[i]}"></i>`:'').join('')}</div>
  <div class="legend">${['Hadir','Izin','Ghoib'].map((s,i)=>`<span><small><i style="background:${colorMark[i]}"></i>${s}</small><b>${shortPct(v[i],a.a.active)}</b></span>`).join('')}</div>
- <div class="avg"><span>Rata-rata hadir per hari</span><b>${average==null?'—':dailyNumber(average)+' santri'}</b></div></section>
+ <div class="avg"><span>Rata-rata hadir per hari</span><b>${average==null?'—':dailyNumber(average)+' santri'}</b></div>${fqReadButtons(r)}</section>
  <section class="fqRanks"><div class="fqLine"><h2>Perbandingan<br>kehadiran</h2><div class="fqSwitch">${['Lokal','Kelas'].map(t=>`<button data-axis="${t.toLowerCase()}" aria-pressed="${fqAxis===t.toLowerCase()}">${t}</button>`).join('')}</div></div>
  <p>Rata-rata global ${shortPct(a.a.hadir,a.a.active)}</p>
- ${data.slice().sort((x,y)=>rate(y)-rate(x)).map(x=>`<button class="fqRank" data-group-key="${esc(x.k)}"><span class="fqLine"><span>${title(x)}</span><b>${shortPct(x.a.hadir,x.a.active)}</b></span><span class="fqMeter"><i style="width:${rate(x)}%"></i>${a.a.active?'<em style="left:'+rate(a)+'%"></em>':''}</span></button>`).join('')}</section>
+ ${data.slice().sort((x,y)=>rate(y)-rate(x)).map(x=>`<button class="fqRank" data-group-key="${esc(x.k)}"><span class="fqLine"><span>${title(x)}</span><b>${shortPct(x.a.hadir,x.a.active)}</b></span><span class="fqMeter"><i style="width:${rate(x)}%"></i>${a.a.active?'<em style="left:'+rate(a)+'%"></em>':''}</span>${fqBreakdown(x.a)}</button>`).join('')}</section>
  <div class="local-title"><h2>Kehadiran per ${fqAxis}</h2><button id="jump-global">Laporan global ${icon('right',14)}</button></div>
  <section class="locals">${data.map((x,j)=>`<button data-group-key="${esc(x.k)}"><span class="number">${String(j+1).padStart(2,'0')}</span><span class="local-name"><b>${title(x)}</b><small>${num(x.total)} santri</small></span><b>${shortPct(x.a.hadir,x.a.active)}</b>${icon('right',16)}</button>`).join('')}</section>`;
 }
@@ -1013,7 +1034,14 @@ function bindExamAndDaily(){
  if($('daily-prev'))$('daily-prev').onclick=()=>step(1);if($('daily-next'))$('daily-next').onclick=()=>step(-1);
  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{dailyDay=Number(b.dataset.day);again()});document.querySelectorAll('[data-day-jam]').forEach(b=>b.onclick=()=>{dailyJam=b.dataset.dayJam;again()});
 }
-function bind(){bindExamAndDaily();if($('group'))$('group').onchange=e=>{group=e.target.value;cmpSelected='TOTAL';render()};if($('unit'))$('unit').onchange=e=>{unit=e.target.value;render()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;render()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;render()};if($('tkfilter'))$('tkfilter').onchange=e=>{tkFilter=e.target.value;render()};if($('examkey'))$('examkey').onchange=e=>{examKey[type()]=e.target.value;render({transition:true})};if($('q')){$('q').oninput=e=>{query=e.target.value;const pos=e.target.selectionStart;render().then(()=>{const q=$('q');if(q){q.focus();try{if(pos!==null)q.setSelectionRange(pos,pos)}catch(e){}}})}}document.querySelectorAll('[data-filter]').forEach(x=>x.onchange=()=>{filters[x.dataset.filter]=x.value;render()});}
+function bind(){bindExamAndDaily();
+ document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{
+  if(refreshing||busyPublish)return;
+  dayView=false;rosterFilter='';showFilters=false;
+  if(tab==='Dashboard')openMenu(TABS[2]);
+  reviewKind=b.dataset.review; render({scroll:0})
+ });
+ if($('group'))$('group').onchange=e=>{group=e.target.value;cmpSelected='TOTAL';render()};if($('unit'))$('unit').onchange=e=>{unit=e.target.value;render()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;render()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;render()};if($('tkfilter'))$('tkfilter').onchange=e=>{tkFilter=e.target.value;render()};if($('examkey'))$('examkey').onchange=e=>{examKey[type()]=e.target.value;render({transition:true})};if($('q')){$('q').oninput=e=>{query=e.target.value;const pos=e.target.selectionStart;render().then(()=>{const q=$('q');if(q){q.focus();try{if(pos!==null)q.setSelectionRange(pos,pos)}catch(e){}}})}}document.querySelectorAll('[data-filter]').forEach(x=>x.onchange=()=>{filters[x.dataset.filter]=x.value;render()});}
 function loadBundle(known){
  return rpc('getBootstrap',monthKey,canZip,known,isExam()?examKey[type()]:'');
 }
@@ -1087,7 +1115,7 @@ function flushNavQueue(){
   }catch(e){historyUsable=false}
  }
 }
-function resetMenuFilters(){query='';tkFilter='';filters={lokal:'',kelas:'',khos:''}}
+function resetMenuFilters(){reviewKind='';query='';tkFilter='';filters={lokal:'',kelas:'',khos:''}}
 function setNativeLevel(){try{window.FQNative?.postMessage(String(tab==='Dashboard'?0:profileSid?2:1))}catch(e){}}
 function applyNav(level,next,sid=''){
  const old=tab,wasProfile=!!profileSid;navLevel=level;tab=level?next:'Dashboard';profileSid=level===2?sid:'';
