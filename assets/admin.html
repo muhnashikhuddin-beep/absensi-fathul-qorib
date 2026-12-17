@@ -292,7 +292,89 @@ body, input, button,select,textarea{font-family:Arial,"Liberation Sans",sans-ser
 @media screen and (max-height:540px){#daily-scroll{max-height:65vh}}
 @media(min-width:761px){.fqPeriod:before{content:' · '}}
 .fqLink>small{margin-right:8px}
-body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.2.0</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
+body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style><style>@media screen{
+#appbar #nav,#appbar #fq-mobile-menu,#appbar #monthbar,#appbar #cloudBar,#appbar .storage-area,#appbar #adminback,#appbar .brand>b,#appbar .brand>small,.card h2 .fqPeriod{display:none!important}
+#appbar header{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;gap:8px}
+#appbar .brand{flex:1 1 auto;min-width:0;display:block}
+#appbar h1{font:700 clamp(19px,5.6vw,25px)/1.18 Georgia,serif;letter-spacing:-.55px;margin:0}
+#appbar #phoneStatus{font-size:11px;color:#536c62;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+#appbar #monthpick{width:auto;min-width:0;max-width:52%;padding:9px 4px 9px 9px;min-height:40px;border:1px solid #dbe8df;background:#f2f7f3;color:#174d3a;border-radius:11px;font-size:12px;font-weight:600}
+#monthpick[hidden]{display:none!important}
+#fqDock{grid-template-columns:repeat(5,minmax(0,1fr));max-width:650px;gap:0;padding:6px 3px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #17342d07}
+#fqDock button{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.25;font-size:clamp(10px,2.9vw,12px);min-width:0;min-height:52px;gap:2px;padding:0}
+#fqDock button span{display:block;width:min(48px,95%);padding:5px 0;margin:0}#fqDock svg{width:20px;height:20px}
+#fqDock button[aria-current] span{background:#e0f0e7}
+#view{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:90px}
+#dlg.phoneMenu{position:fixed;inset:auto 0 0;margin:0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:540px;border:0;border-radius:22px 22px 0 0;max-height:88vh;max-height:88dvh;overflow:auto;color:var(--ink);background:white}
+#dlg.phoneMenu::backdrop{background:rgba(9,35,27,.36)}
+.phoneMenu:before{content:'';display:block;margin:0 auto 6px;width:35px;height:4px;border-radius:4px;background:#d5dfd9}
+.phoneHeading{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.phoneHeading h2{margin:0;font-size:20px}.phoneHeading button{background:white;border:0;min-width:44px;min-height:44px;font-size:22px;color:var(--green)}
+.phoneItem{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:9px 2px;min-height:56px;border:0;border-top:1px solid #edf1ee;border-radius:0;font-weight:600;font-size:15px;background:white;color:#193e32;white-space:normal}
+.phoneItem i{display:grid;place-items:center;border-radius:11px;background:#eff6f1;color:var(--green);width:38px;height:38px;flex:none}
+.phoneItem svg{width:20px;height:20px}.phoneItem>svg{margin-left:auto;color:#739185;width:16px}
+.phoneItem small,.fqBar small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:400}
+.phoneItem:active{background:#f0f6f1}.phoneItem[aria-current]{color:var(--green)}
+.phoneAccount{display:flex;align-items:center;justify-content:space-between;gap:10px}.phoneAccount small{display:block;color:var(--muted)}
+@media(max-height:540px){#fqDock button span{display:none}#fqDock button{min-height:40px}#fqDock{padding:2px}#appbar{position:static}#view{padding-bottom:58px}}
+}
+</style><style>.ikHead h2{margin:0 0 10px;font-size:18px}
+#view .ikHead input{width:100%;box-sizing:border-box;min-height:43px;border-radius:12px;background:#f7f9f7;padding:10px 12px;font-size:16px}
+#view .ikFold{margin:6px 0 0;padding:0;background:transparent;border:none;box-shadow:none}
+#view .ikFold>summary{font-weight:600;font-size:13px;color:var(--green);cursor:pointer;padding:12px 0}
+#view .ikFold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.ikPager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px;padding-top:6px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.ikPager button{min-width:44px;min-height:40px;font-size:22px;padding:0;color:var(--green);background:var(--soft);border:none}
+.ikPager button:disabled{opacity:.4}
+@media print{.ikFold,.ikPager,.ikHead input{display:none!important}}
+</style><style>#fqTools[hidden],#fqTools [hidden],#view .trayMiss{display:none!important}
+@media screen{
+:root{--fqBottom:72px}
+#fqTools{position:fixed;z-index:45;bottom:var(--fqBottom);width:min(100%,650px);left:0;right:0;margin:auto;border-radius:16px 16px 0 0;background:#19543f;box-shadow:0 -4px 18px #103a2817;padding:8px 10px;color:white}
+#fqTools .trayBar{display:flex;align-items:center;gap:7px;min-height:42px}
+#fqTools .trayBar button{min-height:40px;padding:6px 12px;font-size:13px;font-weight:700;border:none;border-radius:22px;background:#f7dfa0;color:#133e31;white-space:nowrap}
+#fqTools .trayBar #traySave{background:white;padding:6px 10px}
+#fqTools #traySearch{display:block;min-width:0;flex:1;position:relative;margin:0}
+#traySearch svg{width:18px;height:18px;position:absolute;top:12px;left:10px;color:#436556;pointer-events:none}
+#fqTools #trayQuery{margin:0;padding:0 5px 0 33px;height:42px;min-width:0;width:100%;border:0;border-radius:12px;color:#123d30;background:white;font-size:16px}
+#trayTitle{flex:1;font-weight:650;padding-left:5px}
+#trayBody{background:white;color:#183e31;padding:12px;margin-bottom:8px;max-height:calc(100vh - var(--fqBottom) - 84px);max-height:min(62dvh,calc(100dvh - var(--fqBottom) - 84px));overflow:auto;overscroll-behavior:contain;border-radius:12px;scroll-padding-bottom:12px}
+#trayBody>.row,#trayBody>.toolbar,#trayBody>.report-toolbar,#trayBody>.master-actions,#trayBody>.entry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 12px;position:static}
+#trayBody .fqFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0!important}
+#trayBody .fqFilters label,#trayBody .fqFilters select,#trayBody input,#trayBody select{min-width:0;max-width:100%}
+#trayBody label{overflow-wrap:anywhere}
+#trayBody button,#trayBody select,#trayBody input:not([type=checkbox]){min-height:39px}
+#trayBody .master-selection{display:flex;flex-wrap:wrap;white-space:normal}
+#trayBody h3.trayHeading{font-size:16px;margin:0 0 8px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+#trayBody .fq-plan{margin:0;padding:0;border:0;box-shadow:none}
+#trayBody .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#trayBody .fq-exam-order{width:100%}
+#fqShade{position:fixed;inset:0;z-index:41;background:#0d2e263d}
+html.trayOn{scroll-padding-bottom:calc(var(--fqBottom) + 85px)}
+.trayOn #view{padding-bottom:calc(var(--fqBottom) + 94px)}
+.trayOn #toast{bottom:calc(var(--fqBottom) + 74px);pointer-events:none}
+.trayOn #view .entry-scroll,.trayOn #view .master-scroll,.trayOn #view #daily-scroll,.trayOn #view .scroll:has(.exam-table){max-height:calc(100vh - var(--fqBottom) - 235px);max-height:max(125px,calc(100dvh - var(--fqBottom) - 235px))}
+.trayOn #view .card>.row.spread:empty,.trayOn #view .toolbar:empty{display:none}
+#dlg form>.row:last-child{position:sticky;bottom:0;background:white;z-index:3;padding:8px 0}
+@media(max-width:350px){#fqTools{padding:6px}#fqTools .trayBar{gap:4px}#fqTools .trayBar button{padding:5px 8px;font-size:12px}}
+}
+@media print{#fqTools,#fqShade{display:none!important}}
+#trayBody input[type=checkbox]{flex:0 0 auto;width:18px;height:18px}
+#trayBody .toolbar>label:has(input[type=checkbox]){gap:7px;justify-content:flex-start}
+#trayBody #saveperm,#trayBody #savemanual,#trayBody #mastersavebulk{display:none}
+#trayBody .fq-plan-head h2{display:none}
+#trayBody .fq-plan-head{gap:8px;flex-wrap:wrap}
+#trayBody .fq-plan-head select{flex:1;min-width:115px}
+#trayBody .master-tools>.row{flex-wrap:wrap}
+#trayBody .master-actions button.danger{margin-left:auto}
+#trayBody .row>label{min-width:0}
+#trayBody .row>label input[type=file]{width:100%}
+#trayBody .master-selection button{white-space:normal}
+#trayBody .toolbar,#trayBody .master-actions{max-width:100%;min-width:0}
+#trayBody .row,#trayBody .master-selection{max-width:100%;min-width:0}
+@media(max-width:400px){#trayBody .fq-exam-order{display:grid;grid-template-columns:1fr}}
+</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><div id="phoneStatus" role="status">Memuat…</div><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.2.5</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqShade" hidden></div><section id="fqTools" hidden aria-label="Panel bawah"><div id="trayBody" hidden></div><div class="trayBar"><div id="traySearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="trayQuery" type="search" autocomplete="off" enterkeyhint="search"></div><b id="trayTitle" hidden></b><button id="traySave" hidden>Simpan</button><button id="trayToggle" aria-controls="trayBody" aria-expanded="false">Buka ▴</button></div></section><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
 'use strict';
 function fqLast(a){return a==null?undefined:a[a.length-1]}
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), str=x=>String(x??'').trim(), pin=x=>str(x).replace(/^0+(?=\d)/,'').replace(/\.0+$/,''), int=x=>Math.max(0,Math.trunc(Number(x)||0));
@@ -310,8 +392,8 @@ const tabs=['Dashboard','Import','Perizinan','Data Manual','Laporan Global','Lap
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',5500)}
 function month(){return state.months[state.current]}
 function monthName(m){return MONTHS[m.month-1]+' '+m.year+' H'}
-function modal(html){$('dlg').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
-function closeModal(){$('dlg').close()}
+function modal(html){trayToggle(false);resetPhoneMenu();$('dlg').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
+function closeModal(){resetPhoneMenu();$('dlg').close()}
 function download(name,content){FQAdmin.save(name,String(content))}
 function csvCell(x){let s=String(x??'');if(/^[=+@\-]/.test(s)&&!/^\-?\d+(\.\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function csvOut(name,rows){download(name+'.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
@@ -404,10 +486,46 @@ function takzirMin(){const v=Number(state.settings.tkMin);return Number.isIntege
 function takzirStatus(r){return !r.lokal||r.exempt||!r.complete||r.n.active<=0||!Number.isFinite(r.tk)?'unknown':r.tk>=takzirMin()?'yes':'no'}
 function takzirLabel(k){return k==='yes'?"Kena Ta’ziran":k==='no'?"Tidak kena Ta’ziran":'—'}
 function takzirOptions(v){return [['','Semua'],['yes',"Kena Ta’ziran"],['no',"Tidak kena Ta’ziran"],['unknown','Belum dapat dinilai']].map(([k,l])=>`<option value="${k}" ${k===(v||'')?'selected':''}>${l}</option>`).join('')}
-function filterRows(rows){let f=filters[tab]||{},q=str(f.q).toLowerCase();return rows.filter(s=>(!q||[s.pin,s.nama,s.khos,s.kelas,s.kamar].some(x=>str(x).toLowerCase().includes(q)))&&(!f.lokal||(f.lokal==='__none__'?!str(s.lokal):s.lokal===f.lokal))&&(!f.kelas||s.kelas===f.kelas)&&(!f.khos||s.khos===f.khos)&&(!f.kamar||s.kamar===f.kamar)&&(tab!=='Laporan Rinci'||!f.tk||takzirStatus(s)===f.tk)&&(!f.scope||(f.scope==='complete'?s.complete&&!!s.lokal&&!s.exempt:f.scope==='incomplete'?s.lokal&&!s.exempt&&!s.complete:f.scope==='manual'?+s.lokal===9||(!s.exempt&&s.lokal&&!s.complete):f.scope==='wajib'?s.lokal&&!s.exempt:!s.lokal||s.exempt))).sort((a,b)=>{let k=f.sort||'pin';return str(a[k]).localeCompare(str(b[k]),'id',{numeric:true})*(tab==='Data Induk'&&f.dir==='desc'?-1:1)})}
+function filterRows(rows){let f=filters[tab]||{},q=str(f.q).toLowerCase();return rows.filter(s=>(!q||[s.pin,s.nama,s.khos,s.kelas,s.kamar].some(x=>str(x).toLowerCase().includes(q)))&&(!f.lokal||(f.lokal==='__none__'?!str(s.lokal):s.lokal===f.lokal))&&(!f.kelas||s.kelas===f.kelas)&&(!f.khos||s.khos===f.khos)&&(!f.kamar||s.kamar===f.kamar)&&(tab!=='Laporan Rinci'||!f.tk||takzirStatus(s)===f.tk)&&(!f.scope||(f.scope==='complete'?s.complete&&!!s.lokal&&!s.exempt:f.scope==='incomplete'?s.lokal&&!s.exempt&&!s.complete:f.scope==='manual'?+s.lokal===9||(!s.exempt&&s.lokal&&!s.complete):f.scope==='wajib'?s.lokal&&!s.exempt:!s.lokal||s.exempt))).sort((a,b)=>{let k=f.sort||'pin';return ikCollate.compare(str(a[k]),str(b[k]))*(tab==='Data Induk'&&f.dir==='desc'?-1:1)})}
 function opts(values,v){return '<option value="">Semua</option>'+values.map(x=>`<option ${x===v?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}
-function filterBar(rows,scope=true,withLocal=true){let f=filters[tab]||{};let u=k=>[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));return `<div class="row no-print fqFilters" style="margin-bottom:12px"><label>Cari<input id="f_q" value="${esc(f.q||'')}" placeholder="PIN / nama / KHOS"></label>${withLocal?`<label>Lokal<select id="f_lokal">${opts(u('lokal'),f.lokal)}${rows.some(r=>!str(r.lokal))?`<option value="__none__" ${f.lokal==='__none__'?'selected':''}>Belum ada lokal</option>`:''}</select></label>`:''}<label>Kelas<select id="f_kelas">${opts(u('kelas'),f.kelas)}</select></label><label>KHOS<select id="f_khos">${opts(u('khos'),f.khos)}</select></label>${tab==='Data Induk'?`<label>Kamar<select id="f_kamar">${opts(u('kamar'),f.kamar)}</select></label>`:''}${scope?`<label>Status<select id="f_scope"><option value="">Semua</option>${[['wajib','Wajib'],['complete','Lengkap'],['incomplete','Belum lengkap'],['manual','Manual / error'],['exempt',"Ma'dzur / tanpa lokal"]].map(([k,l])=>`<option value="${k}" ${f.scope===k?'selected':''}>${l}</option>`).join('')}</select></label>`:''}${tab==='Laporan Rinci'?`<label>Ta’ziran<select id="f_tk">${takzirOptions(f.tk)}</select></label>`:''}<label>Urutkan<select id="f_sort">${(tab==='Data Induk'?MASTER_ALL:Object.values(EXAMS).includes(tab)?[['pin','PIN'],...fqExamIdentity,['kamar','Kamar'],...fqExamMetrics]:[['pin','PIN'],['nama','Nama'],['lokal','Lokal'],['kelas','Kelas'],['khos','KHOS'],['kamar','Kamar'],]).map(([k,l])=>`<option value="${k}" ${(f.sort||(Object.values(EXAMS).includes(tab)?'status':'pin'))===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`}
-function bindFilters(){for(let k of ['q','lokal','kelas','khos','kamar','scope','sort','tk']){let e=$('f_'+k);if(!e)continue;if(k!=='q')e.onchange=()=>{((filters[tab]??(filters[tab]={})))[k]=e.value;if(k==='sort'){if(tab==='Data Induk')filters[tab].dir='asc';else if(Object.values(EXAMS).includes(tab))filters[tab].dir=fqExamDefaultDir(e.value)}entryPages[tab]=1;renderView()};if(k==='q')e.oninput=()=>{((filters[tab]??(filters[tab]={})))[k]=e.value;entryPages[tab]=1;let pos=e.selectionStart;renderView();$('f_q').focus();$('f_q').setSelectionRange(pos,pos)}}}
+let ikCache=null,ikTimer,ikPrint=false;
+const ikLimit=25,ikCollate=new Intl.Collator('id',{numeric:true});
+function ikTab(){return tab==='Laporan Rinci'||Object.values(EXAMS).includes(tab)}
+function ikGet(key,compute){
+ if(!ikCache||ikCache.key!==key||ikCache.data!==state||ikCache.serial!==serialFQ)
+   ikCache={key,data:state,serial:serialFQ,value:compute()};
+ return ikCache.value
+}
+function ikSlice(rr){
+ const max=Math.max(1,Math.ceil(rr.length/ikLimit)),page=Math.min(max,Math.max(1,entryPages[tab]||1)),start=(page-1)*ikLimit;
+ entryPages[tab]=page;
+ return {rows:ikPrint?rr:rr.slice(start,start+ikLimit),page,max,start,total:rr.length}
+}
+function ikPage(n){
+ entryPages[tab]=n;renderView();window.scrollTo(0,0)
+}
+function ikPager(x,bottom=false){
+ if(bottom&&x.max===1)return '';
+ return '<div class="ikPager no-print"><button aria-label="Halaman sebelumnya" onclick="ikPage('+(x.page-1)+')" '+(x.page===1?'disabled':'')+'>‹</button><span aria-live="polite">'+(x.total?(x.start+1)+'–'+Math.min(x.start+ikLimit,x.total)+' dari '+x.total+' santri':'0 santri')+'</span><button aria-label="Halaman berikutnya" onclick="ikPage('+(x.page+1)+')" '+(x.page===x.max?'disabled':'')+'>›</button></div>'
+}
+function ikHead(title,exam=false){
+ const f=filters[tab]||{},active=['lokal','kelas','khos','tk','scope'].filter(k=>f[k]).length+(exam&&examSelection(examType()).status?1:0);
+ return '<div class="ikHead"><h2>'+esc(title)+'</h2><input type="search" id="f_q" aria-label="Cari santri" placeholder="Cari PIN, nama, atau KHOS" autocomplete="off" value="'+esc(f.q||'')+'"></div><details class="ikFold no-print"><summary>'+(exam?'Periode, ringkasan dan filter':'Filter dan ekspor')+(active?' · '+active+' aktif':'')+'</summary>'
+}
+function ikSearch(e){
+ clearTimeout(ikTimer);
+ const name=tab;
+ ikTimer=setTimeout(()=>{
+  if(tab!==name||!e.isConnected)return;
+  const focus=document.activeElement===e,start=e.selectionStart,end=e.selectionEnd;
+  renderView();
+  if(focus&&$('f_q')){$('f_q').focus({preventScroll:true});$('f_q').setSelectionRange(start,end)}
+ },200)
+}
+addEventListener('beforeprint',()=>{if(tab==='Laporan Rinci'){ikPrint=true;renderView()}});
+addEventListener('afterprint',()=>{if(ikPrint){ikPrint=false;renderView()}});
+function filterBar(rows,scope=true,withLocal=true){let f=filters[tab]||{};let u=k=>[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));return `<div class="row no-print fqFilters" style="margin-bottom:12px">${ikTab()?'':`<label>Cari<input id="f_q" value="${esc(f.q||'')}" placeholder="PIN / nama / KHOS"></label>`}${withLocal?`<label>Lokal<select id="f_lokal">${opts(u('lokal'),f.lokal)}${rows.some(r=>!str(r.lokal))?`<option value="__none__" ${f.lokal==='__none__'?'selected':''}>Belum ada lokal</option>`:''}</select></label>`:''}<label>Kelas<select id="f_kelas">${opts(u('kelas'),f.kelas)}</select></label><label>KHOS<select id="f_khos">${opts(u('khos'),f.khos)}</select></label>${tab==='Data Induk'?`<label>Kamar<select id="f_kamar">${opts(u('kamar'),f.kamar)}</select></label>`:''}${scope?`<label>Status<select id="f_scope"><option value="">Semua</option>${[['wajib','Wajib'],['complete','Lengkap'],['incomplete','Belum lengkap'],['manual','Manual / error'],['exempt',"Ma'dzur / tanpa lokal"]].map(([k,l])=>`<option value="${k}" ${f.scope===k?'selected':''}>${l}</option>`).join('')}</select></label>`:''}${tab==='Laporan Rinci'?`<label>Ta’ziran<select id="f_tk">${takzirOptions(f.tk)}</select></label>`:''}<label>Urutkan<select id="f_sort">${(tab==='Data Induk'?MASTER_ALL:Object.values(EXAMS).includes(tab)?[['pin','PIN'],...fqExamIdentity,['kamar','Kamar'],...fqExamMetrics]:[['pin','PIN'],['nama','Nama'],['lokal','Lokal'],['kelas','Kelas'],['khos','KHOS'],['kamar','Kamar'],]).map(([k,l])=>`<option value="${k}" ${(f.sort||(Object.values(EXAMS).includes(tab)?'status':'pin'))===k?'selected':''}>${l}</option>`).join('')}</select></label></div>`}
+function bindFilters(){for(let k of ['q','lokal','kelas','khos','kamar','scope','sort','tk']){let e=$('f_'+k);if(!e)continue;if(k!=='q')e.onchange=()=>{((filters[tab]??(filters[tab]={})))[k]=e.value;if(k==='sort'){if(tab==='Data Induk')filters[tab].dir='asc';else if(Object.values(EXAMS).includes(tab))filters[tab].dir=fqExamDefaultDir(e.value)}entryPages[tab]=1;renderView()};if(k==='q')e.oninput=()=>{((filters[tab]??(filters[tab]={})))[k]=e.value;entryPages[tab]=1;if(ikTab())return ikSearch(e);let pos=e.selectionStart;renderView();$('f_q').focus();$('f_q').setSelectionRange(pos,pos)}}}
 let adminNavReady=false,adminNavLevel=0,adminNavPop=false,adminNavPrevious='Dashboard';
 function adminHistorySync(){
  $('adminback').hidden=tab==='Dashboard';
@@ -416,21 +534,44 @@ function adminHistorySync(){
  try{if(tab==='Dashboard'){if(adminNavLevel){adminNavLevel=0;history.back()}}else if(!adminNavLevel){history.pushState({fqAdmin:true,tab},'');adminNavLevel=1}else history.replaceState({fqAdmin:true,tab},'')}catch(e){}
  adminNavPrevious=tab;
 }
-function adminBack(){if($('dlg').open){closeModal();return true}if(tab==='Dashboard')return false;tab='Dashboard';render();return true}
+function adminBack(){if(!$('trayBody').hidden&&!$('dlg').open&&!$('fqArchive').open){trayToggle(false);return true}if($('fqArchive').open){$('fqArchive').close();return true}if($('dlg').open){closeModal();return true}if(tab==='Dashboard')return false;tab='Dashboard';render();return true}
 $('adminback').onclick=adminBack;
 window.fqHandleBack=adminBack;
 let fqAxis='lokal',fqExample=false;
 function fqGo(t){fqExample=false;tab=t;render();window.scrollTo(0,0)}
+const phoneGroups=[
+ ['Beranda',0,[]],
+ ['Input',8,[[1,'Input finger','Jam 1 dan Jam 2',9],[2,'Perizinan','',10],[3,'Data manual','',8],[7,'Data Induk','',3],[-1,'Tambah bulan','',6]]],
+ ['Laporan',1,[[6,'Rekap harian','',6],[4,'Laporan global','',11],[8,'Perbandingan','',12],[11,'Publikasi','Untuk pengurus',1],[-2,'Ekspor data','',4]]],
+ ['Ikhtibar',2,[[9,'Muhadloroh','',2],[10,'Ma’had Aly','',2],[5,'Rincian per santri','',3]]],
+ ['Setelan',13,[[12]]]
+];
 function fqNav(){
- let current=tab==='Dashboard'?0:['Laporan Global','Rekap Harian','Perbandingan'].includes(tab)?1:tab.startsWith('Ikhtibar')?2:tab==='Laporan Rinci'?3:-1;
- $('fqDock').innerHTML=['Beranda','Laporan','Ikhtibar','Per Santri'].map((label,i)=>'<button '+(current===i?'aria-current="page"':'')+' onclick="fqShortcut('+i+')"><span>'+fqIcon(i)+'</span>'+label+'</button>').join('');
- $('fqExport').disabled=!month();$('fqExport').innerHTML=fqIcon(4);$('fqRefresh').innerHTML=fqIcon(5);
+ const current=phoneGroups.findIndex(g=>g[2].some(r=>r[0]===tabs.indexOf(tab)));
+ $('fqDock').innerHTML=phoneGroups.map(([label,icon],i)=>'<button type="button" '+(i===Math.max(0,current)?'aria-current="page" ':'')+(i>0&&i<4?'aria-haspopup="dialog" ':'')+'onclick="fqShortcut('+i+')"><span aria-hidden="true">'+fqIcon(icon)+'</span>'+label+'</button>').join('');
+ $('monthpick').hidden=!Object.keys(state.months).length||['Data Induk','Pengaturan'].includes(tab)||Object.values(EXAMS).includes(tab);
 }
-function fqShortcut(i){
- if(i===1){modal('<h2>Laporan</h2>'+[6,4,5,8].map(j=>'<button class="fqLink" onclick="closeModal();fqGo(tabs['+j+'])">'+esc(tabs[j])+' ›</button>').join('')+'<button onclick="closeModal()">Tutup</button>');return}
- if(i===3)filters['Laporan Rinci']={}; if(i===2){modal('<h2>Ikhtibar</h2>'+[9,10].map(j=>'<button class="fqLink" onclick="closeModal();fqGo(tabs['+j+'])">'+esc(tabs[j])+' ›</button>').join('')+'<button onclick="closeModal()">Tutup</button>');return}
- fqGo(tabs[[0,4,9,5][i]])
+function fqShortcut(i){trayToggle(false);
+ if(!readyFQ)return;
+ if(i===0||i===4){fqGo(tabs[i===0?0:12]);return}
+ const [label,icon,items]=phoneGroups[i];
+ const content=items.filter(([id])=>id!==-2||month()).map(([id,name,sub,img])=>
+  '<button class="phoneItem" '+(tabs[id]===tab?'aria-current="page" ':'')+'onclick="phoneChoose('+id+')"><i aria-hidden="true">'+fqIcon(img)+'</i><span>'+esc(name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+fqIcon(7)+'</button>').join('');
+ const d=$('dlg');d.innerHTML='<div class="phoneHeading"><h2 id="menuTitle">'+label+'</h2><button aria-label="Tutup" onclick="closeModal()">×</button></div>'+content;
+ d.classList.add('phoneMenu');d.setAttribute('aria-labelledby','menuTitle');d.showModal();d.scrollTop=0
 }
+function phoneChoose(id){if([5,9,10].includes(id))entryPages[tabs[id]]=1;
+ closeModal();
+ if(id===-1)return monthDialog();
+ if(id===-2)return fqDownload();
+ if(id===5)filters[tabs[5]]={};
+ fqGo(tabs[id])
+}
+function resetPhoneMenu(){const d=$('dlg');d.classList.remove('phoneMenu');d.removeAttribute('aria-labelledby')}
+$('dlg').addEventListener('cancel',resetPhoneMenu);
+$('dlg').addEventListener('click',e=>{
+ const d=$('dlg');if(d.classList.contains('phoneMenu')&&e.target===d&&e.clientY<d.getBoundingClientRect().top)closeModal()
+});
 function saveBackup(){if(permDrafts.size||manualDrafts.size||masterPending())return toast('Simpan perubahan dahulu');download('Backup_FQ_1448.json',JSON.stringify(state));closeModal()}
 function fqDownload(){
  if(!month())return;
@@ -443,7 +584,7 @@ function fqExampleMonth(){
  return {days:29,year:1448,month:6,holidays:[7,14,21,28],files:[[{headers,rows}],[{headers,rows}]],master,adjust}
 }
 function fqStart(){
- return '<div class="fqHome"><div class="card"><h2>Mulai rekap bulanan</h2><p>'+state.master.length+' santri di Data Induk · Belum ada bulan aktif.</p><div class="quick-actions"><button class="primary" onclick="monthDialog()">+ Tambah bulan</button><button onclick="fqGo(tabs[12])">Pulihkan backup</button></div><button class="fqLink" onclick="fqExample=true;renderView()">Lihat contoh grafik dengan data simulasi ›</button></div></div>'
+ return '<div class="fqHome"><div class="card"><h2>Mulai rekap bulanan</h2><p>'+state.master.length+' santri di Data Induk · Belum ada bulan aktif.</p><div class="quick-actions"><button class="primary" onclick="monthDialog()">+ Tambah bulan</button><button onclick="this.nextElementSibling.click()">Pulihkan backup</button><input type="file" id="restore" accept=".json,application/json" hidden></div><button class="fqLink" onclick="fqExample=true;renderView()">Lihat contoh grafik dengan data simulasi ›</button></div></div>'
 }
 function fqTrend(rows,m){
  const points=[];
@@ -456,7 +597,7 @@ function fqTrend(rows,m){
  return '<div class="fqTrend"><svg viewBox="0 0 120 45" role="img" aria-label="'+points.map(p=>'Pekan '+(p.j/7+1)+' '+cmpFmt(p.y*100)).join(', ')+'"><defs><linearGradient id="fqFade" x2="0" y2="1"><stop stop-color="#8FA399" stop-opacity=".5"/><stop offset="1" stop-color="#8FA399" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#fqFade)" points="'+xy[0][0]+',45 '+xy.join(' ')+' 116,45"/><polyline fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" points="'+xy.join(' ')+'"/><circle cx="116" cy="'+fqLast(xy)[1]+'" r="3" fill="currentColor"/></svg>Finger per pekan</div>'
 }
 function fqGroup(k){
- const f={[fqAxis]:k==='—'?'':k,scope:'complete'};filters['Laporan Rinci']=f;fqGo('Laporan Rinci')
+ const f={[fqAxis]:k==='—'?'':k,scope:'complete'};filters['Laporan Rinci']=f;entryPages['Laporan Rinci']=1;fqGo('Laporan Rinci')
 }
 function fqPanel(m,demo=false){
  const records=globalRecords(m,fqAxis),total=records.pop(),a=total.a,rows=calcMonth(m).filter(r=>r.lokal&&r.complete&&!r.exempt),rate=a=>a.active?100*a.hadir/a.active:null,avg=rate(a),label=fqAxis==='lokal'?'lokal':'kelas';
@@ -469,22 +610,21 @@ function fqPanel(m,demo=false){
  ${auditNote(m)}${total.pending?'<div class="fqFoot">'+total.pending+' santri belum masuk perhitungan karena datanya belum lengkap.</div>':''}</section>
  <section class="card"><div class="fqFlex"><h2>Perbandingan<br>kehadiran</h2><div class="fqSeg">${['Lokal','Kelas'].map(t=>`<button aria-pressed="${label===t.toLowerCase()}" onclick="fqAxis='${t.toLowerCase()}';renderView()">${t}</button>`).join('')}</div></div>
  <p class="fqMeta">${avg===null?'Data kehadiran belum tersedia':'<span class="fqMark"></span> Rata-rata global '+cmpFmt(avg)}</p>
- ${records.map(r=>`<button class="fqBar" title="Lihat santri dengan data lengkap" ${act(r)}><span class="fqFlex"><span>${names(r)}</span><b>${cmpFmt(rate(r.a))}</b></span><span class="fqRail"><span style="width:${rate(r.a)||0}%"></span>${avg!==null?'<i style="left:'+avg+'%"></i>':''}</span></button>`).join('')}</section>
- <section class="card"><div class="fqFlex"><h2>Kehadiran per ${label}</h2>${demo?'':'<button class="fqSmall" onclick="globalGroup=fqAxis;fqGo(tabs[4])">Laporan global ›</button>'}</div>
- ${records.map((r,j)=>`<button class="fqLink fqFlex" ${act(r)}><small>${String(j+1).padStart(2,'0')}</small><span>${names(r)}<small>${r.total} santri · ${r.complete} lengkap</small></span><b>${cmpFmt(rate(r.a))}${demo||r.k==='—'?'':' ›'}</b></button>`).join('')}</section>`
+ ${records.map(r=>`<button class="fqBar" title="Lihat santri dengan data lengkap" ${act(r)}><span class="fqFlex"><span>${names(r)}<small>${r.total} santri · ${r.complete} lengkap</small></span><b>${cmpFmt(rate(r.a))}</b></span><span class="fqRail"><span style="width:${rate(r.a)||0}%"></span>${avg!==null?'<i style="left:'+avg+'%"></i>':''}</span></button>`).join('')}</section>
+`
 }
-function archiveTools(){return adminAccessCard()+`<div class="card no-print" style="max-width:480px;margin:0 auto 12px"><h2>Arsip dan cadangan</h2><p class="muted">Pulihkan backup admin sekali, lalu pilih Sinkronkan agar tersedia di perangkat lain. JSON laporan hanya untuk dibaca.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pulihkan backup<input type="file" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])restore(this.files[0]);this.value=''"></label><label style="position:relative;overflow:hidden;padding:10px">Lihat JSON<input type="file" style="position:absolute;inset:0;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
+function archiveTools(){return `<div class="card no-print"><h2>Arsip dan cadangan</h2><button class="primary" onclick="saveBackup()">Unduh backup JSON</button><p class="muted">Backup admin memuat data kerja lengkap. JSON laporan hanya untuk dibaca.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pulihkan backup<input type="file" accept=".json,application/json" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])restore(this.files[0]);this.value=''"></label><label style="position:relative;overflow:hidden;padding:10px">Lihat JSON<input type="file" style="position:absolute;inset:0;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
 function auditNote(m){let notes=[];
  const edits=m.master.filter(s=>m.adjust[s.pin]?.manual&&+s.lokal!==9);if(edits.length)notes.push('Koreksi manual di lokal finger · '+edits.map(s=>'PIN '+esc(s.pin)).join(', ')+'. Lihat Data Manual.');
  const bad=calcMonth(m).filter(r=>r.errors.length);if(bad.length)notes.push('Perlu diperiksa · '+bad.slice(0,4).map(r=>'PIN '+esc(r.pin)+' — '+esc(r.errors.join(', '))).join(' · '));if(m.countFrom>1)notes.push('Rekap mulai tanggal '+m.countFrom+'. Tanggal sebelumnya hanya untuk melihat data finger.');if(m.excelGap&&m.days===30&&dayMode(m,30,0)==="A")notes.push('Excel menghitung tanggal 30 tanpa finger sebagai ghoib bulanan. Ubah lewat Pengaturan bulan.');return notes.length?'<p class="fqMeta">'+notes.join(' ')+'</p>':''}
 function fqHome(m){
  if(!m&&!fqExample)return fqStart();
  if(!m)return '<div class="fqHome"><div class="fqFlex fqDemo">Simulasi · Tidak disimpan<button onclick="fqExample=false;renderView()">Tutup</button></div>'+fqPanel(fqExampleMonth(),true)+'</div>';
- return '<div class="fqHome">'+(!m.files[0].length||!m.files[1].length?'<div class="fqDemo fqFlex no-print">Lengkapi data bulan ini<button onclick="fqGo(tabs[1])">Import finger ›</button></div>':'')+fqPanel(m)+'</div>'
+ return '<div class="fqHome">'+(!m.files[0].length||!m.files[1].length?'<div class="fqDemo fqFlex no-print">Lengkapi data bulan ini lewat Input → Input finger.</div>':'')+fqPanel(m)+'</div>'
 }
-const fqPaths=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16','M2 9L12 4 22 9 12 14ZM6 11V17Q12 22 18 17V11M22 9V16','M15 21V19Q15 15 8 15T1 19V21M12 8A4 4 0 1 1 4 8A4 4 0 1 1 12 8M16 4Q23 8 16 12M18 15Q23 16 23 21','M12 3V15M7 10L12 15 17 10M3 15V21H21V15','M21 4V10H15M21 10A9 9 0 1 0 20 17','M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21','M9 6L15 12 9 18'],fqIcon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+fqPaths[i]+'"/></svg>'
+const fqPaths=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16','M2 9L12 4 22 9 12 14ZM6 11V17Q12 22 18 17V11M22 9V16','M15 21V19Q15 15 8 15T1 19V21M12 8A4 4 0 1 1 4 8A4 4 0 1 1 12 8M16 4Q23 8 16 12M18 15Q23 16 23 21','M12 3V15M7 10L12 15 17 10M3 15V21H21V15','M21 4V10H15M21 10A9 9 0 1 0 20 17','M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21','M9 6L15 12 9 18','M4 20H8L21 7L17 3L4 16ZM14 6L18 10M12 20H21','M3 11A9 9 0 0 1 21 11M6 15V11A6 6 0 0 1 18 11V16M9 19V11A3 3 0 1 1 15 11V20M12 11V22','M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14L11 17L16 11','M4 19V10M11 19V4M18 19V8M2 22H22','M3 7H20L16 3M21 17H4L8 21','M3 6H7M11 6H21M3 18H13M17 18H21M9 4A2 2 0 1 1 9 8A2 2 0 1 1 9 4M15 16A2 2 0 1 1 15 20A2 2 0 1 1 15 16M3 12H21'],fqIcon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+fqPaths[i]+'"/></svg>'
 
-function render(){ fqNav();if(tab!=='Dashboard'||month())fqExample=false;fqMenuUpdate(tab==='Dashboard'?'Beranda':tab==='Laporan Rinci'?'Per Santri':tab); adminHistorySync(); const nav=$('nav'),prevScroll=nav.scrollLeft;nav.innerHTML=tabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${esc(t)}">${esc(t)}</button>`).join('');nav.querySelectorAll('button').forEach(e=>e.onclick=()=>{tab=e.dataset.tab;render()});nav.scrollLeft=prevScroll;let selected=nav.querySelector('.active');if(selected){selected.setAttribute('aria-current','page');const nr=nav.getBoundingClientRect(),br=selected.getBoundingClientRect();if(br.left<nr.left)nav.scrollLeft+=br.left-nr.left;else if(br.right>nr.right)nav.scrollLeft+=br.right-nr.right;}let months=Object.entries(state.months).sort((a,b)=>b[0].localeCompare(a[0]));$('monthpick').innerHTML=months.length?months.map(([k,m])=>`<option value="${esc(k)}" ${state.current===k?'selected':''}>${esc(monthName(m))}</option>`).join(''):'<option>Belum ada bulan</option>';$('editmonth').disabled=!month();$('monthinfo').textContent=month()?`${month().days} hari · ${month().master.length} santri`:'';$('monthcurrent').textContent=month()?monthName(month()):'Belum ada bulan';renderView()}
+function render(){ ikCache=null;fqNav();if(tab!=='Dashboard'||month())fqExample=false;fqMenuUpdate(tab==='Dashboard'?'Beranda':tab==='Laporan Rinci'?'Per Santri':tab); adminHistorySync(); const nav=$('nav'),prevScroll=nav.scrollLeft;nav.innerHTML=tabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${esc(t)}">${esc(t)}</button>`).join('');nav.querySelectorAll('button').forEach(e=>e.onclick=()=>{tab=e.dataset.tab;render()});nav.scrollLeft=prevScroll;let selected=nav.querySelector('.active');if(selected){selected.setAttribute('aria-current','page');const nr=nav.getBoundingClientRect(),br=selected.getBoundingClientRect();if(br.left<nr.left)nav.scrollLeft+=br.left-nr.left;else if(br.right>nr.right)nav.scrollLeft+=br.right-nr.right;}let months=Object.entries(state.months).sort((a,b)=>b[0].localeCompare(a[0]));$('monthpick').innerHTML=months.length?months.map(([k,m])=>`<option value="${esc(k)}" ${state.current===k?'selected':''}>${esc(monthName(m))}</option>`).join(''):'<option>Belum ada bulan</option>';$('editmonth').disabled=!month();$('monthinfo').textContent=month()?`${month().days} hari · ${month().master.length} santri`:'';$('monthcurrent').textContent=month()?monthName(month()):'Belum ada bulan';renderView()}
 function monthDialog(edit=false){let m=edit?month():null;modal(`<h2>${edit?'Pengaturan':'Tambah'} bulan Hijriyah</h2><form id="monthform"><div class="fields"><label>Bulan<select id="mmonth" ${edit?'disabled':''}>${MONTHS.map((x,i)=>`<option value="${i+1}" ${(m?.month||6)===i+1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Tahun Hijriyah<input id="myear" type="number" min="1300" max="1600" value="${m?.year||1448}" ${edit?'disabled':''} required></label><label>Jumlah tanggal<select id="mdays"><option value="29" ${m?.days===29?'selected':''}>29 hari</option><option value="30" ${m?.days!==29?'selected':''}>30 hari</option></select></label></div><label class="row"><input type="checkbox" id="mpartial" ${m?partialMonth(m)?'checked':'':''}> Bulan tidak penuh (hari setelah akhir data tidak dihitung)</label><label>Libur bersama (pisahkan tanggal dengan koma)<input id="mhol" value="${esc(m?.holidays.join(',')||'')}" placeholder="Contoh: 3, 7, 10"></label><p class="tiny muted">Ketuk tanggal di Rekap Harian untuk mengatur Masuk atau Libur per lokal. Aturan khusus lokal lebih diutamakan daripada libur bersama.</p><p class="tiny muted">Tanggal pertama semua berkas dipetakan ke awal data. Tanggal sebelumnya tidak dihitung.</p><div class="fields"><label>Awal data Hijriyah<input type="number" min="1" max="30" id="startDay" required value="${m?.startDay||1}"></label><label>Hitung rekap mulai tanggal<input type="number" min="1" max="30" id="countFrom" required value="${m?.countFrom||m?.startDay||1}"></label></div>${m?.month===4&&m.year===1448?'<label class="row"><input type="checkbox" id="excelGap" '+(m.excelGap?'checked':'')+'> Ikuti Excel untuk tanggal 30 tanpa finger (tambah satu ghoib di rekap bulanan jika data berakhir tanggal 29).</label>':''}<p></p><div class="row"><button type="submit" class="primary">Simpan</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);if(!edit){const updatePartial=()=>$('mpartial').checked=[2,3,7,10].includes(+$('mmonth').value);$('mmonth').onchange=updatePartial;updatePartial()}$('monthform').onsubmit=e=>{e.preventDefault();let y=+$('myear').value,mo=+$('mmonth').value,d=+$('mdays').value,key=y+'-'+String(mo).padStart(2,'0'),hol=[...new Set($('mhol').value.split(',').map(int).filter(x=>x>=1&&x<=30))];if(hol.some(v=>v>d)){alert('Bulan ini hanya memiliki '+d+' tanggal. Periksa kembali libur bersama.');return}
 let startDay=+$('startDay').value,countFrom=Math.max(startDay,+$('countFrom').value);if(countFrom>d){alert('Tanggal awal melebihi panjang bulan');return}
 if(!edit&&state.months[key]){toast('Bulan sudah ada');return}if(edit){
@@ -520,7 +660,7 @@ function removeFile(s,i){if(confirm('Hapus file dari bulan ini? File asli tidak 
 function importView(m){let rows=calcMonth(m),known=new Set(m.master.map(s=>s.pin)),issues=[];for(let slot=0;slot<2;slot++)for(let f of m.files[slot])for(let r of f.rows)if(!known.has(r.pin))issues.push([esc(r.pin),esc(r.nama),'Jam '+(slot+1),esc(f.name)]);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),first:null,last:null,error:e.message}}let a=indexFiles(m.files[0],calendar),b=indexFiles(m.files[1],calendar);let coverage=Array.from({length:8},(_,i)=>{let rr=rows.filter(r=>r.lokal===String(i+1)&&!r.exempt);return [String(i+1),esc(LOC[i+1]),rr.length,rr.filter(r=>a.has(r.pin)).length,rr.filter(r=>b.has(r.pin)).length,rr.filter(r=>r.complete).length]});return `${calendar.error?`<div class="card"><b>${esc(calendar.error)}</b></div>`:calendar.first!==null?`<div class="card"><b>${m.startDay||1} Hijriyah = ${esc(calendarLabel(calendar))} ${calendar.dayOnly?"pada berkas":"Masehi"}</b> · ${esc(calendarLabel(calendar,Math.min(m.days-1,calendar.last-calendar.first)))} akhir rentang</div>`:''}<div class="cols">${fileCard(m,0,calendar)}${fileCard(m,1,calendar)}</div><div class="card"><h3>Kelengkapan lokal</h3>${table(['Lokal','Tempat','Wajib','Jam 1','Jam 2','Lengkap'],coverage)}</div>${issues.length?`<div class="card"><h3>PIN tidak ditemukan di Data Induk (${issues.length})</h3><p class="tiny muted">Periksa PIN pada Data Induk.</p>${table(['PIN','Nama mesin','Kelompok','File'],issues)}</div>`:''}`}
 function pct(n,d){return d?(100*n/d).toFixed(1)+'%':'—'}
 function rowStatus(r){return !r.lokal?badge('Tanpa lokal'):r.exempt?badge("Ma'dzur"):r.errors.length?badge(r.errors.join('; '),'bad'):r.complete?badge(r.manual?'Manual':r.partial?'Sesuai rentang':'Lengkap','ok'):badge('Belum lengkap','warn')}
-function dashboard(m){let rr=calcMonth(m),w=rr.filter(r=>r.lokal&&!r.exempt),c=w.filter(r=>r.complete),agg=aggregate(c);return `<div class="fqBoard">${fqHome(m)}<div><div class="card"><h2>Kelola absensi</h2><div class="quick-actions no-print"><button class="primary" onclick="tab='Import';render()">Import fingerprint</button><button onclick="tab='Perizinan';render()">Input izin</button><button onclick="tab='Data Manual';render()">Data manual</button><button onclick="tab='Publikasi';render()">Publikasi laporan</button></div><div class="stats">${stat('Santri master',rr.length)}${stat('Santri wajib',w.length)}${stat('Data lengkap',c.length)}${stat('Belum lengkap',w.length-c.length)}${stat('File Jam 1',m.files[0].length)}${stat('File Jam 2',m.files[1].length)}</div></div><details class="fqAdmin card" open><summary>Rekap global per lokal</summary>${globalView(m,true)}</details></div></div>`}
+function dashboard(m){return fqHome(m)}
 function aggregate(rows){let a={active:0,hadir:0,H:0,B:0,T:0,G:0,izin:0,iw:0,inw:0,tk:0};for(let r of rows){for(let k of ['active','H','B','T','G','iw','inw'])a[k]+=r.n[k];a.hadir+=r.hadir;a.izin+=r.izin;a.tk+=r.tk}return a}
 function reportData(m,group='lokal'){let rows=calcMonth(m).filter(r=>r.lokal),keys=[...new Set(rows.map(r=>r[group]||'—'))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));return keys.map(k=>{let all=rows.filter(r=>(r[group]||'—')===k),w=all.filter(r=>!r.exempt),c=w.filter(r=>r.complete),a=aggregate(c);return [k,all.length,w.length,all.length-w.length,c.length,w.length-c.length,a.active,a.hadir,a.H,a.T,a.B,a.iw,a.inw,a.G,pct(a.hadir,a.active),pct(a.izin,a.active),pct(a.G,a.active)]})}
 let globalGroup='lokal',globalMode='avg',globalExpanded=false;
@@ -548,7 +688,7 @@ function globalView(m,mini=false){let group=mini?'lokal':globalGroup,records=glo
 function exportGlobal(){let m=month(),layout=globalLayout(globalExpanded),rows=globalRecords(m,globalGroup);let base=globalExpanded?['Kelompok','Jumlah','Wajib',"Ma’dzur",'Lengkap','Belum lengkap','Hari aktif']:['Kelompok','Jumlah','Wajib',"Ma’dzur"];let labels={hadir:'Hadir total',H:'Tepat',T:'Telat',B:'Blorot',izin:'Izin total',iw:'Izin wadhifah',inw:'Izin non-wadhifah',G:'Ghoib'};csvOut('Global-'+monthName(m),[[...base,...layout.keys.flatMap(k=>[labels[k]+(globalMode==='avg'?' (santri/hari)':' (hari-santri)'),labels[k]+' %'])],...rows.map(r=>[r.k==='TOTAL'?'TOTAL':globalGroup==='lokal'?r.k+' · '+(LOC[+r.k]||''):r.k,r.total,r.wajib,r.exempt,...(globalExpanded?[r.complete,r.pending,r.a.active]:[]),...layout.keys.flatMap(k=>[r.a.active?(globalMode==='avg'?dailyAverage(r,k).toFixed(1).replace('.',','):r.a[k]):'',pct(r.a[k],r.a.active)])])])}
 const detailHeaders=['Nama / PIN','KHOS','Kamar','Kelas','Lokal','Hari aktif','Izin telat','Izin pulang awal','Izin wadhifah','Izin non-wadhifah','Hadir total','Tepat','Telat','Blorot','Ghoib','Hadir %','Izin %','Ghoib %','Nilai Ta’ziran','Ta’ziran','Status'];
 function detailRow(r){let n=r.n,ok=r.complete;return [r.nama+' / '+r.pin,r.khos,r.kamar,r.kelas,r.lokal,ok?n.active:'',n.it,n.ib,n.iw,n.inw,ok?r.hadir:'',ok?n.H:'',ok?n.T:'',ok?n.B:'',ok?n.G:'',ok?pct(r.hadir,n.active):'',ok?pct(r.izin,n.active):'',ok?pct(n.G,n.active):'',takzirStatus(r)==='unknown'?'':r.tk,takzirLabel(takzirStatus(r)),!r.lokal?'Tanpa lokal':r.exempt?"Ma'dzur":r.errors.length?r.errors.join('; '):r.complete?(r.partial?'Sesuai rentang':'Lengkap'):'Belum lengkap']}
-function detailView(m){let all=calcMonth(m),rr=filterRows(all),groups=[['Identitas',4],['Hari aktif',1],['Perizinan',4],['Kehadiran',5],['Persentase',3],['Hasil',3]];return `<div class="card"><div class="row spread"><h2>Laporan per Santri<span class="fqPeriod"> ${esc(monthName(m))}</span></h2><div class="row no-print"><button onclick="exportDetail()">Export CSV</button><button onclick="print()">Cetak / PDF</button></div></div><div class="toolbar">${filterBar(all)}</div><p class="muted">${rr.length} santri · Ta’ziran minimal ${takzirMin()} <button class="no-print" onclick="tab='Pengaturan';render()">Atur Ta’ziran</button></p>${rr.length?groupTable(groups,detailHeaders,rr.map(r=>[`<strong>${esc(r.nama)}</strong><small style="display:block">PIN ${esc(r.pin)}</small>`,...detailRow(r).slice(1,-2).map(esc),takzirStatus(r)==='unknown'?'—':badge(takzirLabel(takzirStatus(r)),takzirStatus(r)==='yes'?'warn':'ok'),rowStatus(r)]),detailHeaders.map((x,i)=>[1,5,6,10,15,18].includes(i)?'group-start':''),'detail-table'):'<div class="empty-note">Tidak ada data yang sesuai.</div>'}</div>`}
+function detailView(m){let all=ikGet('detail'+state.current,()=>calcMonth(m)),rr=filterRows(all),x=ikSlice(rr),groups=[['Identitas',4],['Hari aktif',1],['Perizinan',4],['Kehadiran',5],['Persentase',3],['Hasil',3]];return `<div class="card">${ikHead('Rincian per santri')}<div class="row no-print"><button onclick="exportDetail()">Export CSV</button><button onclick="print()">Cetak / PDF</button></div><div class="toolbar">${filterBar(all)}</div><p class="muted">Ta’ziran minimal ${takzirMin()} <button class="no-print" onclick="tab='Pengaturan';render()">Atur Ta’ziran</button></p></details>${ikPager(x)}${rr.length?groupTable(groups,detailHeaders,x.rows.map(r=>[`<strong>${esc(r.nama)}</strong><small style="display:block">PIN ${esc(r.pin)}</small>`,...detailRow(r).slice(1,-2).map(esc),takzirStatus(r)==='unknown'?'—':badge(takzirLabel(takzirStatus(r)),takzirStatus(r)==='yes'?'warn':'ok'),rowStatus(r)]),detailHeaders.map((x,i)=>[1,5,6,10,15,18].includes(i)?'group-start':''),'detail-table'):'<div class="empty-note">Tidak ada data yang sesuai.</div>'}${ikPager(x,true)}</div>`}
 function exportDetail(){csvOut('Rinci-'+monthName(month()),[['PIN','Nama',...detailHeaders.slice(1)],...filterRows(calcMonth(month())).map(r=>[r.pin,r.nama,...detailRow(r).slice(1)])])}
 const dayText={L:'Libur',M:'Masuk',A:'Otomatis',D:'Beda',U:'Belum',X:'Luar'};
 const isFingerLocal=l=>/^[1-9]\d{0,2}$/.test(String(l))&&Number(l)!==9;
@@ -868,7 +1008,7 @@ function adminAccessCard(){
  if(role!=='Super Admin')return '';
  return `<div class="card no-print"><h2>Kelola Admin</h2><p>Tambahkan pengurus dengan akun Google. Akses admin langsung aktif setelah dikonfirmasi.</p><button class="primary" onclick="FQAdmin.addAdmin()">Tambah admin</button></div>`;
 }
-function settingsView(){return `<div class="cols">${adminAccessCard()}<div class="card"><h2>Penyimpanan</h2><div class="row"><button class="primary" onclick="syncCloud()">Sinkronkan</button><button onclick="download('absensi-backup.json',JSON.stringify(state))">Unduh backup JSON</button></div><p>Perubahan tersimpan lokal dan disinkronkan saat online.</p><label>Buka JSON laporan atau pulihkan backup<input type="file" id="restore"></label><p class="tiny muted">Laporan terbuka untuk dibaca. Backup database hanya mengganti data setelah konfirmasi.</p></div><div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
+function settingsView(){return `<div class="cols"><div class="card phoneAccount"><div><strong>${esc(role||'Admin')}</strong><small>Fathul Qorib · 2.2.5</small></div><button onclick="FQAdmin.leave()">Keluar</button></div>${month()?'<div class="card"><h2>'+esc(monthName(month()))+'</h2><button onclick="monthDialog(true)">Pengaturan bulan</button></div>':''}${adminAccessCard()}<div class="card"><h2>Sinkronisasi</h2><p>Perubahan disimpan di perangkat dan disinkronkan saat online.</p><button class="primary" onclick="syncCloud()">Sinkronkan sekarang</button></div>${archiveTools()}<div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
 async function chooseFolder(){try{if(!window.showDirectoryPicker)throw Error('Gunakan Chrome/Edge desktop. Alternatif: Unduh backup JSON.');let selected=await window.showDirectoryPicker({mode:'readwrite'});let existing;try{existing=await selected.getFileHandle('absensi-database.json')}catch(e){if(e.name!=='NotFoundError')throw e}if(existing){let raw=JSON.parse(await (await existing.getFile()).text());if(!validState(raw))throw Error('File database yang sudah ada tidak valid. Pilih folder lain agar data asli tidak tertimpa.');if(JSON.stringify(raw)!==JSON.stringify(state)){if(!confirm('Folder ini sudah berisi database berbeda. Muat database folder tersebut? Tekan Batal untuk mempertahankan database saat ini.'))return;clearEntryDrafts();resetMasterWorkspace();state=raw;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||''}}folder=selected;if(db)try{await dbPut('folder',folder)}catch{}await persist();render();toast('Folder dipilih. Database disimpan sebagai absensi-database.json')}catch(e){if(e.name!=='AbortError')toast(e.message)}}
 function syncMaster(){if(month()&&confirm('Ganti snapshot master pada bulan ini?')){month().master=clone(state.master);persist();renderView()}}
 function validState(s){if(!s||s.version!==1||!Array.isArray(s.master)||!s.months||typeof s.months!=='object'||!s.settings||!Array.isArray(s.settings.takzir))return false;return Object.values(s.months).every(m=>m&&[29,30].includes(m.days)&&(m.startDay===undefined||Number.isInteger(m.startDay)&&m.startDay>=1&&m.startDay<=m.days)&&(m.countFrom===undefined||Number.isInteger(m.countFrom)&&m.countFrom>=1&&m.countFrom<=m.days)&&m.month>=1&&m.month<=12&&Array.isArray(m.master)&&Array.isArray(m.files)&&m.files.length===2&&m.files.every(a=>Array.isArray(a)&&a.every(f=>Array.isArray(f.rows)&&Array.isArray(f.headers)&&f.rows.every(r=>Array.isArray(r.days))))&&Array.isArray(m.holidays)&&validSchedule(m)&&m.adjust&&typeof m.adjust==='object')}
@@ -1071,8 +1211,100 @@ function makePublication(all){fqKelasBulan();
 
 async function restore(f){if(!f)return;try{let s=await readFQFile(f);if($('restore'))$('restore').value='';if(s?.format==='fathul-qorib-publication-v1')return openFQViewer(s);if(!validState(s))throw Error('Pilih backup dari Pengaturan atau JSON dari Publikasi. Database tidak diubah.');for(const m of Object.values(s.months)){if(!m.master.every(x=>x&&typeof x.pin==='string'&&typeof x.nama==='string')||m.files.flat().some(f=>f.rows.some(x=>!x||typeof x.pin!=='string'||x.days.length!==f.headers.length)))throw Error('Data bulan atau PIN tidak lengkap. Database tidak diubah.');fingerCalendar(m.files)}
 if(confirm('Ganti seluruh database dengan backup? Perubahan Data Induk, izin dan manual yang belum disimpan akan dibuang.')){clearEntryDrafts();resetMasterWorkspace();holdFQ=true;state=s;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';const saved=await persist();render();toast(saved?'Backup dipulihkan':'Backup terbuka sementara. Penyimpanan gagal, simpan salinannya.')}}catch(e){toast(e.message)}}
-function renderView(){const previous=renderCalcCache;renderCalcCache=new WeakMap();try{return renderViewContent()}finally{renderCalcCache=previous}}
-function renderViewContent(){let m=month(),v=$('view');if(tab==='Data Induk')v.innerHTML=masterView();else if(tab==='Pengaturan')v.innerHTML=settingsView();else if(tab==='Publikasi')v.innerHTML=publicationView();else if(tab==='Perbandingan')v.innerHTML=compareView();else if(Object.values(EXAMS).includes(tab))v.innerHTML=examView(examType());else if(tab==='Dashboard')v.innerHTML=(m?dashboard(m):fqHome(null))+archiveTools();else if(!m)v.innerHTML=noMonth();else if(tab==='Import')v.innerHTML=importView(m);else if(tab==='Rekap Harian')v.innerHTML=dailyView(m);else if(tab==='Laporan Rinci')v.innerHTML=detailView(m);else if(tab==='Laporan Global')v.innerHTML=`<div class="quick-actions no-print"><button onclick="fqGo(tabs[6])">Rekap Harian</button><button onclick="fqGo(tabs[8])">Perbandingan antarbulan</button></div>`+globalView(m);else if(tab==='Perizinan')v.innerHTML=permissionView(m);else if(tab==='Data Manual')v.innerHTML=manualView(m);bindFilters();if(tab==='Data Induk')bindMasterGrid();if($('saveperm')||$('savemanual'))bindGrid();for(let s=0;s<2;s++){let el=$('up'+s);if(el)el.onchange=e=>importFiles(s,[...e.target.files])}if($('masterup'))$('masterup').onchange=e=>masterImport(e.target.files[0]);if($('manualup'))$('manualup').onchange=e=>importManual(e.target.files[0]);if($('groupby'))$('groupby').onchange=e=>{globalGroup=e.target.value;renderView()};if($('comparegroup'))$('comparegroup').onchange=e=>{compareGroup=e.target.value;cmpSelected='TOTAL';renderView()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;renderView()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;renderView()};if($('restore'))$('restore').onchange=e=>restore(e.target.files[0]);if($('tkform'))$('tkform').onsubmit=e=>{e.preventDefault();const min=Number($('tkmin').value),cap=Number($('tkcap').value);if(!Number.isInteger(min)||min<1||!Number.isInteger(cap)||cap<0||(cap>0&&cap<min)){toast('Minimal harus ≥ 1 dan batas maksimal harus 0 atau ≥ minimal.');return}state.settings.takzir=[...e.target.querySelectorAll('input[name=tk]:checked')].map(x=>x.value);state.settings.cap=cap;state.settings.tkMin=min;persist();toast('Pengaturan disimpan')};v.querySelectorAll('.edit-master').forEach(e=>e.onclick=()=>editMaster(e.dataset.pin))}
+const trays={1:'Berkas finger',2:'Perizinan',3:'Data manual',4:'Laporan global',5:'Rincian per santri',6:'Rekap harian',7:'Data Induk',8:'Perbandingan',9:'Ikhtibar Muhadloroh',10:'Ikhtibar Ma’had Aly',11:'Publikasi laporan'};
+const trayTerms={};
+let trayTab='',trayTimer,saveObserver;
+function traySize(){
+ document.documentElement.style.setProperty('--fqBottom',Math.ceil($('fqDock').getBoundingClientRect().height)+'px')
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(traySize).observe($('fqDock'));
+window.addEventListener('resize',traySize);
+function trayToggle(open){
+ const b=$('trayBody'),toggle=$('trayToggle');
+ if(open===undefined)open=b.hidden;
+ if(open&&$('fqTools').hidden)return;
+ if(open&&document.activeElement===$('trayQuery'))$('trayQuery').blur();
+ b.hidden=!open;$('fqShade').hidden=!open;
+ toggle.setAttribute('aria-expanded',String(open));
+ toggle.textContent=open?'Lipat ▾':'Buka ▴';
+ if(open)b.scrollTop=0;
+}
+function trayReset(){
+ clearTimeout(trayTimer);saveObserver?.disconnect();
+ trayToggle(false);$('trayBody').replaceChildren();$('fqTools').hidden=true;
+ document.documentElement.classList.remove('trayOn');
+}
+function trayLocal(i,term){
+ const v=$('view'),q=term.trim().toLowerCase();
+ const rows=v.querySelectorAll(i===1?'tbody tr,.fileline':'.fq-record,tbody tr');
+ let hits=0;
+ for(const r of rows){
+  const text=(i===1?r:r.querySelector('.fq-record-title,td')||r).textContent.toLowerCase();
+  const match=!q||text.includes(q);r.classList.toggle('trayMiss',!match);if(match)hits++
+ }
+ let note=$('trayNone');
+ if(!note){note=document.createElement('p');note.id='trayNone';note.className='card muted';v.prepend(note)}
+ note.hidden=!q||hits>0;note.textContent='Tidak ada hasil yang sesuai.';
+}
+function trayMount(){
+ const i=tabs.indexOf(tab),v=$('view'),box=$('fqTools'),body=$('trayBody'),query=$('trayQuery');
+ if(!trays[i]||(!month()&&![7,8,9,10,11].includes(i)))return;
+ const heading=document.createElement('h3');heading.className='trayHeading';heading.textContent=i===6?'Jadwal dan filter':trays[i];body.append(heading);
+ const add=el=>{if(el)body.append(el)};
+ const move=sel=>v.querySelectorAll(sel).forEach(add);
+ const old=v.querySelector('#f_q');
+ if(old)(old.closest('label')||old).remove();
+ const grouped=[1,4,8].includes(i);
+ const canFind=!!old||grouped;
+ $('traySearch').hidden=!canFind;$('trayTitle').hidden=canFind;
+ $('trayTitle').textContent=trays[i];
+ const term=old?old.value:(trayTerms[i]||'');
+ if(query.value!==term)query.value=term;
+ query.placeholder=i===1?'Cari berkas / lokal':grouped?'Cari kelompok':'Cari PIN / nama / KHOS';
+ query.setAttribute('aria-label',query.placeholder);
+ query.oninput=()=>{
+  clearTimeout(trayTimer);
+  if(grouped){trayTerms[i]=query.value;trayLocal(i,query.value);return}
+  (filters[tab]??(filters[tab]={})).q=query.value;entryPages[tab]=1;
+  trayTimer=setTimeout(()=>{if(tabs.indexOf(tab)===i)renderView()},220)
+ };
+ query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();query.blur()}};
+ if(i===1){
+  v.querySelectorAll('.cols .card').forEach((el,j)=>{
+   const h=document.createElement('h4');h.textContent='Upload Jam '+(j+1);body.append(h);add(el.querySelector('.drop'));
+   if(!el.querySelector('.fileline'))el.hidden=true
+  });
+  if(!v.querySelector('.fileline'))v.insertAdjacentHTML('afterbegin','<div class="card"><h2>Input finger</h2><p>Ketuk Buka di bawah untuk memilih berkas Jam 1 dan Jam 2.</p></div>')
+ }else if(i===2||i===3){
+  move('.toolbar,.row.spread>.row,.entry-actions>.row')
+ }else if(i===7){
+  move('.fqFilters,.master-actions,.master-tools>.row,.master-selection')
+ }else if(i===6){
+  move('.fq-filters,.fq-plan,.fq-register .row.spread>button,.fq-meta>details')
+ }else if(i===4||i===8){
+  move('.report-toolbar,.cmp-card>.row.no-print,.cmp-toolbar,.row.spread>.row')
+ }else if(i===11){
+  move('.card>.row,.card>button')
+ }else{
+  const fold=v.querySelector('.ikFold');
+  if(fold){fold.querySelector('summary')?.remove();body.append(...fold.children);fold.remove()}
+ }
+ const save=$('saveperm')||$('savemanual')||$('mastersavebulk');
+ const shortcut=$('traySave');
+ function syncButton(){shortcut.hidden=!save||save.disabled;shortcut.onclick=()=>{trayToggle(false);save?.click()}}
+ syncButton();
+ if(save){saveObserver=new MutationObserver(syncButton);saveObserver.observe(save,{attributes:true,attributeFilter:['disabled']})}
+ if(grouped)trayLocal(i,term);
+ if(trayTab!==tab){trayTab=tab;body.scrollTop=0}
+ box.hidden=false;document.documentElement.classList.add('trayOn');traySize()
+}
+$('trayToggle').onclick=()=>trayToggle();
+$('fqShade').onclick=()=>trayToggle(false);
+$('trayQuery').onfocus=()=>trayToggle(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('trayBody').hidden&&!$('dlg').open)trayToggle(false)});
+
+function renderView(){trayReset();const previous=renderCalcCache;renderCalcCache=new WeakMap();try{renderViewContent();trayMount()}finally{renderCalcCache=previous}}
+function renderViewContent(){let m=month(),v=$('view');if(tab==='Data Induk')v.innerHTML=masterView();else if(tab==='Pengaturan')v.innerHTML=settingsView();else if(tab==='Publikasi')v.innerHTML=publicationView();else if(tab==='Perbandingan')v.innerHTML=compareView();else if(Object.values(EXAMS).includes(tab))v.innerHTML=examView(examType());else if(tab==='Dashboard')v.innerHTML=m?dashboard(m):fqHome(null);else if(!m)v.innerHTML=noMonth();else if(tab==='Import')v.innerHTML=importView(m);else if(tab==='Rekap Harian')v.innerHTML=dailyView(m);else if(tab==='Laporan Rinci')v.innerHTML=detailView(m);else if(tab==='Laporan Global')v.innerHTML=globalView(m);else if(tab==='Perizinan')v.innerHTML=permissionView(m);else if(tab==='Data Manual')v.innerHTML=manualView(m);bindFilters();if(tab==='Data Induk')bindMasterGrid();if($('saveperm')||$('savemanual'))bindGrid();for(let s=0;s<2;s++){let el=$('up'+s);if(el)el.onchange=e=>importFiles(s,[...e.target.files])}if($('masterup'))$('masterup').onchange=e=>masterImport(e.target.files[0]);if($('manualup'))$('manualup').onchange=e=>importManual(e.target.files[0]);if($('groupby'))$('groupby').onchange=e=>{globalGroup=e.target.value;renderView()};if($('comparegroup'))$('comparegroup').onchange=e=>{compareGroup=e.target.value;cmpSelected='TOTAL';renderView()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;renderView()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;renderView()};if($('restore'))$('restore').onchange=e=>restore(e.target.files[0]);if($('tkform'))$('tkform').onsubmit=e=>{e.preventDefault();const min=Number($('tkmin').value),cap=Number($('tkcap').value);if(!Number.isInteger(min)||min<1||!Number.isInteger(cap)||cap<0||(cap>0&&cap<min)){toast('Minimal harus ≥ 1 dan batas maksimal harus 0 atau ≥ minimal.');return}state.settings.takzir=[...e.target.querySelectorAll('input[name=tk]:checked')].map(x=>x.value);state.settings.cap=cap;state.settings.tkMin=min;persist();toast('Pengaturan disimpan')};v.querySelectorAll('.edit-master').forEach(e=>e.onclick=()=>editMaster(e.dataset.pin))}
 // Spreadsheet-style entry: both screens share pending permission and attendance edits.
 const MAN=[['active','Hari aktif'],['ghoib','Ghoib awal'],['telat','Telat awal'],['blorot','Blorot awal']];
 const manualDrafts=new Map();
@@ -1190,7 +1422,7 @@ function examResults(type){
 const examLabels={pass:'Memenuhi syarat',fail:'Tidak memenuhi',simPass:'Simulasi memenuhi',simFail:'Simulasi tidak memenuhi',pending:'Belum ada data',unset:'Syarat belum diatur',exempt:"Ma’dzur / tanpa lokal"};
 function examFiltered(type,result){let rr=filterRows(result.rows),s=examSelection(type),o=fqAdminExamOrder();return fqExamOrdered(rr.filter(r=>!s.status||s.status===r.status),o.key,o.dir)}
 function examPct(n){return n===null?'—':n.toFixed(1)+'%'}
-function examView(type){let a=examResults(type),{rows,loaded,cfg,sel,configured}=a,rr=examFiltered(type,a),x=entrySlice(rr);return `<div class="card"><div class="row spread"><h2>${esc(EXAMS[type])}</h2><button onclick="exportExam('${type}')">Export CSV</button></div><div class="toolbar"><label>Tahun awal Syawal<input id="examyear" type="number" min="1300" max="1599" value="${sel.year}"></label><label>Periode<select id="examperiod"><option value="1" ${sel.period===1?'selected':''}>Ikhtibar 1 · Syawal–Shafar</option><option value="2" ${sel.period===2?'selected':''}>Ikhtibar 2 · Rabiul Awal–Rajab</option></select></label><button onclick="changeExam('${type}')">Tampilkan</button><button onclick="editExam('${type}')">Pengaturan syarat</button></div><div class="row exam-months">${loaded.map(x=>badge(x.label+(x.count?' · '+x.count+' santri':x.m?' · Belum ada absensi':' · Belum ada'),x.count?'ok':'warn')).join('')}</div>${loaded.some(x=>x.issues)?`<p class="warn-text">Periksa data bulanan: ${loaded.filter(x=>x.issues).map(x=>esc(x.label)+' ('+x.issues+')').join(' · ')}</p>`:''}<p class="section-note">${cfg.scope==='kelas56'?'Seluruh santri kelas 5 dan 6.':cfg.scope==='maly'?"M. ALY terisi.":cfg.scope==='nonmaly'?'Peserta tanpa M. ALY.':'Seluruh peserta.'} Syarat: ${configured?esc([cfg.minH!==''?'Hadir ≥ '+cfg.minH+'%':'',cfg.maxI!==''?'Izin ≤ '+cfg.maxI+'%':'',cfg.maxG!==''?'Ghoib ≤ '+cfg.maxG+'%':''].filter(Boolean).join(' · ')):'Belum ditentukan'}.</p></div><div class="stats">${stat('Peserta',rows.filter(r=>r.status!=='exempt').length)}${stat('Memenuhi / simulasi',rows.filter(r=>['pass','simPass'].includes(r.status)).length)}${stat('Tidak memenuhi / simulasi',rows.filter(r=>['fail','simFail'].includes(r.status)).length)}${stat('Data tersedia',rows.filter(r=>r.active>0&&r.status!=='exempt').length)}${stat('Belum ada data',rows.filter(r=>r.status==='pending').length)}${!configured?stat('Syarat belum diatur',rows.filter(r=>r.status==='unset').length):''}${stat("Ma’dzur / tanpa lokal",rows.filter(r=>r.status==='exempt').length)}</div><div class="card"><div class="toolbar">${filterBar(rows,false)}<div class="fq-exam-order no-print"><label>Arah urutan<select id="examdir" onchange="fqAdminExamDirection(this.value)">${fqExamDirection(fqAdminExamOrder().key,fqAdminExamOrder().dir)}</select></label><label>Filter hasil<select id="examstatus" onchange="examSelection('${type}').status=this.value;entryPages[tab]=1;renderView()"><option value="">Semua</option>${Object.entries(examLabels).map(([k,v])=>`<option value="${k}" ${sel.status===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div><div class="entry-actions"><span class="save-note">${rr.length} santri</span>${pager(x)}</div><div class="scroll"><table class="entry-table exam-table"><thead><tr>${fqAdminExamTh('nama','Santri')}${fqAdminExamTh('kelas','Kelas / M. Aly')}${fqAdminExamTh('done','Bulan dihitung')}${fqAdminExamTh('active','Hari aktif')}${fqAdminExamTh('hp','Hadir')}${fqAdminExamTh('ip','Izin')}${fqAdminExamTh('gp','Ghoib')}${fqAdminExamTh('status','Hasil')}</tr></thead><tbody>${x.rows.length?x.rows.map(r=>`<tr><td>${personCell(r)}</td><td>${esc(r.kelas||'—')}<br><small>${esc(r.maly||'—')}</small></td><td class="num">${r.done}/${loaded.length}</td><td class="num">${r.active}</td>${[['h','hp'],['i','ip'],['g','gp']].map(([v,p])=>`<td class="num">${r[v]}<br><small>${examPct(r[p])}</small></td>`).join('')}<td title="${esc(r.why)}">${badge(examLabels[r.status]+(r.status==='unset'&&r.simulated?' (simulasi)':''),['pass','simPass'].includes(r.status)?'ok':['fail','simFail'].includes(r.status)?'bad':r.status==='exempt'?'':'warn')}<small class="exam-why">${esc(r.why)}</small></td></tr>`).join(''):'<tr><td colspan="8" class="empty-note">Tidak ada peserta sesuai filter.</td></tr>'}</tbody></table></div><div class="entry-actions">${pager(x)}</div></div>`}
+function examView(type){let selected=examSelection(type),a=ikGet([type,selected.year,selected.period,JSON.stringify(examConfig(type))].join('|'),()=>examResults(type)),{rows,loaded,cfg,sel,configured}=a,rr=examFiltered(type,a),x=ikSlice(rr);return `<div class="card">${ikHead(EXAMS[type],true)}<button onclick="exportExam('${type}')">Export CSV</button><div class="toolbar"><label>Tahun awal Syawal<input id="examyear" type="number" min="1300" max="1599" value="${sel.year}"></label><label>Periode<select id="examperiod"><option value="1" ${sel.period===1?'selected':''}>Ikhtibar 1 · Syawal–Shafar</option><option value="2" ${sel.period===2?'selected':''}>Ikhtibar 2 · Rabiul Awal–Rajab</option></select></label><button onclick="changeExam('${type}')">Tampilkan</button><button onclick="editExam('${type}')">Pengaturan syarat</button></div><div class="row exam-months">${loaded.map(x=>badge(x.label+(x.count?' · '+x.count+' santri':x.m?' · Belum ada absensi':' · Belum ada'),x.count?'ok':'warn')).join('')}</div>${loaded.some(x=>x.issues)?`<p class="warn-text">Periksa data bulanan: ${loaded.filter(x=>x.issues).map(x=>esc(x.label)+' ('+x.issues+')').join(' · ')}</p>`:''}<p class="section-note">${cfg.scope==='kelas56'?'Seluruh santri kelas 5 dan 6.':cfg.scope==='maly'?"M. ALY terisi.":cfg.scope==='nonmaly'?'Peserta tanpa M. ALY.':'Seluruh peserta.'} Syarat: ${configured?esc([cfg.minH!==''?'Hadir ≥ '+cfg.minH+'%':'',cfg.maxI!==''?'Izin ≤ '+cfg.maxI+'%':'',cfg.maxG!==''?'Ghoib ≤ '+cfg.maxG+'%':''].filter(Boolean).join(' · ')):'Belum ditentukan'}.</p><div class="stats">${stat('Peserta',rows.filter(r=>r.status!=='exempt').length)}${stat('Memenuhi / simulasi',rows.filter(r=>['pass','simPass'].includes(r.status)).length)}${stat('Tidak memenuhi / simulasi',rows.filter(r=>['fail','simFail'].includes(r.status)).length)}${stat('Data tersedia',rows.filter(r=>r.active>0&&r.status!=='exempt').length)}${stat('Belum ada data',rows.filter(r=>r.status==='pending').length)}${!configured?stat('Syarat belum diatur',rows.filter(r=>r.status==='unset').length):''}${stat("Ma’dzur / tanpa lokal",rows.filter(r=>r.status==='exempt').length)}</div><div class="toolbar">${filterBar(rows,false)}<div class="fq-exam-order no-print"><label>Arah urutan<select id="examdir" onchange="fqAdminExamDirection(this.value)">${fqExamDirection(fqAdminExamOrder().key,fqAdminExamOrder().dir)}</select></label><label>Filter hasil<select id="examstatus" onchange="examSelection('${type}').status=this.value;entryPages[tab]=1;renderView()"><option value="">Semua</option>${Object.entries(examLabels).map(([k,v])=>`<option value="${k}" ${sel.status===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div></details>${ikPager(x)}<div class="scroll"><table class="entry-table exam-table"><thead><tr>${fqAdminExamTh('nama','Santri')}${fqAdminExamTh('kelas','Kelas / M. Aly')}${fqAdminExamTh('done','Bulan dihitung')}${fqAdminExamTh('active','Hari aktif')}${fqAdminExamTh('hp','Hadir')}${fqAdminExamTh('ip','Izin')}${fqAdminExamTh('gp','Ghoib')}${fqAdminExamTh('status','Hasil')}</tr></thead><tbody>${x.rows.length?x.rows.map(r=>`<tr><td>${personCell(r)}</td><td>${esc(r.kelas||'—')}<br><small>${esc(r.maly||'—')}</small></td><td class="num">${r.done}/${loaded.length}</td><td class="num">${r.active}</td>${[['h','hp'],['i','ip'],['g','gp']].map(([v,p])=>`<td class="num">${r[v]}<br><small>${examPct(r[p])}</small></td>`).join('')}<td title="${esc(r.why)}">${badge(examLabels[r.status]+(r.status==='unset'&&r.simulated?' (simulasi)':''),['pass','simPass'].includes(r.status)?'ok':['fail','simFail'].includes(r.status)?'bad':r.status==='exempt'?'':'warn')}<small class="exam-why">${esc(r.why)}</small></td></tr>`).join(''):'<tr><td colspan="8" class="empty-note">Tidak ada peserta sesuai filter.</td></tr>'}</tbody></table></div>${ikPager(x,true)}</div>`}
 function changeExam(type){let y=Number($('examyear').value);if(!Number.isInteger(y)||y<1300||y>1599){toast('Tahun Hijriyah tidak valid');return}let s=examSelection(type);s.year=y;s.period=Number($('examperiod').value);entryPages[tab]=1;renderView()}
 function editExam(type){let c=examConfig(type);modal(`<h2>Pengaturan · ${esc(EXAMS[type])}</h2><form id="examform"><div class="fields"><label>Cakupan peserta<select id="exscope">${(type==='muhad'?[['kelas56','Seluruh kelas 5 dan 6']]:[['all','Semua peserta'],['maly','M. ALY terisi'],['nonmaly','M. ALY kosong']]).map(([k,v])=>`<option value="${k}" ${c.scope===k?'selected':''}>${v}</option>`).join('')}</select></label>${[['minH','Minimal hadir (%)'],['maxI','Maksimal izin (%)'],['maxG','Maksimal ghoib (%)']].map(([k,v])=>`<label>${v}<input type="number" min="0" max="100" step="0.1" id="ex_${k}" value="${esc(c[k])}" placeholder="Tidak dibatasi"></label>`).join('')}</div><p class="tiny muted">Jika periode belum penuh, hasil dihitung sebagai simulasi dari data tersedia.</p><div class="row"><button class="primary">Simpan syarat</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);$('examform').onsubmit=async e=>{e.preventDefault();let next={scope:$('exscope').value};for(let k of ['minH','maxI','maxG'])next[k]=$('ex_'+k).value;state.settings.ikhtibar={...(state.settings.ikhtibar||{}),[type]:next};closeModal();await persist();renderView();toast('Syarat Ikhtibar disimpan')}}
 function exportExam(type){let a=examResults(type),rr=examFiltered(type,a);csvOut(EXAMS[type]+'-'+a.sel.year+'-periode-'+a.sel.period,[['PIN','Nama','Lokal','Kelas','KHOS','M. Aly','Bulan dihitung','Hari aktif','Hadir','Hadir %','Izin','Izin %','Ghoib','Ghoib %','Hasil','Keterangan'],...rr.map(r=>[r.pin,r.nama,r.lokal,r.kelas,r.khos,r.maly,r.done,r.active,r.h,examPct(r.hp),r.i,examPct(r.ip),r.g,examPct(r.gp),examLabels[r.status],r.why])])}
@@ -1247,7 +1479,7 @@ window.replyPart=(id,part,end)=>{
   req.resolve(result);
  }catch(e){req.reject(e)}
 };
-function statusFQ(s){$('cloudStatus').textContent=s;$('storage').textContent=s}
+function statusFQ(s){$('phoneStatus').textContent=s;$('cloudStatus').textContent=s;$('storage').textContent=s}
 function publicationView(){
  return '<div class="card"><h2>Publikasi laporan</h2><p>Perubahan di pusat menjadi laporan pengurus setelah diterbitkan.</p>'+(role==='Operator'?'<p>Hubungi admin untuk menerbitkan.</p>':'<div class="row"><button class="primary" onclick="publishDirect(false)">Terbitkan bulan aktif</button><button onclick="publishDirect(true)">Terbitkan semua</button></div>')+'<button onclick="exportPublication(true)">Ekspor laporan JSON</button></div>'
 }
@@ -1256,7 +1488,7 @@ let baseFQ=null,dirtyFQ=false,holdFQ=false,serialFQ=0,autoFQ,readyFQ=false,accou
 const equalFQ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function hasFQ(s){return !!(s&&(s.master.length||Object.keys(s.months).length))}
 function sameFQ(a,b){return !a||!b?a===b:equalFQ({...a,current:''},{...b,current:''})}
-function editingFQ(){return !!(busy||entrySaving||permDrafts.size||manualDrafts.size||masterPending()||masterEditing||$('dlg').open||document.activeElement?.matches('input,textarea,select,[contenteditable]'))}
+function editingFQ(){return !!(!$('trayBody').hidden||busy||entrySaving||permDrafts.size||manualDrafts.size||masterPending()||masterEditing||$('dlg').open||document.activeElement?.matches('input,textarea,select,[contenteditable]'))}
 function chooseFQ(label,a,b,manual,details=''){
  if(!manual)throw Error('Bentrok · tekan Sinkronkan untuk meninjau');
  const answer=prompt(label+'\n'+details+'\nKetik 1 untuk perangkat ini atau 2 untuk pusat. Batal untuk menunda.');
@@ -1387,7 +1619,7 @@ function reauthFQ(){
  if(mobileFQ){if(confirm('Sesi berakhir. Masuk lagi dengan akun yang sama?'))FQAdmin.loginAgain()}
  else {deskToken='';deskLogin()}
 }
-function publishDirect(all){return syncCloud(true,all)}
+function publishDirect(all){trayToggle(false);return syncCloud(true,all)}
 async function startAdmin(){
  $('cloudSave').disabled=true;
  try{
@@ -1418,6 +1650,7 @@ document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.
 document.addEventListener('keydown',e=>{if(tab!=='Data Induk'||$('dlg').open||!(e.ctrlKey||e.metaKey)||e.altKey)return;let k=e.key.toLowerCase(),active=document.activeElement;if(['INPUT','TEXTAREA'].includes(active?.tagName)&&!active.dataset.masterCol&&k!=='s')return;if(k==='z'||k==='y'){e.preventDefault();masterHistory(k==='y'||e.shiftKey)}else if(k==='s'&&masterEditing){e.preventDefault();masterSaveBulk()}});
 window.addEventListener('beforeunload',e=>{if(permDrafts.size||manualDrafts.size||masterPending()){e.preventDefault();e.returnValue=''}});
 /*DESKTOP*/
+document.querySelector('#appbar header').appendChild($('monthpick'));
 fqMenuInit();startAdmin();</script><script>(()=>{const el=document.getElementById('appbar');const sync=()=>document.documentElement.style.setProperty('--appbar-height',`${Math.ceil(el.getBoundingClientRect().height)+8}px`);sync();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(sync).observe(el)}else{window.addEventListener('resize',sync)}})();</script><script>
 (()=>{
  const panel=document.getElementById('monthbar');
