@@ -292,7 +292,7 @@ body, input, button,select,textarea{font-family:Arial,"Liberation Sans",sans-ser
 @media screen and (max-height:540px){#daily-scroll{max-height:65vh}}
 @media(min-width:761px){.fqPeriod:before{content:' · '}}
 .fqLink>small{margin-right:8px}
-body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Simpan pusat</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Muat ulang tampilan" onclick="render();toast('Tampilan diperbarui')"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.0.1</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
+body{font-variant-numeric:tabular-nums;background:#F7F8F5}#view{padding-bottom:104px}#fqDock button{white-space:nowrap}#appbar h1{font-size:28px}.fqRail{height:8px}.fqHero strong{font-size:44px}.fqHome{max-width:480px;margin:auto}.fqMeta{line-height:1.5}</style><style>#cloudBar{background:#124c3b;color:white;display:flex;align-items:center;padding:6px 12px;gap:6px}#cloudBar div{flex:1}#cloudBar small{display:block;line-height:1.3;color:#e2f0e9;font-size:11px}#cloudBar button{font-size:12px;padding:6px 9px;min-height:36px;color:white;background:#286451;border:1px solid #639484}#cloudBar button:disabled{opacity:.5}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Simpan pusat</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Muat ulang tampilan" onclick="render();toast('Tampilan diperbarui')"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.1.0</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
 'use strict';
 function fqLast(a){return a==null?undefined:a[a.length-1]}
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), str=x=>String(x??'').trim(), pin=x=>str(x).replace(/^0+(?=\d)/,'').replace(/\.0+$/,''), int=x=>Math.max(0,Math.trunc(Number(x)||0));
@@ -308,7 +308,13 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let state={version:1,master:initial,months:{},current:'',settings:{takzir:['G','B'],cap:0,tkMin:1}}, db, folder=null, tab='Dashboard', filters={}, busy=false, saveQueue=Promise.resolve(), timer;
 const tabs=['Dashboard','Import','Perizinan','Data Manual','Laporan Global','Laporan Rinci','Rekap Harian','Data Induk','Perbandingan','Ikhtibar Muhadloroh',"Ikhtibar Ma'had Aly",'Publikasi','Pengaturan'];
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',5500)}
-async function persist(){statusFQ('Belum dikirim ke pusat');return true}
+async function persist(){
+ if(revision===null)return false;
+ let saved=false;
+ try{saved=FQAdmin.storeDraft(JSON.stringify({rev:revision,state}))}catch(e){}
+ statusFQ(saved?'Draf di HP · belum dikirim':'Gagal menyimpan draf · buat cadangan');
+ return saved;
+}
 function month(){return state.months[state.current]}
 function monthName(m){return MONTHS[m.month-1]+' '+m.year+' H'}
 function modal(html){$('dlg').innerHTML=html;if(!$('dlg').open)$('dlg').showModal()}
@@ -474,7 +480,7 @@ function fqPanel(m,demo=false){
  <section class="card"><div class="fqFlex"><h2>Kehadiran per ${label}</h2>${demo?'':'<button class="fqSmall" onclick="globalGroup=fqAxis;fqGo(tabs[4])">Laporan global ›</button>'}</div>
  ${records.map((r,j)=>`<button class="fqLink fqFlex" ${act(r)}><small>${String(j+1).padStart(2,'0')}</small><span>${names(r)}<small>${r.total} santri · ${r.complete} lengkap</small></span><b>${cmpFmt(rate(r.a))}${demo||r.k==='—'?'':' ›'}</b></button>`).join('')}</section>`
 }
-function archiveTools(){return `<div class="card no-print" style="max-width:480px;margin:0 auto 12px"><h2>Arsip dan cadangan</h2><p class="muted">Lihat laporan atau cadangan tanpa mengganti data admin. Untuk memulihkan cadangan, buka Pengaturan.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pilih file JSON<input type="file" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
+function archiveTools(){return `<div class="card no-print" style="max-width:480px;margin:0 auto 12px"><h2>Arsip dan cadangan</h2><p class="muted">Pulihkan backup admin sekali, lalu pilih Simpan pusat agar tersedia di perangkat lain. JSON laporan hanya untuk dibaca.</p><div class="row"><label style="position:relative;display:block;padding:10px;border-radius:10px;cursor:pointer;background:#1f4e3d;color:white">Pulihkan backup<input type="file" style="position:absolute;left:0;top:0;min-width:0;min-height:0;padding:0;width:1px;height:1px;opacity:0" onchange="if(this.files[0])restore(this.files[0]);this.value=''"></label><label style="position:relative;overflow:hidden;padding:10px">Lihat JSON<input type="file" style="position:absolute;inset:0;opacity:0" onchange="if(this.files[0])previewAdmin(this.files[0]);this.value=''"></label>${Object.keys(state.months).length?'<button onclick="previewAdmin()">Laporan pengurus</button>':''}</div></div>`}
 function auditNote(m){let notes=[];
  const edits=m.master.filter(s=>m.adjust[s.pin]?.manual&&+s.lokal!==9);if(edits.length)notes.push('Koreksi manual di lokal finger · '+edits.map(s=>'PIN '+esc(s.pin)).join(', ')+'. Lihat Data Manual.');
  const bad=calcMonth(m).filter(r=>r.errors.length);if(bad.length)notes.push('Perlu diperiksa · '+bad.slice(0,4).map(r=>'PIN '+esc(r.pin)+' — '+esc(r.errors.join(', '))).join(' · '));if(m.countFrom>1)notes.push('Rekap mulai tanggal '+m.countFrom+'. Tanggal sebelumnya hanya untuk melihat data finger.');if(m.excelGap&&m.days===30&&dayMode(m,30,0)==="A")notes.push('Excel menghitung tanggal 30 tanpa finger sebagai ghoib bulanan. Ubah lewat Pengaturan bulan.');return notes.length?'<p class="fqMeta">'+notes.join(' ')+'</p>':''}
@@ -1261,6 +1267,8 @@ async function syncCloud(publish=false,all=false){
   statusFQ('Menyimpan…');
   const result=await callApi('save',snapshot);
   revision=result.rev;
+  if(snapshot===JSON.stringify(state))FQAdmin.storeDraft('');
+  else await persist();
   if(publish){
    statusFQ('Mengirim laporan…');
    const done=await callApi('publish',JSON.stringify(batch));
@@ -1281,12 +1289,25 @@ async function startAdmin(){
   if(!r.ok)throw Error(r.error||'Sesi tidak aktif. Masuk kembali.');
   if(r.state&&!validState(r.state))throw Error('Format database pusat tidak cocok.');
   role=r.role;revision=r.rev;
-  if(r.state){state=r.state;state.master=normalizeMasterKhos(state.master);fqKelasBulan()}
+  let source=r.state,local=false,warning='';
+  try{
+   const raw=window.FQAdmin?.draft?.();
+   if(raw){
+    const d=JSON.parse(raw);
+    if(!validState(d.state))throw Error();
+    if(d.rev===revision){source=d.state;local=true}
+    else{
+     warning='Pusat berubah · draf lama terpisah';
+     if(confirm('Data pusat telah berubah. Buka versi pusat dan ekspor draf lama ke JSON? Draf lama akan terganti saat Anda menyimpan perubahan di HP.'))download('Draf-FQ.json',JSON.stringify(d.state));
+    }
+   }
+  }catch(e){warning='Draf tidak terbaca · periksa cadangan'}
+  if(source){state=source;state.master=normalizeMasterKhos(state.master);fqKelasBulan()}
   $('cloudSave').disabled=false;
   $('who').textContent=role;
-  render();statusFQ(r.state?'Data pusat dimuat':'Pusat masih kosong');
-  if(!r.state)toast('Gunakan Pengaturan untuk memulihkan backup admin.');
- }catch(e){statusFQ('Belum terhubung');$('view').innerHTML='<div class="card"><p>'+esc(e.message)+'</p><button onclick="startAdmin()">Coba lagi</button></div>'}
+  render();statusFQ(warning||(local?'Draf dipulihkan · belum dikirim':r.state?'Data pusat dimuat':'Pusat masih kosong'));
+  if(!source)toast('Pilih Pulihkan backup, lalu Simpan pusat.');
+ }catch(e){statusFQ('Belum terhubung');$('view').innerHTML='<div class="card"><p>'+esc(e.message)+'</p><button onclick="startAdmin()">Coba lagi</button><button onclick="FQAdmin.loginAgain()">Masuk kembali</button></div>'}
 }
 async function exportPublication(all){if(permDrafts.size||manualDrafts.size||masterPending()){toast('Simpan perubahan izin dan manual terlebih dahulu');return;}const a=makePublication(all);if(!a.reports.length){toast('Belum ada laporan');return;}await persist();download('Fathul-Qorib-Laporan-'+(all?'Semua-Bulan':state.current)+'.json',JSON.stringify(a));toast('Laporan JSON tersimpan');}
 

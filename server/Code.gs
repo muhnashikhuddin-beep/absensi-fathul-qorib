@@ -535,14 +535,24 @@ function fqAdmin_(p){
    if(!/^[a-f0-9]{16}$/.test(p.codeFq))throw Error();
    const key='pair:'+hashFq_(p.codeFq),email=cache.get(key);cache.remove(key);
    const role=email&&fqRole_(email);if(!role)throw Error();
-   const token=randomFq_();cache.put('admin:'+hashFq_(token),email,3600);
-   return fqJson_({ok:true,token,role});
+   const token=randomFq_(),now=Date.now(),sessions=props.getProperties();
+   for(const k of Object.keys(sessions)){
+    if(k.startsWith('FQ_SESSION_')&&!(Number(sessions[k].split('|')[0])>now))props.deleteProperty(k);
+   }
+   props.setProperty('FQ_SESSION_'+hashFq_(token),(now+30*86400000)+'|'+email);
+   return fqJson_({ok:true,token,role,account:hashFq_(email)});
   }
   if(!/^[a-f0-9]{64}$/.test(p.token))throw Error();
-  const key='admin:'+hashFq_(p.token);
-  if(op==='logout'){cache.remove(key);return fqJson_({ok:true})}
-  const email=cache.get(key),role=email&&fqRole_(email);
-  if(!role)throw Error();
+  const digest=hashFq_(p.token),key='FQ_SESSION_'+digest,legacy='admin:'+digest;
+  if(op==='logout'){props.deleteProperty(key);cache.remove(legacy);return fqJson_({ok:true})}
+  const saved=props.getProperty(key),parts=(saved||'').split('|');
+  const email=saved?(Number(parts.shift())>Date.now()?parts.join('|'):''):cache.get(legacy);
+  const role=email&&fqRole_(email);
+  if(!role){
+   if(saved)props.deleteProperty(key);
+   cache.remove(legacy);
+   return fqJson_({expired:true,error:'Sesi berakhir atau akses dicabut. Masuk kembali.'});
+  }
   const rev=props.getProperty('FQ_EDIT_REV')||'';
   if(!props.getProperty('FQ_PRIVATE_SHEET'))return fqJson_({error:'Pemilik perlu menjalankan siapkanAdminHP.'});
   if(op==='load'&&!rev)return fqJson_({ok:true,rev,state:null,role});

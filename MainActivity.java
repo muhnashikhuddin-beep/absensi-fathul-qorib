@@ -112,6 +112,9 @@ public class MainActivity extends Activity {
  }
  public void onCreate(Bundle state){
   super.onCreate(state);getWindow().setStatusBarColor(0xff07554f);
+  if(state==null&&AdminActivity.remembered(this)){
+   startActivityForResult(new Intent(this,AdminActivity.class),71);return;
+  }
   showViewer();
  }
  void releaseViewer(){

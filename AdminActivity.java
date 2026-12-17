@@ -1,5 +1,10 @@
 package id.alanwar.fathulqorib.absensi;
 import android.app.*;
+import android.security.keystore.*;
+import android.util.AtomicFile;
+import java.security.KeyStore;
+import javax.crypto.*;
+import javax.crypto.spec.GCMParameterSpec;
 import android.content.*;
 import android.os.*;
 import android.net.Uri;
@@ -22,12 +27,53 @@ public class AdminActivity extends Activity {
  private EditText code;
  private volatile boolean closing;
  private boolean loggingOut;
+ private String draftName;
+ static boolean remembered(Context c){return new AtomicFile(new File(c.getNoBackupFilesDir(),"session")).getBaseFile().exists();}
+ private AtomicFile file(String name){return new AtomicFile(new File(getNoBackupFilesDir(),name));}
+ private Cipher cipher(String name,byte[] iv)throws Exception{
+  KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);
+  String alias="fq-private-v1";
+  if(!ks.containsAlias(alias)){
+   KeyGenerator gen=KeyGenerator.getInstance("AES","AndroidKeyStore");
+   gen.init(new KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT)
+    .setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).build());
+   gen.generateKey();
+  }
+  Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
+  if(iv==null)c.init(Cipher.ENCRYPT_MODE,ks.getKey(alias,null));
+  else c.init(Cipher.DECRYPT_MODE,ks.getKey(alias,null),new GCMParameterSpec(128,iv));
+  c.updateAAD(name.getBytes(StandardCharsets.UTF_8));return c;
+ }
+ private synchronized boolean writePrivate(String name,String data){
+  AtomicFile f=file(name);FileOutputStream out=null;
+  try{
+   Cipher c=cipher(name,null);
+   byte[] encrypted=c.doFinal(data.getBytes(StandardCharsets.UTF_8));
+   if(c.getIV().length!=12)return false;
+   out=f.startWrite();out.write(c.getIV());out.write(encrypted);f.finishWrite(out);return true;
+  }catch(Exception ex){if(out!=null)f.failWrite(out);return false;}
+ }
+ private synchronized String readPrivate(String name)throws Exception{
+  byte[] bytes=file(name).readFully();
+  Cipher c=cipher(name,java.util.Arrays.copyOf(bytes,12));
+  return new String(c.doFinal(bytes,12,bytes.length-12),StandardCharsets.UTF_8);
+ }
+ private void session(JSONObject r){
+  token=r.optString("token");
+  String account=r.optString("account","");
+  draftName="draft-"+(account.matches("[a-zA-Z0-9_-]{43}=?")?account:java.util.UUID.randomUUID().toString());
+ }
  public void onCreate(Bundle b){
   super.onCreate(b);
-  getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE,WindowManager.LayoutParams.FLAG_SECURE);
+
   getWindow().setStatusBarColor(0xff07554f);
-  Object retained=getLastNonConfigurationInstance();
-  if(retained instanceof String&&!((String)retained).isEmpty()){token=(String)retained;openAdmin();return;}
+  try{
+   JSONObject saved=new JSONObject(readPrivate("session"));
+   String id=saved.getString("draft"),key=saved.getString("token");
+   if(key.matches("[a-f0-9]{64}")&&id.matches("draft-[a-zA-Z0-9_=-]+")){
+    draftName=id;token=key;openAdmin();return;
+   }
+  }catch(Exception ex){file("session").delete();}
   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setGravity(Gravity.CENTER_VERTICAL);
   int pad=(int)(24*getResources().getDisplayMetrics().density);root.setPadding(pad,pad,pad,pad);
   TextView title=new TextView(this);title.setText("Admin Fathul Qorib");title.setTextColor(0xff07554f);title.setTextSize(26);root.addView(title);
@@ -95,7 +141,9 @@ public class AdminActivity extends Activity {
     if(op.equals("login")){
      submit.setEnabled(true);submit.setText("Buka menu admin");
      if(!r.optBoolean("ok")||!r.optString("token").matches("[a-f0-9]{64}")){notice(r.optString("error","Kode tidak berlaku"));return;}
-     token=r.optString("token");openAdmin();
+     session(r);
+     if(!writePrivate("session","{\"token\":\""+token+"\",\"draft\":\""+draftName+"\"}"))notice("Sesi tidak dapat disimpan di HP ini.");
+     openAdmin();
     }else if(web!=null){
      String value=android.util.Base64.encodeToString(r.toString().getBytes(StandardCharsets.UTF_8),android.util.Base64.NO_WRAP);
      for(int i=0;i<value.length();i+=150000)web.evaluateJavascript("window.replyPart("+id+",'"+value.substring(i,Math.min(i+150000,value.length()))+"',"+(i+150000>=value.length())+")",null);
@@ -104,6 +152,18 @@ public class AdminActivity extends Activity {
   });
  }
  public class Bridge {
+  @JavascriptInterface public String draft(){
+   if(closing||token.isEmpty())return "";
+   try{return readPrivate(draftName);}catch(FileNotFoundException ex){return "";}catch(Exception ex){return "invalid";}
+  }
+  @JavascriptInterface public boolean storeDraft(String data){
+   if(closing||token.isEmpty()||data==null||data.length()>14500000)return false;
+   if(data.isEmpty()){file(draftName).delete();return true;}
+   return writePrivate(draftName,data);
+  }
+  @JavascriptInterface public void loginAgain(){
+   runOnUiThread(()->{if(!closing){closing=true;file("session").delete();recreate();}});
+  }
   @JavascriptInterface public void call(String op,String rev,String data,int id){
    if(!token.isEmpty()&&!closing&&op.matches("save|publish")&&data.length()<=14000000)request(op,rev,data,id);
    else runOnUiThread(()->notice("Data terlalu besar atau sesi berakhir."));
@@ -118,7 +178,7 @@ public class AdminActivity extends Activity {
    });
   }
  }
- public Object onRetainNonConfigurationInstance(){return token;}
+
  void releaseWeb(){
   WebView old=web;web=null;
   if(old!=null){
@@ -199,9 +259,9 @@ public class AdminActivity extends Activity {
   }
  }
  void confirmExit(){
-  new AlertDialog.Builder(this).setTitle("Keluar dari admin?").setMessage("Pastikan perubahan sudah dikirim ke pusat atau dicadangkan. Data kerja di memori akan ditutup.").setNegativeButton("Batal",null).setPositiveButton("Keluar",(d,i)->{loggingOut=true;closing=true;finish();}).show();
+  new AlertDialog.Builder(this).setTitle("Keluar dari admin?").setMessage("Pastikan perubahan sudah dikirim ke pusat atau dicadangkan. Sesi dan draf lokal akan dihapus. Untuk kembali tanpa keluar, gunakan tombol kembali HP.").setNegativeButton("Batal",null).setPositiveButton("Keluar",(d,i)->{loggingOut=true;closing=true;file("session").delete();file(draftName).delete();finish();}).show();
  }
- public void onBackPressed(){if(web==null){if(token.isEmpty())finish();else confirmExit();return;}web.evaluateJavascript("typeof adminBack==='function' && adminBack()",v->{if(!"true".equals(v))confirmExit();});}
+ public void onBackPressed(){if(web==null){if(token.isEmpty())finish();else confirmExit();return;}web.evaluateJavascript("typeof adminBack==='function' && adminBack()",v->{if(!"true".equals(v))finish();});}
  protected void onDestroy(){
   closing=true;releaseWeb();
   if(loggingOut&&!token.isEmpty())queue.execute(()->{try{post("logout","","");}catch(Exception ignored){}token="";});
