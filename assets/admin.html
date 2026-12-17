@@ -449,6 +449,7 @@ body.menuOpen #fqDock button[aria-current]:not([aria-expanded]){color:var(--mute
 .fq-unit .unitPct,.unitRatio{display:block;margin-top:3px}
 .unitPct{font-size:15px;font-weight:700;color:#17513e}
 .unitRatio{font-size:11px;color:#40584e}
+.fxLines{margin:10px 0;border:1px solid #dce9e2;border-radius:12px;overflow:hidden}.fxLine{padding:9px 11px;display:grid;gap:3px}.fxLine:first-child{background:#eef6f1}.fxLine+.fxLine{border-top:1px solid #e2ebe5}.fxLine span{font-size:12px;color:#466456}.fxLine b{font-size:13px;overflow-wrap:anywhere}.fxPair details{margin:12px 0}.fxPair .row{display:flex;flex-wrap:wrap;gap:6px}.fxPair .row button{font-size:13px;padding:8px 10px;flex:auto;min-height:44px}
 .fx article{border-top:1px solid #deebe4;padding:14px 0;overflow-wrap:anywhere}.fx p{margin:6px 0 10px;font-size:14px}.fx small{display:block;color:#53665d;line-height:1.5;margin-bottom:9px;overflow-wrap:anywhere}.fx input{width:100%;margin:10px 0}.fx summary{cursor:pointer;font-weight:700}.fx button{min-height:40px}.fx h2{font-size:19px}.fx h3{margin-top:18px}#view button.finger-link{display:inline;background:none;color:#195440;font:inherit;font-weight:700;padding:0;min-height:0;border:0;text-align:left;white-space:normal;text-decoration:underline;text-decoration-color:#bed8ca;text-underline-offset:2px;overflow-wrap:anywhere;box-shadow:none}
 #dlg:has(#fpCalendar){position:fixed;inset:auto 0 0;margin:0 auto;padding:0 14px 16px;border:0;width:min(100%,480px);max-width:100%;max-height:93vh;border-radius:18px 18px 0 0;overscroll-behavior:contain;background:white;color:#20372e}
 #fpCalendar .fpTop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;padding:8px 0;border-bottom:1px solid #e4ebe6;z-index:1}
@@ -588,6 +589,69 @@ function fxBanner(m){
  const n=fxScan(m).items.length;
  return n?'<button class="fqReview" onclick="fqGo(tabs[13])">Fix Data · '+n+' menunggu pemeriksaan</button>':''
 }
+// A pair is a display suggestion only. Only an approved event with "to" changes attendance.
+const fxDeferred=new Set();
+function fxShortName(n,full){
+ const a=fxNorm(n),b=fxNorm(full);
+ return a===b||(a.length>=6&&b.startsWith(a))
+}
+function fxGroup(items,files,plan){
+ const byName=new Map(),warnings=new Map(),used=new Map(),hide=new Set();
+ const rejected=new Set(fxActive(state).filter(e=>e.rejectedPair).map(e=>e.rejectedPair));
+ for(const s of plan.master){
+  const k=fxNorm(s.nama);
+  byName.set(k,byName.has(k)?null:s)
+ }
+ for(const x of items)if(x.reason.startsWith('Nama mesin berbeda ·'))warnings.set(x.p,x);
+ const suggestions=[];
+ for(const x of items){
+  if(!x.link||x.reason!=='PIN tidak ada di induk bulan ini'||plan.route.has(x.p))continue;
+  const src=files.get(x.p),s=byName.get(fxNorm(x.nama));
+  if(!src||!s||!s.lokal||s.status||+s.lokal===9||plan.alerts.has(s.pin)||plan.route.has(s.pin))continue;
+  const w=warnings.get(s.pin),target=files.get(s.pin);
+  if(!w||!target||![...target.names].every(n=>fxShortName(n,s.nama)))continue;
+  const key=JSON.stringify([x.signature,w.signature]);
+  if(rejected.has(key)){x.rejected=s.pin;continue}
+  suggestions.push({x,s,w,key});
+  used.set(s.pin,(used.get(s.pin)||0)+1)
+ }
+ for(const {x,s,w,key} of suggestions)if(used.get(s.pin)===1){
+  x.pair=s;x.pairKey=key;x.otherReason=w.reason;hide.add(w)
+ }
+ return fxGroupOrder(items.filter(x=>!hide.has(x)))
+}
+function fxPairRows(p,s){
+ const row=(label,id,n)=>'<div class="fxLine"><span>'+label+' · PIN '+esc(id)+'</span><b>'+esc(n)+'</b></div>';
+ const machine=id=>row('Finger',id,[...fxContext.files.get(id).names].join(' / '));
+ return '<div class="fxLines">'+row('Induk',s.pin,s.nama)+machine(s.pin)+machine(p)+'</div>'
+}
+function fxPairCard(x){
+ const s=x.pair,paused=fxDeferred.has(x.pairKey);
+ return `<article class="fxPair"><b>${esc(s.nama)}</b><p>${esc([s.kelas,s.kamar,s.khos,'Lokal '+s.lokal].filter(Boolean).join(' · '))}</p>
+ <small>${paused?'Ditunda · ':''}Nama mesin disingkat dan PIN ${esc(x.p)} belum terdaftar.</small>
+ ${fxPairRows(x.p,s)}
+ <details><summary>Lihat tanggal dan berkas</summary>${[s.pin,x.p].map(id=>'<p>PIN '+esc(id)+' · '+esc(fxDates(fxContext.files.get(id)))+'</p>').join('')}</details>
+ ${fxAllowed()?`<div class="row"><button class="primary" onclick="fxPairAction(${x.i},'same')">Orang yang sama</button><button onclick="fxPairAction(${x.i},'different')">Orang berbeda</button><button onclick="fxPairAction(${x.i},'later')">${paused?'Periksa sekarang':'Tunda'}</button></div>`:''}</article>`
+}
+function fxPairAction(i,action){
+ if(!fxReady())return;
+ const c=fxContext,x=c.items[i],s=x.pair;
+ if(!s)return;
+ if(action==='later'){
+  const paused=fxDeferred.has(x.pairKey);
+  if(paused)fxDeferred.delete(x.pairKey);else fxDeferred.add(x.pairKey);
+  c.items=fxGroupOrder(c.items);fxPage=0;fxList();toast(paused?'Kasus dikembalikan.':'Dipindah ke akhir daftar selama sesi ini.');return
+ }
+ if(action==='different'){
+  if(confirm('Pisahkan usulan PIN '+x.p+' dan '+s.pin+'? Kedua peringatan tetap dapat diperiksa.'))fxSave({action:'Orang berbeda',from:x.p,rejectedPair:x.pairKey,label:x.nama+' · PIN '+x.p+' dan '+s.pin});
+  return
+ }
+ if(action==='same'){
+  c.source={x,z:c.files.get(x.p),names:[...c.files.get(x.p).names]};
+  c.candidates=[{s}];c.pending=null;fxPreview(0)
+ }
+}
+function fxGroupOrder(items){return items.sort((a,b)=>Number(fxDeferred.has(a.pairKey))-Number(fxDeferred.has(b.pairKey)))}
 function fxScan(m){
  const plan=fxPlan(m,state),known=new Map(plan.master.map(s=>[s.pin,s])),files=new Map(),items=[],seen=new Set();
  const ignored=new Set(fxActive(state).filter(e=>!e.to).map(e=>e.signature));
@@ -651,7 +715,7 @@ function fxScan(m){
   }
   if(r.errors.length)add(r.pin,r.nama,r.errors.join(' · '),false,r.manual?3:2)
  }
- return {items,files,plan}
+ return {items:fxGroup(items,files,plan),files,plan}
 }
 let fxContext,fxPage=0,fxQuery='';
 function fxAllowed(){return ['Admin','Super Admin'].includes(role)}
@@ -667,8 +731,8 @@ function fxView(m){
  <details class="card fx"><summary>Riwayat keputusan · ${log.length}</summary>${log.slice().reverse().map(e=>`<article><b>${esc(e.action)} · ${esc(e.from)}${e.to?' → '+esc(e.to):''}</b><p>${esc(e.label)} · ${esc(e.month)} · ${esc(e.role)} · ${esc(new Date(e.time).toLocaleString('id-ID'))}</p>${live.includes(e)&&fxAllowed()?'<button onclick="fxUndo('+log.indexOf(e)+')">'+(e.to?'Batalkan penggabungan':'Periksa kembali')+'</button>':''}</article>`).join('')||'<p>Belum ada keputusan.</p>'}</details>`
 }
 function fxList(){
- const all=fxContext.items,rr=all.map((x,i)=>({...x,i})).filter(x=>[x.p,x.nama,x.reason].join(' ').toLowerCase().includes(fxQuery.toLowerCase()));
- $('fxList').innerHTML=rr.slice(fxPage*15,fxPage*15+15).map(x=>`<article><b>${esc(x.nama||'Data finger')} ${x.p?'· PIN '+esc(x.p):''}</b><p>${esc(x.reason)}</p><div class="row"><button class="primary" onclick="fxReview(${x.i})">Periksa</button><button onclick="fqGo(tabs[${x.go}])">${esc(tabs[x.go])}</button></div></article>`).join('')+(rr.length>15?`<div class="row"><button ${!fxPage?'disabled':''} onclick="fxPage--;fxList()">‹</button>${fxPage+1} / ${Math.ceil(rr.length/15)}<button ${(fxPage+1)*15>=rr.length?'disabled':''} onclick="fxPage++;fxList()">›</button></div>`:'')+(!rr.length?'<p>Tidak ada kasus yang cocok.</p>':'')
+ const all=fxContext.items,rr=all.map((x,i)=>({...x,i})).filter(x=>[x.p,x.nama,x.reason,x.pair?.pin,x.otherReason].join(' ').toLowerCase().includes(fxQuery.toLowerCase()));
+ $('fxList').innerHTML=rr.slice(fxPage*15,fxPage*15+15).map(x=>x.pair?fxPairCard(x):`<article><b>${esc(x.nama||'Data finger')} ${x.p?'· PIN '+esc(x.p):''}</b><p>${esc(x.reason)}</p><div class="row"><button class="primary" onclick="fxReview(${x.i})">Periksa</button><button onclick="fqGo(tabs[${x.go}])">${esc(tabs[x.go])}</button></div></article>`).join('')+(rr.length>15?`<div class="row"><button ${!fxPage?'disabled':''} onclick="fxPage--;fxList()">‹</button>${fxPage+1} / ${Math.ceil(rr.length/15)}<button ${(fxPage+1)*15>=rr.length?'disabled':''} onclick="fxPage++;fxList()">›</button></div>`:'')+(!rr.length?'<p>Tidak ada kasus yang cocok.</p>':'')
 }
 function fxDates(z){
  if(!z)return 'Tidak ada catatan mesin';
@@ -684,7 +748,7 @@ function fxReview(i){
  ${x.link?`<h3>Calon di induk bulan ini</h3><input id="fxFind" type="search" placeholder="Cari nama atau PIN lain" aria-label="Cari calon"><div id="fxMatches"></div>`:''}
  ${fxAllowed()?'<button onclick="fxIgnore()">'+(x.link?'Bukan orang yang sama · lewati kasus':'Tandai sudah diperiksa')+'</button>':''}</div>`);
  if(!x.link)return;
- const candidates=c.plan.master.filter(s=>s.pin!==x.p).map(s=>{
+ const candidates=c.plan.master.filter(s=>s.pin!==x.p&&s.pin!==x.rejected).map(s=>{
   const score=Math.max(...names.map(n=>fxScore(n,s.nama)));
   const extra=['kelas','kamar','khos','lokal'].filter(k=>prior?.[k]&&prior[k]===s[k]);
   const other=c.files.get(s.pin),split=z&&other&&z.slots.size===1&&other.slots.size===1&&![...other.slots].some(k=>z.slots.has(k));
@@ -700,7 +764,7 @@ function fxReview(i){
 }
 function fxReady(){
  if(!fxAllowed()||!readyFQ||directBusy||busy||blockedFQ||entrySaving||masterEditing||masterPending()||pendingPins().length||fxContext.db!==state||fxContext.serial!==serialFQ||fxContext.m!==month()){
-  toast('Periksa akses, simpan suntingan dan buka kembali Fix Data.');return false
+  toast(!fxAllowed()?'Hanya Admin atau Super Admin yang dapat menyetujui.':directBusy?'Sinkronisasi berlangsung. Coba lagi setelah selesai.':busy||entrySaving?'Penyimpanan berlangsung. Tunggu sebentar.':masterEditing||masterPending()||pendingPins().length?'Simpan suntingan yang tertunda dahulu.':blockedFQ?'Periksa koneksi dan akun admin.':'Data berubah. Buka kembali Fix Data untuk memeriksa ulang.');return false
  }
  return true
 }
@@ -710,8 +774,8 @@ function fxPreview(j){
  if(links.some(a=>a.from===x.p||a.to===x.p||a.from===s.pin))return alert('PIN sudah terkait. Periksa riwayat sebelum mengubah tujuan.');
  if(!s.lokal||s.status||+s.lokal===9)return alert('Pilih santri aktif dengan fingerprint.');
  if(names.some(n=>fxScore(n,names[0])<60))return alert('Ada nama yang sangat berbeda pada PIN sumber. Periksa berkas finger terlebih dahulu.');
- if(other&&[...other.names].some(n=>fxScore(n,s.nama)<70))return alert('Nama pada PIN tujuan berbeda. Periksa berkas finger terlebih dahulu.');
- const entry={from:x.p,to:s.pin,target:s.nama,targetNames:[...other?.names||[]],names,action:'Gabungkan',label:x.nama+' → '+s.nama};
+ if(other&&[...other.names].some(n=>fxScore(n,s.nama)<70&&!(x.pair===s&&fxShortName(n,s.nama))))return alert('Nama pada PIN tujuan berbeda. Periksa berkas finger terlebih dahulu.');
+ const entry={from:x.p,to:s.pin,target:s.nama,targetNames:[...other?.names||[]],names,action:'Gabungkan',label:x.pair===s?s.nama+' · Nama mesin '+[...other.names].join(' / '):x.nama+' → '+s.nama};
  const test={...state,fixLog:[...(state.fixLog||[]),entry]},plan=fxPlan(c.m,test);
  if(plan.alerts.has(s.pin))return alert(plan.alerts.get(s.pin));
  const overlaps=new Set(),clashes=new Set();
@@ -722,13 +786,13 @@ function fxPreview(j){
  const recap=r=>r.complete?'Hadir '+r.hadir+' · Izin '+r.izin+' · Ghoib '+r.n.G+' · Nilai ta’ziran '+r.tk:'Belum lengkap · '+r.errors.join(', ');
  const impact=Object.values(state.months).filter(m=>m.master.some(a=>a.pin===x.p)||m.files.flat().some(f=>f.rows.some(r=>r.pin===x.p))).map(m=>monthName(m)+(fxPlan(m,test).alerts.has(s.pin)?' (ditunda)':''));
  c.pending=entry;
- modal(`<div class="fx"><h2>Tinjau penggabungan</h2><p>${esc(x.nama)} · PIN ${esc(x.p)} → ${esc(fxPerson(s))}</p>
+ modal(`<div class="fx"><h2>Tinjau penggabungan</h2>${x.pair===s?fxPairRows(x.p,s):''}<p>${esc(x.nama)} · PIN ${esc(x.p)} → ${esc(fxPerson(s))}</p>
  <p>PIN lama menjadi alias untuk semua bulan dan impor berikutnya selama nama cocok. Berkas asli tetap disimpan.</p>
  <small>${esc(impact.join(', '))}</small><article>Tanggal tumpang tindih · ${[...overlaps].join(', ')||'—'}<p>Hadir dan absen berbeda · ${[...clashes].join(', ')||'—'}</p>Setiap jam dihitung sekali. Jika ada catatan hadir, hasilnya hadir.</article>
  <article>Sebelum · PIN ${esc(s.pin)}<p>${esc(recap(before))}</p>Sesudah · ${esc(monthName(c.m))}<p>${esc(recap(after))}</p>${after.manual?'Rekap manual tetap berlaku.':''}</article>
- <div class="row"><button onclick="fxReview(${c.items.indexOf(x)})">Kembali</button><button class="primary" onclick="fxApprove()">Gabungkan</button></div></div>`)
+ <div class="row"><button onclick="${x.pair===s?'closeModal()':'fxReview('+c.items.indexOf(x)+')'}">Kembali</button><button class="primary" onclick="fxApprove()">${x.pair===s?'Setujui dan gabungkan':'Gabungkan'}</button></div></div>`)
 }
-function fxApprove(){if(fxReady()&&fxContext.pending?.to&&confirm('Pastikan kedua PIN milik santri yang sama. Simpan penggabungan?'))fxSave(fxContext.pending)}
+function fxApprove(){if(fxReady()&&fxContext.pending?.to&&(fxContext.source.x.pair||confirm('Pastikan kedua PIN milik santri yang sama. Simpan penggabungan?')))fxSave(fxContext.pending)}
 function fxIgnore(){
  const {x}=fxContext.source;
  if(fxReady()&&confirm('Lewati kasus ini di bulan terpilih tanpa mengubah absensi?'))fxSave({action:'Diperiksa',signature:x.signature,from:x.p,label:x.nama+' · '+x.reason})
@@ -748,7 +812,7 @@ async function fxSave(data){
  try{
   const ok=await persist();
   if(!ok){if(old)state.fixLog=old;else delete state.fixLog;toast('Penyimpanan gagal. Keputusan dibatalkan.')}
-  else toast('Keputusan disimpan. Terbitkan ulang bulan terdampak untuk pengurus.')
+  else toast(event.rejectedPair?'Usulan dipisahkan. Absensi tidak berubah.':'Keputusan disimpan. Terbitkan ulang bulan terdampak untuk pengurus.')
  }finally{busy=false;render()}
 }
 function indexFiles(files,calendar,route){let map=new Map();for(let f of files){let offsets=calendar.byFile.get(f);if(!offsets?.length)continue;for(let r of f.rows){const key=route?.get(r.pin)||r.pin;let a=map.get(key)||{start:Infinity,end:-1,values:[]};a.start=Math.min(a.start,offsets[0]);a.end=Math.max(a.end,fqLast(offsets));for(let i=0;i<offsets.length;i++){let d=offsets[i];a.values[d]=mergeFinger(a.values[d],r.days[i]);}map.set(key,a)}}return map}
