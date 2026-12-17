@@ -10,7 +10,7 @@ Aplikasi Android 6+ untuk membuka laporan Apps Script. Sambungan /exec menyimpan
 
 Dorong proyek ke main atau pilih Actions → Build Absensi FQ → Run workflow. Unduh artefak dari run yang berhasil lalu ekstrak APK. Simpan repositori privat karena kode memuat alamat laporan. Hak akses laporan mengikuti pengaturan Apps Script.
 
-Semua APK wajib memakai sertifikat rilis Kalender Falak. Atur Actions secrets KEYSTORE_B64 dan KEYSTORE_PASSWORD di repositori ini. Alias bawaan kalender-falak, format PKCS12. Jika diperlukan gunakan KEY_ALIAS dan KEY_PASSWORD. Build memeriksa SHA-256 sertifikat sebelum dan sesudah penandatanganan. Jangan commit kunci atau kata sandi.
+Semua APK wajib memakai sertifikat khusus Absensi FQ (PKCS12, alias absensi-fq). Isi KEYSTORE_B64 dan KEYSTORE_PASSWORD di Actions secrets. Kedua branch memeriksa SHA-256 sebelum dan sesudah signing. Jangan commit berkas kunci atau kata sandi.
 
 ## Menghubungkan versi 1.2
 
