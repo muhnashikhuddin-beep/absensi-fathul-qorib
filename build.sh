@@ -2,9 +2,9 @@
 set -euo pipefail
 umask 077
 : "${KEYSTORE_B64:?KEYSTORE_B64 belum diatur}" "${KEYSTORE_PASSWORD:?KEYSTORE_PASSWORD belum diatur}"
-alias_name=${KEY_ALIAS:-kalender-falak}
-export KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}
-expected=8eecef2a6a69d72a04d1ca8df561f056fe1efa0116317c74723afff921a8c0fa
+alias_name=absensi-fq
+export KEY_PASSWORD="$KEYSTORE_PASSWORD"
+expected=90748947c61b58be9259e540be222cb89c9dfffd0c2114c215e3cb0f49de20c9
 tools="$ANDROID_HOME/build-tools/35.0.0"
 android="$ANDROID_HOME/platforms/android-34/android.jar"
 work=$(mktemp -d)
@@ -21,7 +21,7 @@ printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > "$work/fq.p1
 unset KEYSTORE_B64
 keytool -exportcert -keystore "$work/fq.p12" -storetype PKCS12 -alias "$alias_name" -storepass:env KEYSTORE_PASSWORD -file "$work/cert.der"
 actual=$(sha256sum "$work/cert.der" | cut -d ' ' -f 1)
-[[ "$actual" == "$expected" ]] || { echo "::error::Sertifikat berbeda dari kunci rilis Kalender Falak"; exit 1; }
+[[ "$actual" == "$expected" ]] || { echo "::error::Sertifikat berbeda dari kunci rilis Absensi FQ"; exit 1; }
 apk="out/Absensi-FQ-1.2-Signed.apk"
 "$tools/apksigner" sign --ks "$work/fq.p12" --ks-type PKCS12 --ks-key-alias "$alias_name" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$work/signed.apk" "$work/aligned.apk"
 "$tools/apksigner" verify --verbose --print-certs "$work/signed.apk" | tee "$work/verify.txt"
