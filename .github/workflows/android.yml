@@ -17,14 +17,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Cek ketersediaan kunci rilis
+        env:
+          HAS_KEY: ${{ (secrets.KEYSTORE_B64 != '' || secrets.FQ_KEYSTORE != '') && (secrets.KEYSTORE_PASSWORD != '' || secrets.FQ_PASSWORD != '') }}
+        run: |
+          if [[ "$HAS_KEY" != true ]]; then
+            echo "::error::Lengkapi KEYSTORE_B64 dan KEYSTORE_PASSWORD di Secrets Actions Absensi FQ. APK sementara dinonaktifkan."
+            exit 1
+          fi
       - name: Android SDK
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;35.0.0"
       - name: Buat dan verifikasi APK
         env:
-          FQ_KEYSTORE: ${{ secrets.FQ_KEYSTORE }}
-          FQ_PASSWORD: ${{ secrets.FQ_PASSWORD }}
-          FQ_ALIAS: ${{ secrets.FQ_ALIAS }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 || secrets.FQ_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || secrets.FQ_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.FQ_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
