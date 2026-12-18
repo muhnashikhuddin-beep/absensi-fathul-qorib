@@ -843,7 +843,7 @@ function fxReview(i){
  const names=[...new Set([...(z?.names||[]),...(prior?[prior.nama]:[]),...(c.m.master.filter(s=>s.pin===x.p).map(s=>s.nama))])];
  if(!names.length)names.push(x.nama);
  c.source={x,names,z,prior};
- modal(`<div class="fx"><div class="row spread"><h2>Periksa santri</h2><button onclick="closeModal()">Tutup</button></div><b>${esc(x.nama)} · PIN ${esc(x.p)}</b><p>${esc(fxProblem(x))}</p><small>${fxCount(x.p)}</small>
+ modal(`<div class="fx"><div class="row spread"><h2>Periksa santri</h2><button onclick="closeModal()">Tutup</button></div><b>${esc(x.nama)} · PIN ${esc(x.p)}</b><p>${esc(fxProblem(x))}</p>${izinReviewNote(c.rowIndex.get(x.p))?'<p>'+esc(izinReviewNote(c.rowIndex.get(x.p)))+'</p>':''}<small>${fxCount(x.p)}</small>
  ${x.link?`<h3>Cari di Data Induk</h3><input id="fxFind" type="search" placeholder="Nama atau PIN lain" aria-label="Cari calon"><div id="fxMatches"></div>`:''}
  <div class="row">${fxAllowed()&&!x.chosen?'<button onclick="fxIgnore()">'+(x.link?'Lewati kasus ini':x.reason.startsWith('Nama mesin berbeda')?'Ya, nama ini benar':'Sudah diperiksa')+'</button>':''}${fxTools(x)}</div><div id="fxMore">${fxDetails([x.p])}</div></div>`);
  if(!x.link)return;
@@ -933,6 +933,7 @@ function validSchedule(m){
  const date=x=>Number.isInteger(x)&&x>=1&&x<=30;
  const dict=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  if(m.workdays!==undefined&&(!Array.isArray(m.workdays)||!m.workdays.every(date)))return false;
+ if(m.routineDays!==undefined&&(!Array.isArray(m.routineDays)||!m.routineDays.every(d=>date(d)&&d<=m.days)))return false;
  if(m.localDays===undefined)return true;
  return dict(m.localDays)&&Object.entries(m.localDays).every(([d,locs])=>date(+d)&&String(+d)===d&&dict(locs)&&Object.entries(locs).every(([l,r])=>/^[1-9]\d{0,2}$/.test(l)&&['L','M'].includes(r)));
 }
@@ -953,10 +954,29 @@ function scheduleChange(m,d,locals,mode){
  return {holidays:holidays.sort((a,b)=>a-b),workdays:workdays.sort((a,b)=>a-b),localDays};
 }
 const noDayHolidays=[];
-function alignedDay(a,b,i,m,loc){
+function openFingerDay30(m,master,a,b){
+ const locals=new Set(),i=30-(m.startDay||1);
+ if(m.days===30)for(const p of master)if(p.lokal&&+p.lokal!==9&&dayMode(m,30,p.lokal)!=='L'&&
+  (a.get(p.pin)?.values[i]==='P'||b.get(p.pin)?.values[i]==='P'))locals.add(String(p.lokal));
+ return locals;
+}
+function routineClosureDays(m){
+ return m.routineDays??(m.year===1448&&m.month===4?[3,6,10,13,17,20,24,27]:null);
+}
+function permissionReview(m,days,original,limit){
+ const applied=Math.min(original,Math.max(0,limit)),excess=original-applied,routine=routineClosureDays(m);
+ const closures=excess&&routine!==null?days.flatMap((code,i)=>
+  code==='L'&&i+1>=(m.countFrom||1)&&i+1<30&&!routine.includes(i+1)?[i+1]:[]):[];
+ return {original,applied,excess,closures,routineKnown:routine!==null};
+}
+function alignedDay(a,b,i,m,loc,open30){
  const d=i+1,mode=dayMode(m,d,loc);
  if(mode==='L')return 'L';
  i-=(m.startDay||1)-1;if(i<0)return 'X';const x=a?.values[i],y=b?.values[i];
+ if(d===30&&open30&&loc&&+loc!==9){
+  if(x==='L'&&y==='L'&&mode!=='M')return 'L';
+  return open30.has(String(loc))?daily(x,y,d,noDayHolidays):'X';
+ }
  // Libur rutin tidak membuktikan bahwa santri absen. Masuk membuka
  // tanggal kembali, tetapi tidak mengarang hasil finger yang hilang.
  if(!a||!b)return daily(x,y,d,noDayHolidays);
@@ -971,17 +991,13 @@ function calendarLabel(calendar,offset=0){if(calendar.first===null)return '—';
 function daily(a,b,day,holidays){if(holidays.includes(day))return 'L';if(a==='?'||b==='?')return '!';if(a==='L'&&b==='L')return 'L';if(!a||!b)return '?';if(a==='L'||b==='L')return '!';if(a==='P'&&b==='P')return 'H';if(a==='P'&&b==='A')return 'B';if(a==='A'&&b==='P')return 'T';if(a==='A'&&b==='A')return 'G';return '?'}
 let renderCalcCache=null;
 function calcMonth(m){if(!renderCalcCache)return calcMonthRaw(m);if(!renderCalcCache.has(m))renderCalcCache.set(m,calcMonthRaw(m));return renderCalcCache.get(m)}
-function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),error:e.message,first:null,last:null}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route);return plan.master.map(s=>{let x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;
- if(j===29&&m.excelGap===true&&m.year===1448&&m.month===4&&m.days===30&&s.lokal&&+s.lokal!==9&&!s.status&&!m.adjust[plan.adjust.get(s.pin)||s.pin]?.manual&&dayMode(m,30,s.lokal)!=='L'){
-  const last=30-(m.startDay||1);
-  const ends29=t=>t&&t.end>=last-1&&t.end<=last&&t.values[last]==null&&['P','A','L'].includes(t.values[last-1]);
-  // A blank date is not a fingerprint. X preserves the original data in the daily report.
-  if(ends29(x)&&ends29(y)){days[j]='X';raw.G++;raw.excel30=1;return}
- }raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
+function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),error:e.message,first:null,last:null}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route),open30=openFingerDay30(m,plan.master,a,b);return plan.master.map(s=>{let x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal,open30)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
  if(manual){n.active=int(p.active);n.H=int(p.hadir);n.G=int(p.ghoib);n.B=int(p.blorot);n.T=int(p.telat);if(n.H+n.G+n.B+n.T!==n.active)errors.push('Total manual tidak sama dengan hari aktif');if(n.active>m.days)errors.push('Hari aktif melebihi panjang bulan');complete=errors.length===0}
  if(!local||exempt){n={H:0,B:0,T:0,G:0,active:0,iw:0,inw:0,it:0,ib:0};complete=true;errors=[]}else{if(complete&&(n.it>n.T||n.ib>n.B))errors.push('Izin telat/blorot melebihi jumlah');let it=Math.min(n.it,n.T),ib=Math.min(n.ib,n.B);n.H+=it+ib;n.T-=it;n.B-=ib;let iz=n.iw+n.inw;if(+s.lokal===9){if(complete&&iz>n.H)errors.push('Izin melebihi hadir manual');n.H=Math.max(0,n.H-iz)}else{if(complete&&iz>n.G)errors.push('Izin melebihi ghoib');n.G=Math.max(0,n.G-iz)}if(errors.length)complete=false}
  if(+s.lokal===9&&!manual){n.H=n.T=n.B=n.G=n.active=0}
- let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,partial:!manual&&raw.X>0,missing:raw['?']+raw['!']}})}
+ const izinReview=local&&!exempt&&+s.lokal!==9?permissionReview(m,days,n.iw+n.inw,manual?int(p.ghoib):raw.G):null;
+ const inactive30=m.days===30&&days[29]==='X'&&local&&+s.lokal!==9&&!open30.has(String(s.lokal));
+ let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
 function stat(label,v){return `<div class="stat"><span>${esc(label)}</span><strong>${esc(v)}</strong></div>`}
 function table(headers,rows,classes=[]){return `<div class="scroll"><table><thead><tr>${headers.map((h,i)=>`<th class="${classes[i]||''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>'<tr>'+r.map((v,i)=>`<td class="${classes[i]||''}">${v}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${headers.length}">Tidak ada data.</td></tr>`}</tbody></table></div>`}
 function badge(t,style=''){return `<span class="tag ${style}">${esc(t)}</span>`}
@@ -1126,7 +1142,7 @@ function fqReview(kind){
 }
 function fqCause(r){
  if(r.complete)return '';
- const reason=r.errors.includes('Izin melebihi ghoib')?('Izin '+r.izin+' hari, ghoib awal '+(r.manual?int(fxAdj(month(),r.pin).ghoib):r.raw.G)+' hari') : r.errors[0]||(+r.lokal===9?'Manual belum diisi':!r.sourceReady?'Finger belum lengkap':'Belum lengkap');
+ const reason=r.errors.includes('Izin melebihi ghoib')?izinReviewNote(r) : r.errors[0]||(+r.lokal===9?'Manual belum diisi':!r.sourceReady?'Finger belum lengkap':'Belum lengkap');
  return '<small class="fqCause">'+esc(reason)+'</small>'
 }
 function fqPanel(m,demo=false){
@@ -1147,7 +1163,7 @@ function archiveTools(){return `<div class="card no-print"><h2>Arsip dan cadanga
 function auditNote(m){let notes=[];
  const edits=calcMonth(m).filter(r=>r.manual&&+r.lokal!==9&&r.lokal&&!r.exempt);
  const action=edits.length?`<button class="fqReview" onclick="fqReview('corrected')">Lihat Data Manual (${edits.length})</button>`:'';
-  const bad=calcMonth(m).filter(r=>r.errors.length);if(bad.length)notes.push('Perlu diperiksa · '+bad.slice(0,4).map(r=>'PIN '+esc(r.pin)+' — '+esc(r.errors.join(', '))).join(' · '));if(m.countFrom>1)notes.push('Rekap mulai tanggal '+m.countFrom+'. Tanggal sebelumnya hanya untuk melihat data finger.');if(calcMonth(m).some(r=>r.raw.excel30))notes.push('Tanggal 30 kosong di mesin. Rekap mengikuti Excel dan menghitung satu ghoib awal untuk santri yang datanya berakhir tanggal 29.');return action+(notes.length?'<p class="fqMeta">'+notes.join(' ')+'</p>':'')}
+  const bad=calcMonth(m).filter(r=>r.errors.length);if(bad.length)notes.push('Perlu diperiksa · '+bad.slice(0,4).map(r=>'PIN '+esc(r.pin)+' — '+esc(r.errors.join(', '))).join(' · '));if(m.countFrom>1)notes.push('Rekap mulai tanggal '+m.countFrom+'. Tanggal sebelumnya hanya untuk melihat data finger.');return action+(notes.length?'<p class="fqMeta">'+notes.join(' ')+'</p>':'')}
 function fqHome(m){
  if(!m&&!fqExample)return fqStart();
  if(!m)return '<div class="fqHome"><div class="fqFlex fqDemo">Simulasi · Tidak disimpan<button onclick="fqExample=false;renderView()">Tutup</button></div>'+fqPanel(fqExampleMonth(),true)+'</div>';
@@ -1156,31 +1172,23 @@ function fqHome(m){
 const fqPaths=['M3 10L12 3 21 10V21H15V14H9V21H3Z','M5 2H14L20 8V22H5ZM14 2V8H20M9 12H16M9 16H16','M2 9L12 4 22 9 12 14ZM6 11V17Q12 22 18 17V11M22 9V16','M15 21V19Q15 15 8 15T1 19V21M12 8A4 4 0 1 1 4 8A4 4 0 1 1 12 8M16 4Q23 8 16 12M18 15Q23 16 23 21','M12 3V15M7 10L12 15 17 10M3 15V21H21V15','M21 4V10H15M21 10A9 9 0 1 0 20 17','M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21','M9 6L15 12 9 18','M4 20H8L21 7L17 3L4 16ZM14 6L18 10M12 20H21','M3 11A9 9 0 0 1 21 11M6 15V11A6 6 0 0 1 18 11V16M9 19V11A3 3 0 1 1 15 11V20M12 11V22','M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14L11 17L16 11','M4 19V10M11 19V4M18 19V8M2 22H22','M3 7H20L16 3M21 17H4L8 21','M3 6H7M11 6H21M3 18H13M17 18H21M9 4A2 2 0 1 1 9 8A2 2 0 1 1 9 4M15 16A2 2 0 1 1 15 20A2 2 0 1 1 15 16M3 12H21'],fqIcon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+fqPaths[i]+'"/></svg>'
 
 function render(){ ikCache=null;fqNav();if(tab!=='Dashboard'||month())fqExample=false;fqMenuUpdate(tab==='Dashboard'?'Beranda':tab==='Laporan Rinci'?'Per Santri':tab); adminHistorySync(); const nav=$('nav'),prevScroll=nav.scrollLeft;nav.innerHTML=tabs.map(t=>`<button class="${t===tab?'active':''}" data-tab="${esc(t)}">${esc(t)}</button>`).join('');nav.querySelectorAll('button').forEach(e=>e.onclick=()=>{tab=e.dataset.tab;render()});nav.scrollLeft=prevScroll;let selected=nav.querySelector('.active');if(selected){selected.setAttribute('aria-current','page');const nr=nav.getBoundingClientRect(),br=selected.getBoundingClientRect();if(br.left<nr.left)nav.scrollLeft+=br.left-nr.left;else if(br.right>nr.right)nav.scrollLeft+=br.right-nr.right;}let months=Object.entries(state.months).sort((a,b)=>b[0].localeCompare(a[0]));$('monthpick').innerHTML=months.length?months.map(([k,m])=>`<option value="${esc(k)}" ${state.current===k?'selected':''}>${esc(monthName(m))}</option>`).join(''):'<option>Belum ada bulan</option>';$('editmonth').disabled=!month();$('monthinfo').textContent=month()?`${month().days} hari · ${month().master.length} santri`:'';$('monthcurrent').textContent=month()?monthName(month()):'Belum ada bulan';renderView()}
-function excelSummary(m,rows){
- const adjusted=rows.filter(r=>r.raw.excel30).length,over=rows.filter(r=>r.errors.includes('Izin melebihi ghoib')).length;
- const off=[...new Set(rows.filter(r=>r.lokal&&+r.lokal!==9&&!r.exempt&&dayMode(m,30,r.lokal)==='L').map(r=>r.lokal))];
- let msg=m.days!==30?'Bulan ini diatur 29 hari. Pilih 30 hari jika sesuai Excel.':!m.excelGap?'Opsi Ikuti Excel belum aktif.':adjusted?'Tanggal 30 dihitung sebagai satu ghoib awal untuk '+adjusted+' santri.':'Tidak ada penambahan ghoib. Periksa libur dan akhir data kedua jam.';
- if(m.days===30&&off.length)msg+=' Tanggal 30 libur di lokal '+off.join(', ')+'. Jika keliru, periksa Libur bersama atau jadwal per lokal di Rekap Harian.';
- return esc(msg)+'<br>'+over+' santri dengan izin melebihi ghoib awal.';
-}
 function excelNotice(m){
- if(m.month!==4||m.year!==1448)return '';
- return '<div class="fqMeta" id="excelNotice">'+excelSummary(m,calcMonth(m))+'<br><button type="button" onclick="monthDialog(true)">Periksa tanggal 30</button></div>'
+ return m.days===30?'<div class="fqMeta">Tanggal 30 hanya dihitung jika ada kehadiran finger di lokal tersebut.</div>':'';
 }
-function excelPreview(m){
- const form=$('monthform');
- const show=()=>{
-  const draft={...m,days:+$('mdays').value,holidays:$('mhol').value.split(',').map(int),partial:$('mpartial').checked,startDay:+$('startDay').value||1,countFrom:+$('countFrom').value||1,excelGap:$('excelGap').checked};
-  $('gapPreview').innerHTML=excelSummary(draft,calcMonthRaw(draft))
- };
- form.addEventListener('change',show);show()
+function izinReviewNote(r){
+ const v=r?.izinReview;if(!v?.excess)return '';
+ const note=v.closures.length?'Libur tambahan untuk diperiksa: tanggal '+v.closures.join(', ')+'.':v.routineKnown?'Tidak ada libur tambahan yang tercatat.':'Tanggal libur rutin belum ditetapkan untuk bulan ini.';
+ return 'Izin asli '+v.original+' · Dihitung '+v.applied+' · Selisih '+v.excess+'. '+note+' Tanggal izin belum diketahui.';
 }
-function monthDialog(edit=false){let m=edit?month():null;modal(`<h2>${edit?'Pengaturan':'Tambah'} bulan Hijriyah</h2><form id="monthform"><div class="fields"><label>Bulan<select id="mmonth" ${edit?'disabled':''}>${MONTHS.map((x,i)=>`<option value="${i+1}" ${(m?.month||6)===i+1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Tahun Hijriyah<input id="myear" type="number" min="1300" max="1600" value="${m?.year||1448}" ${edit?'disabled':''} required></label><label>Jumlah tanggal<select id="mdays"><option value="29" ${m?.days===29?'selected':''}>29 hari</option><option value="30" ${m?.days!==29?'selected':''}>30 hari</option></select></label></div><label class="row"><input type="checkbox" id="mpartial" ${m?partialMonth(m)?'checked':'':''}> Bulan tidak penuh (hari setelah akhir data tidak dihitung)</label><label>Libur bersama (pisahkan tanggal dengan koma)<input id="mhol" value="${esc(m?.holidays.join(',')||'')}" placeholder="Contoh: 3, 7, 10"></label><p class="tiny muted">Ketuk tanggal di Rekap Harian untuk mengatur Masuk atau Libur per lokal. Aturan khusus lokal lebih diutamakan daripada libur bersama.</p><p class="tiny muted">Tanggal pertama semua berkas dipetakan ke awal data. Tanggal sebelumnya tidak dihitung.</p><div class="fields"><label>Awal data Hijriyah<input type="number" min="1" max="30" id="startDay" required value="${m?.startDay||1}"></label><label>Hitung rekap mulai tanggal<input type="number" min="1" max="30" id="countFrom" required value="${m?.countFrom||m?.startDay||1}"></label></div>${m?.month===4&&m.year===1448?'<label class="row"><input type="checkbox" id="excelGap" '+(m.excelGap?'checked':'')+'> Ikuti Excel untuk tanggal 30 tanpa finger</label><p class="tiny muted">Jika kedua jam berakhir tanggal 29, tambahkan satu ghoib awal pada rekap tanggal 30. Berlaku juga untuk bulan penuh. Libur dan data manual tetap dihormati.</p><div id="gapPreview" class="fqMeta" aria-live="polite"></div>':''}<p></p><div class="row"><button type="submit" class="primary">Simpan</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);if(edit&&$('excelGap'))excelPreview(m);if(!edit){const updatePartial=()=>$('mpartial').checked=[2,3,7,10].includes(+$('mmonth').value);$('mmonth').onchange=updatePartial;updatePartial()}$('monthform').onsubmit=e=>{e.preventDefault();let y=+$('myear').value,mo=+$('mmonth').value,d=+$('mdays').value,key=y+'-'+String(mo).padStart(2,'0'),hol=[...new Set($('mhol').value.split(',').map(int).filter(x=>x>=1&&x<=30))];if(hol.some(v=>v>d)){alert('Bulan ini hanya memiliki '+d+' tanggal. Periksa kembali libur bersama.');return}
-let startDay=+$('startDay').value,countFrom=Math.max(startDay,+$('countFrom').value);if(countFrom>d){alert('Tanggal awal melebihi panjang bulan');return}
+function monthDialog(edit=false){let m=edit?month():null;modal(`<h2>${edit?'Pengaturan':'Tambah'} bulan Hijriyah</h2><form id="monthform"><div class="fields"><label>Bulan<select id="mmonth" ${edit?'disabled':''}>${MONTHS.map((x,i)=>`<option value="${i+1}" ${(m?.month||6)===i+1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Tahun Hijriyah<input id="myear" type="number" min="1300" max="1600" value="${m?.year||1448}" ${edit?'disabled':''} required></label><label>Jumlah tanggal<select id="mdays"><option value="29" ${m?.days===29?'selected':''}>29 hari</option><option value="30" ${m?.days!==29?'selected':''}>30 hari</option></select></label></div><label class="row"><input type="checkbox" id="mpartial" ${m?partialMonth(m)?'checked':'':''}> Bulan tidak penuh (hari setelah akhir data tidak dihitung)</label><label>Libur bersama (pisahkan tanggal dengan koma)<input id="mhol" value="${esc(m?.holidays.join(',')||'')}" placeholder="Contoh: 3, 7, 10"></label><p class="tiny muted">Ketuk tanggal di Rekap Harian untuk mengatur Masuk atau Libur per lokal. Aturan khusus lokal lebih diutamakan daripada libur bersama.</p><p class="tiny muted">Tanggal pertama semua berkas dipetakan ke awal data. Tanggal sebelumnya tidak dihitung.</p><div class="fields"><label>Awal data Hijriyah<input type="number" min="1" max="30" id="startDay" required value="${m?.startDay||1}"></label><label>Hitung rekap mulai tanggal<input type="number" min="1" max="30" id="countFrom" required value="${m?.countFrom||m?.startDay||1}"></label></div><label>Tanggal libur rutin untuk tinjauan izin<input id="mroutine" value="${esc((m?routineClosureDays(m):null)?.join(',')||'')}" placeholder="Contoh: 3, 6, 10"></label><p></p><div class="row"><button type="submit" class="primary">Simpan</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);if(!edit){const updatePartial=()=>$('mpartial').checked=[2,3,7,10].includes(+$('mmonth').value);$('mmonth').onchange=updatePartial;updatePartial()}$('monthform').onsubmit=e=>{e.preventDefault();let y=+$('myear').value,mo=+$('mmonth').value,d=+$('mdays').value,key=y+'-'+String(mo).padStart(2,'0'),hol=[...new Set($('mhol').value.split(',').map(int).filter(x=>x>=1&&x<=30))];if(hol.some(v=>v>d)){alert('Bulan ini hanya memiliki '+d+' tanggal. Periksa kembali libur bersama.');return}
+const routineText=$('mroutine').value.trim();
+ const routine=routineText?routineText.split(',').map(x=>Number(x.trim())):null;
+ if(routine?.some(x=>!Number.isInteger(x)||x<1||x>d)){alert('Periksa tanggal libur rutin.');return}
+ let startDay=+$('startDay').value,countFrom=Math.max(startDay,+$('countFrom').value);if(countFrom>d){alert('Tanggal awal melebihi panjang bulan');return}
 if(!edit&&state.months[key]){toast('Bulan sudah ada');return}if(edit){
-   Object.assign(m,{startDay,countFrom,excelGap:d===30&&!!$('excelGap')?.checked});m.days=d;m.holidays=hol;
+   Object.assign(m,{startDay,countFrom});if(routine)m.routineDays=[...new Set(routine)];else delete m.routineDays;m.days=d;m.holidays=hol;
    if(m.workdays)m.workdays=m.workdays.filter(v=>!hol.includes(v));
-   m.partial=$('mpartial').checked}else{state.months[key]={year:y,month:mo,days:d,startDay,countFrom,holidays:hol,partial:$('mpartial').checked,master:clone(state.master),files:[[],[]],adjust:{}};state.current=key;examViewState={muhad:{},maly:{}}}closeModal();persist();render()}}
+   m.partial=$('mpartial').checked}else{state.months[key]={year:y,month:mo,days:d,startDay,countFrom,holidays:hol,...(routine?{routineDays:[...new Set(routine)]}:{}),partial:$('mpartial').checked,master:clone(state.master),files:[[],[]],adjust:{}};state.current=key;examViewState={muhad:{},maly:{}}}closeModal();persist();render()}}
 $('addmonth').onclick=()=>monthDialog();$('editmonth').onclick=()=>monthDialog(true);$('monthpick').onchange=e=>{state.current=e.target.value;examViewState={muhad:{},maly:{}};persist();render()};
 function noMonth(){return `<div class="card"><h2>Belum ada bulan</h2><button class="primary" onclick="monthDialog()">+ Tambah bulan</button></div>`}
 function fileCard(m,slot,calendar){let files=m.files[slot],route=fxPlan(m,state).route,known=new Map(m.master.map(s=>[s.pin,s]));return `<div class="card"><h2>Upload Jam ${slot+1}</h2><div class="drop"><input type="file" multiple accept=".xls,.xlsx,.csv" id="up${slot}" ${busy?'disabled':''}></div><div style="margin-top:10px">${files.length?files.map((f,i)=>{let local=[...new Set(f.rows.map(r=>known.get(route.get(r.pin)||r.pin)?.lokal).filter(Boolean))].sort(),unmatched=f.rows.filter(r=>!known.has(route.get(r.pin)||r.pin)).length;return `<div class="fileline"><div class="row spread"><b>${esc(f.name)}</b><button class="danger" onclick="removeFile(${slot},${i})">Hapus</button></div><small>${f.rows.length} PIN · ${f.headers.length} tanggal · lokal ${esc(local.join(', ')||'—')}${unmatched?' · '+unmatched+' PIN tidak cocok':''}</small><div class="tiny muted">${esc(f.headers[0])} → ${calendar.byFile.get(f)?.[0]!==undefined?calendar.byFile.get(f)[0]+(m.startDay||1):'—'} Hijriyah; ${esc(fqLast(f.headers))} → ${fqLast(calendar.byFile.get(f))!==undefined?fqLast(calendar.byFile.get(f))+(m.startDay||1):'—'}${calendar.byFile.get(f)?.[0]>0?' · awal lokal libur':''}${fqLast(calendar.byFile.get(f))+(m.startDay||1)>m.days?' · tanggal di luar bulan diabaikan':''}</div></div>`}).join(''):'<p class="muted">Belum ada file.</p>'}</div></div>`}
@@ -1707,14 +1715,34 @@ function validSchedule(m){
  const date=x=>Number.isInteger(x)&&x>=1&&x<=30;
  const dict=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  if(m.workdays!==undefined&&(!Array.isArray(m.workdays)||!m.workdays.every(date)))return false;
+ if(m.routineDays!==undefined&&(!Array.isArray(m.routineDays)||!m.routineDays.every(d=>date(d)&&d<=m.days)))return false;
  if(m.localDays===undefined)return true;
  return dict(m.localDays)&&Object.entries(m.localDays).every(([d,locs])=>date(+d)&&String(+d)===d&&dict(locs)&&Object.entries(locs).every(([l,r])=>/^[1-9]\d{0,2}$/.test(l)&&['L','M'].includes(r)));
 }
 const noDayHolidays=[];
-function alignedDay(a,b,i,m,loc){
+function openFingerDay30(m,master,a,b){
+ const locals=new Set(),i=30-(m.startDay||1);
+ if(m.days===30)for(const p of master)if(p.lokal&&+p.lokal!==9&&dayMode(m,30,p.lokal)!=='L'&&
+  (a.get(p.pin)?.values[i]==='P'||b.get(p.pin)?.values[i]==='P'))locals.add(String(p.lokal));
+ return locals;
+}
+function routineClosureDays(m){
+ return m.routineDays??(m.year===1448&&m.month===4?[3,6,10,13,17,20,24,27]:null);
+}
+function permissionReview(m,days,original,limit){
+ const applied=Math.min(original,Math.max(0,limit)),excess=original-applied,routine=routineClosureDays(m);
+ const closures=excess&&routine!==null?days.flatMap((code,i)=>
+  code==='L'&&i+1>=(m.countFrom||1)&&i+1<30&&!routine.includes(i+1)?[i+1]:[]):[];
+ return {original,applied,excess,closures,routineKnown:routine!==null};
+}
+function alignedDay(a,b,i,m,loc,open30){
  const d=i+1,mode=dayMode(m,d,loc);
  if(mode==='L')return 'L';
  i-=(m.startDay||1)-1;if(i<0)return 'X';const x=a?.values[i],y=b?.values[i];
+ if(d===30&&open30&&loc&&+loc!==9){
+  if(x==='L'&&y==='L'&&mode!=='M')return 'L';
+  return open30.has(String(loc))?daily(x,y,d,noDayHolidays):'X';
+ }
  // Libur rutin tidak membuktikan bahwa santri absen. Masuk membuka
  // tanggal kembali, tetapi tidak mengarang hasil finger yang hilang.
  if(!a||!b)return daily(x,y,d,noDayHolidays);
@@ -1729,17 +1757,13 @@ function calendarLabel(calendar,offset=0){if(calendar.first===null)return '—';
 function daily(a,b,day,holidays){if(holidays.includes(day))return 'L';if(a==='?'||b==='?')return '!';if(a==='L'&&b==='L')return 'L';if(!a||!b)return '?';if(a==='L'||b==='L')return '!';if(a==='P'&&b==='P')return 'H';if(a==='P'&&b==='A')return 'B';if(a==='A'&&b==='P')return 'T';if(a==='A'&&b==='A')return 'G';return '?'}
 let renderCalcCache=null;
 function calcMonth(m){if(!renderCalcCache)return calcMonthRaw(m);if(!renderCalcCache.has(m))renderCalcCache.set(m,calcMonthRaw(m));return renderCalcCache.get(m)}
-function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),error:e.message,first:null,last:null}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route);return plan.master.map(s=>{let x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;
- if(j===29&&m.excelGap===true&&m.year===1448&&m.month===4&&m.days===30&&s.lokal&&+s.lokal!==9&&!s.status&&!m.adjust[plan.adjust.get(s.pin)||s.pin]?.manual&&dayMode(m,30,s.lokal)!=='L'){
-  const last=30-(m.startDay||1);
-  const ends29=t=>t&&t.end>=last-1&&t.end<=last&&t.values[last]==null&&['P','A','L'].includes(t.values[last-1]);
-  // A blank date is not a fingerprint. X preserves the original data in the daily report.
-  if(ends29(x)&&ends29(y)){days[j]='X';raw.G++;raw.excel30=1;return}
- }raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
+function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),error:e.message,first:null,last:null}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route),open30=openFingerDay30(m,plan.master,a,b);return plan.master.map(s=>{let x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal,open30)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
  if(manual){n.active=int(p.active);n.H=int(p.hadir);n.G=int(p.ghoib);n.B=int(p.blorot);n.T=int(p.telat);if(n.H+n.G+n.B+n.T!==n.active)errors.push('Total manual tidak sama dengan hari aktif');if(n.active>m.days)errors.push('Hari aktif melebihi panjang bulan');complete=errors.length===0}
  if(!local||exempt){n={H:0,B:0,T:0,G:0,active:0,iw:0,inw:0,it:0,ib:0};complete=true;errors=[]}else{if(complete&&(n.it>n.T||n.ib>n.B))errors.push('Izin telat/blorot melebihi jumlah');let it=Math.min(n.it,n.T),ib=Math.min(n.ib,n.B);n.H+=it+ib;n.T-=it;n.B-=ib;let iz=n.iw+n.inw;if(+s.lokal===9){if(complete&&iz>n.H)errors.push('Izin melebihi hadir manual');n.H=Math.max(0,n.H-iz)}else{if(complete&&iz>n.G)errors.push('Izin melebihi ghoib');n.G=Math.max(0,n.G-iz)}if(errors.length)complete=false}
  if(+s.lokal===9&&!manual){n.H=n.T=n.B=n.G=n.active=0}
- let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,partial:!manual&&raw.X>0,missing:raw['?']+raw['!']}})}
+ const izinReview=local&&!exempt&&+s.lokal!==9?permissionReview(m,days,n.iw+n.inw,manual?int(p.ghoib):raw.G):null;
+ const inactive30=m.days===30&&days[29]==='X'&&local&&+s.lokal!==9&&!open30.has(String(s.lokal));
+ let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
 function takzirMin(){const v=Number(state.settings.tkMin);return Number.isInteger(v)&&v>=1?v:1}
 function aggregate(rows){let a={active:0,hadir:0,H:0,B:0,T:0,G:0,izin:0,iw:0,inw:0,tk:0};for(let r of rows){for(let k of ['active','H','B','T','G','iw','inw'])a[k]+=r.n[k];a.hadir+=r.hadir;a.izin+=r.izin;a.tk+=r.tk}return a}
 function globalRecords(m,group){let rr=calcMonth(m).filter(r=>r.lokal),keys=[...new Set(rr.map(r=>r[group]||'—'))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));function rec(k,all){let w=all.filter(r=>!r.exempt),c=w.filter(r=>r.complete);return {k,total:all.length,wajib:w.length,exempt:all.length-w.length,complete:c.length,pending:w.length-c.length,a:aggregate(c)}}return [...keys.map(k=>rec(k,rr.filter(r=>(r[group]||'—')===k))),rec('TOTAL',rr)]}
@@ -1817,7 +1841,7 @@ function publicationMonth(m){
   for(const k of ['hadir','izin','tk'])out[k]=ok?r[k]:null;
   return out;
  });
- return {key:'m-'+m.year+'-'+String(m.month).padStart(2,'0'),kind:'month',label:monthName(m),year:m.year,month:m.month,days:m.days,countFrom:m.countFrom||1,excelGap:calcMonth(m).some(r=>r.raw.excel30)?1:0,takzirMin:takzirMin(),rows,groups:Object.fromEntries(['lokal','kelas','khos'].map(g=>[g,globalRecords(m,g)]))};
+ return {key:'m-'+m.year+'-'+String(m.month).padStart(2,'0'),kind:'month',label:monthName(m),year:m.year,month:m.month,days:m.days,countFrom:m.countFrom||1,takzirMin:takzirMin(),rows,groups:Object.fromEntries(['lokal','kelas','khos'].map(g=>[g,globalRecords(m,g)]))};
 }
 function publicationExam(type,year,period){
  const prev=examViewState[type];try{
@@ -2082,7 +2106,7 @@ function publicationMonth(m){
   for(const k of ['hadir','izin','tk'])out[k]=ok?r[k]:null;
   return out;
  });
- return {key:'m-'+m.year+'-'+String(m.month).padStart(2,'0'),kind:'month',label:monthName(m),year:m.year,month:m.month,days:m.days,countFrom:m.countFrom||1,excelGap:calcMonth(m).some(r=>r.raw.excel30)?1:0,takzirMin:takzirMin(),rows,groups:Object.fromEntries(['lokal','kelas','khos'].map(g=>[g,globalRecords(m,g)]))};
+ return {key:'m-'+m.year+'-'+String(m.month).padStart(2,'0'),kind:'month',label:monthName(m),year:m.year,month:m.month,days:m.days,countFrom:m.countFrom||1,takzirMin:takzirMin(),rows,groups:Object.fromEntries(['lokal','kelas','khos'].map(g=>[g,globalRecords(m,g)]))};
 }
 function publicationExam(type,year,period){
  const prev=examViewState[type];try{
