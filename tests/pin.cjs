@@ -50,3 +50,8 @@ assert.equal(api.fxPlan(cur,{months:{cur,prev:{master:[old]}}}).route.get('99'),
 assert.equal(plan([row('20','MUHAMMAD NUR','9','NH')],[{pin:'10',nama:'MUHAMMAD NUR'}]).route.get('10'),'20');
 assert.equal(plan([row('20','ALI SYAFII','6','NH')],[{pin:'10',nama:"ALI SYAFI'I"}]).route.get('10'),'20');
 console.log('11 pemeriksaan tambahan lulus')
+const four=vm.runInNewContext('const str=a=>String(a||"").trim();'+code+';fxFour')
+const roster=row('77','CONTOH SATU','9','DIS O')
+const choose=four([roster],{months:{}},{files:[[],[]]})
+assert.equal(choose({...roster,khos:'DIS'}),roster)
+for(const fields of [{pin:'78'},{nama:'CONTOH LAIN'},{kelas:'6 C'},{khos:'DH'}])assert.equal(choose({...roster,khos:'DIS',...fields}),null)

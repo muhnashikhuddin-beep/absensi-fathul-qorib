@@ -467,14 +467,14 @@ body.menuOpen #fqDock button[aria-current]:not([aria-expanded]){color:var(--mute
 .fpGrid span{display:flex;justify-content:center;align-items:center;gap:4px;height:13px;font-size:11px}
 .fpGrid i{width:7px;height:7px;border-radius:50%;border:1.5px solid #234c3d}
 .fpGrid .fpP{background:#195440}.fpGrid .fpL{background:#c7ccc9;border-color:#c7ccc9}
-</style><style>.cmpStrip{height:6px;display:flex;border-radius:4px;overflow:hidden;background:#e5ebe7;margin:0 0 9px}.cmpStrip>span{display:block;flex:0 1 auto}.cmpStrip,body .fqStack,.fqStrip,.att-track{gap:1px;background:#fff}.fqStack>span{flex-shrink:1}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><div id="phoneStatus" role="status">Memuat…</div><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.3.6</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqShade" hidden></div><section id="fqTools" hidden aria-label="Panel bawah"><div id="trayBody" hidden></div><div class="trayBar"><div id="traySearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="trayQuery" type="search" autocomplete="off" enterkeyhint="search"></div><b id="trayTitle" hidden></b><button id="traySave" hidden>Simpan</button><button id="trayToggle" aria-controls="trayBody" aria-expanded="false">Buka ▴</button></div></section><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><div id="menuShade" hidden onclick="closeModal()"></div><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
+</style><style>.cmpStrip{height:6px;display:flex;border-radius:4px;overflow:hidden;background:#e5ebe7;margin:0 0 9px}.cmpStrip>span{display:block;flex:0 1 auto}.cmpStrip,body .fqStack,.fqStrip,.att-track{gap:1px;background:#fff}.fqStack>span{flex-shrink:1}</style></head><body><div id="appbar"><div id="cloudBar"><div><strong id="who">Admin</strong><small id="cloudStatus"></small></div><button id="cloudSave" onclick="syncCloud()">Sinkronkan</button><button onclick="FQAdmin.leave()">Keluar</button></div><header><div class="brand"><button id="adminback" type="button" aria-label="Kembali ke Dashboard" hidden>←</button><b>LAPORAN ABSENSI</b><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><div id="phoneStatus" role="status">Memuat…</div><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div><div class="storage-area"><div class="fqIcons no-print"><button id="fqExport" aria-label="Ekspor laporan" onclick="fqDownload()"></button><button id="fqRefresh" aria-label="Sinkronkan data" onclick="syncCloud()"></button></div><div id="storage">Memuat database lokal…</div><small class="app-version">Admin · 2.4.0</small></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthbar" aria-label="Bulan Hijriyah"><div class="monthbar-inner"><div id="monthcontrols" class="month-controls"><label for="monthpick">Bulan Hijriyah</label><select id="monthpick" aria-label="Bulan Hijriyah"></select><button class="primary" id="addmonth">+ Tambah bulan</button><button id="editmonth">Pengaturan bulan</button></div><div id="monthsummary" role="button" tabindex="0" onclick="$('monthtoggle').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" hidden><span>Bulan Hijriyah</span><strong id="monthcurrent">Belum ada bulan</strong></div><div class="monthbar-end"><div id="monthinfo" class="muted"></div><button type="button" id="monthtoggle" aria-expanded="true" aria-controls="monthcontrols" aria-label="Lipat panel bulan" title="Lipat panel bulan"><span id="monthtoggletext">Lipat</span><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button></div></div></section></div><main><div id="view"></div></main><div id="fqShade" hidden></div><section id="fqTools" hidden aria-label="Panel bawah"><div id="trayBody" hidden></div><div class="trayBar"><div id="traySearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="trayQuery" type="search" autocomplete="off" enterkeyhint="search"></div><b id="trayTitle" hidden></b><button id="traySave" hidden>Simpan</button><button id="trayToggle" aria-controls="trayBody" aria-expanded="false">Buka ▴</button></div></section><div id="fqDock" role="navigation" aria-label="Menu utama"></div><dialog id="fqArchive" style="margin:auto;width:100%;max-width:520px;height:100%;max-height:100%;padding:0;border:0;background:white"><div style="height:52px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between"><b>Laporan harian</b><button onclick="document.getElementById('fqArchive').close()">Kembali ke admin</button></div><iframe title="Pemeriksa absensi" id="fqArchiveFrame" sandbox="allow-scripts allow-modals" style="width:100%;height:calc(100% - 52px);border:0;display:block"></iframe></dialog><div id="menuShade" hidden onclick="closeModal()"></div><dialog class="dialog" id="dlg"></dialog><div id="toast" role="status"></div><script>
 'use strict';
 function fqLast(a){return a==null?undefined:a[a.length-1]}
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), str=x=>String(x??'').trim(), pin=x=>str(x).replace(/^0+(?=\d)/,'').replace(/\.0+$/,''), int=x=>Math.max(0,Math.trunc(Number(x)||0));
 const MONTHS=['Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadal Ula','Jumadal Akhirah','Rajab','Sya\'ban','Ramadhan','Syawal','Dzulqa\'dah','Dzulhijjah'];
 const LOC=['','Mushola Lt.1','Aula NH Baru Lt.3','Aula NH Baru Lt.4','Aula NH Baru Lt.5','Maktabah Lt.3','AS Langitan','Musholla DH Utara','Mushola DH Selatan','Masjid DIS'];
 const FIELDS=[['pin','PIN'],['nama','Nama'],['kamar','Kamar'],['kelas','Kelas'],['maly','M. Aly'],['noabsen','No. Absen'],['lokal','Lokal'],['khos','KHOS'],['nonw','Aktif non-wadhifah'],['w','Aktif wadhifah'],['status',"Status / ma'dzur"],['vokal','Vokal'],['nonvokal','Tidak vokal']];
-function khosFromKamar(kamar){return str(kamar).replace(/\p{N}/gu,'').replace(/\s+/g,' ').trim().toUpperCase()}
+function khosFromKamar(kamar){return str(kamar).replace(/^DIS\s+O(?=\d+$)/i,'DIS 0').replace(/\p{N}/gu,'').replace(/\s+/g,' ').trim().toUpperCase()}
 function fqKelas(v){return /^6\s*a$/i.test(str(v))?'6 A':v}
 function fqKelasBulan(){for(const m of Object.values(state.months))for(const x of m.master)x.kelas=fqKelas(x.kelas)}
 function normalizeMasterKhos(list){return list.map(r=>({...r,kelas:fqKelas(r.kelas),khos:khosFromKamar(r.kamar)}))}
@@ -494,8 +494,8 @@ function parseCSV(text){text=text.replace(/^\ufeff/,'');let first=text.split(/\r
 // Native reader for the BIFF4 XLS generated by the supplied fingerprint machines.
 function biffRows(buffer){let d=new DataView(buffer),u=new Uint8Array(buffer),r=[],p=0;let sig=d.getUint16(0,true);if(![0x409,0x209,0x9].includes(sig))throw Error('XLS ini bukan format fingerprint BIFF4 yang didukung. Simpan ulang sebagai CSV atau XLSX.');let dec=new TextDecoder('windows-1252');while(p+4<=d.byteLength){let t=d.getUint16(p,true),n=d.getUint16(p+2,true),b=p+4;if(b+n>d.byteLength)throw Error('File XLS terpotong');if(t===0x204&&n>=8){let y=d.getUint16(b,true),x=d.getUint16(b+2,true),len=d.getUint16(b+6,true);if(len>n-8)throw Error('Label XLS tidak valid');((r[y]??(r[y]=[])))[x]=dec.decode(u.subarray(b+8,b+8+len))}else if(t===0x203&&n>=14){let y=d.getUint16(b,true),x=d.getUint16(b+2,true);((r[y]??(r[y]=[])))[x]=d.getFloat64(b+6,true)}p=b+n;if(t===0xa)break}return r}
 // Minimal OOXML reader: ZIP central directory + built-in browser decompression, no network dependencies.
-async function xlsxRows(buffer,preferred){const d=new DataView(buffer),u=new Uint8Array(buffer),dec=new TextDecoder(),files=new Map();let e=d.byteLength-22;while(e>=Math.max(0,d.byteLength-65557)&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0||d.getUint32(e,true)!==0x06054b50)throw Error('ZIP XLSX tidak valid');let count=d.getUint16(e+10,true),p=d.getUint32(e+16,true);for(let i=0;i<count;i++){if(d.getUint32(p,true)!==0x02014b50)throw Error('Direktori XLSX tidak valid');let method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));files.set(name,{method,size,off});p+=46+nl+el+cl}async function get(name){const f=files.get(name);if(!f)return null;let o=f.off+30+d.getUint16(f.off+26,true)+d.getUint16(f.off+28,true),data=u.slice(o,o+f.size);if(f.method===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(f.method!==0)throw Error('Kompresi XLSX tidak didukung');return new DOMParser().parseFromString(dec.decode(data),'application/xml')}
- const wb=await get('xl/workbook.xml'),rels=await get('xl/_rels/workbook.xml.rels');if(!wb||!rels)throw Error('Workbook XLSX tidak valid');const tags=(x,n)=>Array.from(x?.getElementsByTagNameNS('*',n)||[]);let sheets=tags(wb,'sheet'),s=preferred?sheets.find(x=>x.getAttribute('name').toUpperCase()===preferred.toUpperCase()):sheets[0];if(!s)throw Error('Sheet '+preferred+' tidak ditemukan');let id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),target=tags(rels,'Relationship').find(x=>x.getAttribute('Id')===id)?.getAttribute('Target');if(!target)throw Error('Sheet tidak ditemukan');let path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');let xml=await get(path),ss=await get('xl/sharedStrings.xml'),shared=tags(ss,'si').map(x=>tags(x,'t').map(t=>t.textContent).join(''));if(!xml)throw Error('Sheet tidak dapat dibaca');let rows=[];for(let c of tags(xml,'c')){let a=c.getAttribute('r'),m=/^([A-Z]+)(\d+)$/.exec(a||'');if(!m)continue;let col=0;for(let l of m[1])col=col*26+l.charCodeAt(0)-64;let y=+m[2]-1,v=tags(c,'v')[0]?.textContent??'',t=c.getAttribute('t');if(t==='s')v=shared[+v]??'';else if(t==='inlineStr')v=tags(c,'t').map(x=>x.textContent).join('');((rows[y]??(rows[y]=[])))[col-1]=v}return rows}
+async function xlsxRows(buffer,preferred){const d=new DataView(buffer),u=new Uint8Array(buffer),dec=new TextDecoder(),files=new Map();let e=d.byteLength-22;while(e>=Math.max(0,d.byteLength-65557)&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0||d.getUint32(e,true)!==0x06054b50)throw Error('ZIP XLSX tidak valid');let count=d.getUint16(e+10,true),p=d.getUint32(e+16,true);for(let i=0;i<count;i++){if(d.getUint32(p,true)!==0x02014b50)throw Error('Direktori XLSX tidak valid');let method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),el=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));files.set(name,{method,size,off});p+=46+nl+el+cl}async function get(name,raw=false){const f=files.get(name);if(!f)return null;let o=f.off+30+d.getUint16(f.off+26,true)+d.getUint16(f.off+28,true),data=u.slice(o,o+f.size);if(f.method===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(f.method!==0)throw Error('Kompresi XLSX tidak didukung');if(raw)return dec.decode(data);return new DOMParser().parseFromString(dec.decode(data),'application/xml')}
+ const wb=await get('xl/workbook.xml'),rels=await get('xl/_rels/workbook.xml.rels');if(!wb||!rels)throw Error('Workbook XLSX tidak valid');const tags=(x,n)=>Array.from(x?.getElementsByTagNameNS('*',n)||[]);let sheets=tags(wb,'sheet'),s=preferred?sheets.find(x=>x.getAttribute('name').toUpperCase()===preferred.toUpperCase()):sheets[0];if(!s)throw Error('Sheet '+preferred+' tidak ditemukan');let id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),target=tags(rels,'Relationship').find(x=>x.getAttribute('Id')===id)?.getAttribute('Target');if(!target)throw Error('Sheet tidak ditemukan');let path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');let xml=await get(path,true),ss=buffer.fqStrings?null:await get('xl/sharedStrings.xml'),shared=buffer.fqStrings||(buffer.fqStrings=tags(ss,'si').map(x=>x.textContent));if(!xml)throw Error('Sheet tidak dapat dibaca');return fqSheetRows(xml,shared)}
 async function fileRows(file,preferred){if(/\.csv$/i.test(file.name))return parseCSV(await file.text());let b=await file.arrayBuffer();if(/\.xlsx$/i.test(file.name))return xlsxRows(b,preferred);if(/\.xls$/i.test(file.name))return biffRows(b);throw Error('Gunakan file XLS, XLSX, atau CSV')}
 function statusCode(x){let s=str(x).toUpperCase();if(/^FINGER\s*[12]$/.test(s)||/^JAM\s*[12]$/.test(s)||['HADIR','H','1','2'].includes(s))return 'P';if(['TIDAK HADIR','GHOIB','ALPHA','A','0'].includes(s))return 'A';if(['LIBUR RUTIN','LIBUR','L'].includes(s))return 'L';return s?'?':null}
 function parseFinger(rows){let h=rows.findIndex(r=>r?.some(x=>str(x).toUpperCase()==='PIN')&&r?.some(x=>str(x).toUpperCase()==='NAMA'));if(h<0)throw Error('Judul PIN dan Nama tidak ditemukan');let head=rows[h],pc=head.findIndex(x=>str(x).toUpperCase()==='PIN'),nc=head.findIndex(x=>str(x).toUpperCase()==='NAMA'),start=head.findIndex((x,i)=>i>nc&&(/^(?:\d{4}-\d{2}-\d{2}|\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?|\d{1,2})$/.test(str(x))||(/^\d{5}$/.test(str(x))&&+x>30000)));if(start<0)throw Error('Kolom tanggal tidak ditemukan');let dateCols=[];for(let i=start;i<head.length;i++){if(!str(head[i]))break;if(!/^(?:\d{4}-\d{2}-\d{2}|\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?|\d{1,2}|\d{5})$/.test(str(head[i])))break;dateCols.push(i)}if(!dateCols.length)throw Error('Kolom tanggal kosong');let out=[],admin=0;for(let r of rows.slice(h+1)){if(!r)continue;let p=pin(r[pc]),n=str(r[nc]);if(!p||!n)continue;if(/^admin(?:istrator)?$/i.test(n)){admin++;continue}out.push({pin:p,nama:n,kelas:str(r[head.findIndex(x=>str(x).toLowerCase()==='kelas')]),khos:str(r[head.findIndex(x=>str(x).toLowerCase()==='khos')]),days:dateCols.map(c=>statusCode(r[c]))})}if(!out.length)throw Error('Tidak ada baris santri');return {headers:dateCols.map(c=>str(head[c])),rows:out,admin}}
@@ -600,6 +600,11 @@ function fxFour(master,db,m){
   const complete=!!(info.kelas&&info.khos);
   if(complete&&r.proof)r.proof.full=true;
   const valid=s=>fields.every(k=>!info[k]||info[k]===fxLabel(s[k]));
+  // DIS O1 and DIS O5 yield 'DIS O' after removing room numbers.
+  // Only tolerate the spelling variation for the same PIN and exact normalized name.
+  if(same&&!transfer&&n&&fxLabel(same.nama)===n&&
+     (!info.kelas||info.kelas===fxLabel(same.kelas))&&
+     [info.khos,fxLabel(same.khos)].sort().join('|')==='dis|diso')return same;
   if(same&&!transfer)return valid(same)&&(!n||fxLabel(same.nama)===n||complete&&near(n,fxLabel(same.nama)))?same:null;
   if(!n)return null;
   const group=(exact.get(n)||[]).filter(s=>!transfer||s.pin!==r.pin);
@@ -688,8 +693,9 @@ function fxSkipInactive(m,db,plan,files){
 }
 
 function fxPlan(m,db){
+ if(m.lockedFQ?.fixLog)db={...db,fixLog:m.lockedFQ.fixLog,months:{locked:m}};
  const links=fxActive(db).filter(e=>e.to),route=new Map(),ids=new Map(),adjust=new Map(),alerts=new Map();
- const auto=fxResolveMonth(m,db,links);links.push(...auto);
+ const auto=m.lockedFQ?.auto||fxResolveMonth(m,db,links);links.push(...auto);
  const result={route,ids,adjust,alerts,master:m.master,auto};
  if(!links.length)return result;
  const master=new Map(m.master.map(s=>[s.pin,s])),groups=new Map(),watch=new Map();
@@ -1113,7 +1119,7 @@ function fxReview(i){
  }
  $('fxFind').oninput=draw;draw()
 }
-function fxReady(){
+function fxReady(){if(month()?.lockedFQ){toast('Bulan dikunci');return false}
  if(!fxAllowed()||!readyFQ||directBusy||busy||blockedFQ||entrySaving||masterEditing||masterPending()||pendingPins().length||fxContext.db!==state||fxContext.serial!==serialFQ||fxContext.m!==month()){
   toast(!fxAllowed()?'Hanya Admin atau Super Admin yang dapat menyetujui.':directBusy?'Sinkronisasi berlangsung. Coba lagi setelah selesai.':busy||entrySaving?'Penyimpanan berlangsung. Tunggu sebentar.':masterEditing||masterPending()||pendingPins().length?'Simpan suntingan yang tertunda dahulu.':blockedFQ?'Periksa koneksi dan akun admin.':'Data berubah. Buka kembali Fix Data untuk memeriksa ulang.');return false
  }
@@ -1251,10 +1257,10 @@ function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calen
  const bench=Object.values(m.adjust).some(p=>p?.manual)?fqBench(m,plan,a,b,open30,alignedDay):null;
  return plan.master.map(s=>{let mix=null,baseMix=null,x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal,open30)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
  if(manual){n.active=int(p.active);n.H=int(p.hadir);n.G=int(p.ghoib);n.B=int(p.blorot);n.T=int(p.telat);if(n.H+n.G+n.B+n.T!==n.active)errors.push('Total manual tidak sama dengan hari aktif');if(n.active>m.days)errors.push('Hari aktif melebihi panjang bulan');complete=errors.length===0;
-  if(complete&&local&&!exempt&&x&&y&&n.active>0&&(p.manual9||+s.lokal===9)){
+  if(complete&&local&&!exempt&&x&&y&&n.active>0&&!p.fullManual&&(p.manual9||+s.lokal===9)){
    const {loc,limit}=bench(s);
    const seq=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,loc,open30));
-   if(seq.some((v,i)=>i+1>=(m.countFrom||1)&&['H','T','B'].includes(v))){
+   if(!(limit&&n.active>=limit)&&seq.some((v,i)=>i+1>=(m.countFrom||1)&&['H','T','B'].includes(v))){
     mix=fqCombine(n,seq,limit,m.countFrom||1);
     if(mix.error){errors.push(mix.error);complete=false;mix=null}
     else baseMix={h:n.H,g:n.G,t:n.T,b:n.B}
@@ -1266,7 +1272,7 @@ function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calen
  if(+s.lokal===9&&!manual){n.H=n.T=n.B=n.G=n.active=0}
  const izinReview=local&&!exempt&&!manualIzin?permissionReview(m,days,n.iw+n.inw,baseMix?baseMix.g:manual?int(p.ghoib):raw.G):null;
  const inactive30=m.days===30&&days[29]==='X'&&local&&+s.lokal!==9&&!open30.has(String(s.lokal));
- let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,mix,baseMix,manualIzin,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
+ let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=(m.lockedFQ?.settings||state.settings).takzir.reduce((v,k)=>v+(n[k]||0),0);if((m.lockedFQ?.settings||state.settings).cap>0)tk=Math.min(tk,(m.lockedFQ?.settings||state.settings).cap);return {...s,mix,baseMix,manualIzin,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
 function stat(label,v){return `<div class="stat"><span>${esc(label)}</span><strong>${esc(v)}</strong></div>`}
 function table(headers,rows,classes=[]){return `<div class="scroll"><table><thead><tr>${headers.map((h,i)=>`<th class="${classes[i]||''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>'<tr>'+r.map((v,i)=>`<td class="${classes[i]||''}">${v}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${headers.length}">Tidak ada data.</td></tr>`}</tbody></table></div>`}
 function badge(t,style=''){return `<span class="tag ${style}">${esc(t)}</span>`}
@@ -1449,7 +1455,7 @@ function izinReviewNote(r){
  const note=v.closures.length?'Libur tambahan untuk diperiksa: tanggal '+v.closures.join(', ')+'.':v.routineKnown?'Tidak ada libur tambahan yang tercatat.':'Tanggal libur rutin belum ditetapkan untuk bulan ini.';
  return 'Izin asli '+v.original+' · Dihitung '+v.applied+' · Selisih '+v.excess+'. '+note+' Tanggal izin belum diketahui.';
 }
-function monthDialog(edit=false){let m=edit?month():null;modal(`<h2>${edit?'Pengaturan':'Tambah'} bulan Hijriyah</h2><form id="monthform"><div class="fields"><label>Bulan<select id="mmonth" ${edit?'disabled':''}>${MONTHS.map((x,i)=>`<option value="${i+1}" ${(m?.month||6)===i+1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Tahun Hijriyah<input id="myear" type="number" min="1300" max="1600" value="${m?.year||1448}" ${edit?'disabled':''} required></label><label>Jumlah tanggal<select id="mdays"><option value="29" ${m?.days===29?'selected':''}>29 hari</option><option value="30" ${m?.days!==29?'selected':''}>30 hari</option></select></label></div><label class="row"><input type="checkbox" id="mpartial" ${m?partialMonth(m)?'checked':'':''}> Bulan tidak penuh (hari setelah akhir data tidak dihitung)</label><label>Libur bersama (pisahkan tanggal dengan koma)<input id="mhol" value="${esc(m?.holidays.join(',')||'')}" placeholder="Contoh: 3, 7, 10"></label><p class="tiny muted">Ketuk tanggal di Rekap Harian untuk mengatur Masuk atau Libur per lokal. Aturan khusus lokal lebih diutamakan daripada libur bersama.</p><p class="tiny muted">Tanggal pertama semua berkas dipetakan ke awal data. Tanggal sebelumnya tidak dihitung.</p><div class="fields"><label>Awal data Hijriyah<input type="number" min="1" max="30" id="startDay" required value="${m?.startDay||1}"></label><label>Hitung rekap mulai tanggal<input type="number" min="1" max="30" id="countFrom" required value="${m?.countFrom||m?.startDay||1}"></label></div><label>Tanggal libur rutin untuk tinjauan izin<input id="mroutine" value="${esc((m?routineClosureDays(m):null)?.join(',')||'')}" placeholder="Contoh: 3, 6, 10"></label><p></p><div class="row"><button type="submit" class="primary">Simpan</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);if(!edit){const updatePartial=()=>$('mpartial').checked=[2,3,7,10].includes(+$('mmonth').value);$('mmonth').onchange=updatePartial;updatePartial()}$('monthform').onsubmit=e=>{e.preventDefault();let y=+$('myear').value,mo=+$('mmonth').value,d=+$('mdays').value,key=y+'-'+String(mo).padStart(2,'0'),hol=[...new Set($('mhol').value.split(',').map(int).filter(x=>x>=1&&x<=30))];if(hol.some(v=>v>d)){alert('Bulan ini hanya memiliki '+d+' tanggal. Periksa kembali libur bersama.');return}
+function monthDialog(edit=false){let m=edit?month():null;modal(`<h2>${edit?'Pengaturan':'Tambah'} bulan Hijriyah</h2><form id="monthform"><div class="fields"><label>Bulan<select id="mmonth" ${edit?'disabled':''}>${MONTHS.map((x,i)=>`<option value="${i+1}" ${(m?.month||6)===i+1?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Tahun Hijriyah<input id="myear" type="number" min="1300" max="1600" value="${m?.year||1448}" ${edit?'disabled':''} required></label><label>Jumlah tanggal<select id="mdays"><option value="29" ${m?.days===29?'selected':''}>29 hari</option><option value="30" ${m?.days!==29?'selected':''}>30 hari</option></select></label></div><label class="row"><input type="checkbox" id="mpartial" ${m?partialMonth(m)?'checked':'':''}> Bulan tidak penuh (hari setelah akhir data tidak dihitung)</label><label>Libur bersama (pisahkan tanggal dengan koma)<input id="mhol" value="${esc(m?.holidays.join(',')||(!edit&&month()?.routineDays?.join(','))||'')}" placeholder="Contoh: 3, 7, 10"></label><p class="tiny muted">Ketuk tanggal di Rekap Harian untuk mengatur Masuk atau Libur per lokal. Aturan khusus lokal lebih diutamakan daripada libur bersama.</p><p class="tiny muted">Tanggal pertama semua berkas dipetakan ke awal data. Tanggal sebelumnya tidak dihitung.</p><div class="fields"><label>Awal data Hijriyah<input type="number" min="1" max="30" id="startDay" required value="${m?.startDay||1}"></label><label>Hitung rekap mulai tanggal<input type="number" min="1" max="30" id="countFrom" required value="${m?.countFrom||m?.startDay||1}"></label></div><label>Tanggal libur rutin untuk tinjauan izin<input id="mroutine" value="${esc((m?routineClosureDays(m):month()?.routineDays)?.join(',')||'')}" placeholder="Contoh: 3, 6, 10"></label><p></p><div class="row"><button type="submit" class="primary">Simpan</button><button type="button" onclick="closeModal()">Batal</button></div></form>`);if(!edit){const updatePartial=()=>$('mpartial').checked=[2,3,7,10].includes(+$('mmonth').value);$('mmonth').onchange=updatePartial;updatePartial()}$('monthform').onsubmit=e=>{e.preventDefault();let y=+$('myear').value,mo=+$('mmonth').value,d=+$('mdays').value,key=y+'-'+String(mo).padStart(2,'0'),hol=[...new Set($('mhol').value.split(',').map(int).filter(x=>x>=1&&x<=30))];if(hol.some(v=>v>d)){alert('Bulan ini hanya memiliki '+d+' tanggal. Periksa kembali libur bersama.');return}
 const routineText=$('mroutine').value.trim();
  const routine=routineText?routineText.split(',').map(x=>Number(x.trim())):null;
  if(routine?.some(x=>!Number.isInteger(x)||x<1||x>d)){alert('Periksa tanggal libur rutin.');return}
@@ -1483,7 +1489,138 @@ async function readFingerSlot(f,slot,m){
 }
 async function importFiles(slot,files){if(!files.length||!month())return;let m=month();busy=true;renderView();let errors=[],added=0;try{for(let f of files){try{let raw=await f.arrayBuffer(),bytes=new Uint8Array(raw),hash;if(globalThis.crypto?.subtle){hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw))).map(x=>x.toString(16).padStart(2,'0')).join('')}else{let h=2166136261;for(let b of bytes)h=Math.imul(h^b,16777619);hash=f.size+'-'+(h>>>0)}if(m.files[slot].some(x=>x.hash===hash)){errors.push(f.name+': file identik sudah ada');continue}let parsed=await readFingerSlot(f,slot,m);parsed.hash=hash;parsed.name=f.name;let next=m.files.map((fs,i)=>i===slot?[...fs,parsed]:fs);fingerCalendar(next);m.files[slot].push(parsed);added++}catch(e){errors.push(f.name+': '+e.message)}}await persist();}finally{busy=false;renderView();toast(`${added} file masuk Jam ${slot+1}.`+(errors.length?'\n'+errors.join('\n'):''))}}
 function removeFile(s,i){if(confirm('Hapus file dari bulan ini? File asli tidak berubah.')){month().files[s].splice(i,1);persist();renderView()}}
-function importView(m){let rows=calcMonth(m),plan=fxPlan(m,state),known=new Set(plan.master.map(s=>s.pin)),issues=[];for(let slot=0;slot<2;slot++)for(let f of m.files[slot])for(let r of f.rows)if(!known.has(plan.route.get(r.pin)||r.pin))issues.push([esc(r.pin),esc(r.nama),'Jam '+(slot+1),esc(f.name)]);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),first:null,last:null,error:e.message}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route);let coverage=Array.from({length:8},(_,i)=>{let rr=rows.filter(r=>r.lokal===String(i+1)&&!r.exempt);return [String(i+1),esc(LOC[i+1]),rr.length,rr.filter(r=>a.has(r.pin)).length,rr.filter(r=>b.has(r.pin)).length,rr.filter(r=>r.complete).length]});return `${fxBanner(m)}${calendar.error?`<div class="card"><b>${esc(calendar.error)}</b></div>`:calendar.first!==null?`<div class="card"><b>${m.startDay||1} Hijriyah = ${esc(calendarLabel(calendar))} ${calendar.dayOnly?"pada berkas":"Masehi"}</b> · ${esc(calendarLabel(calendar,Math.min(m.days-1,calendar.last-calendar.first)))} akhir rentang</div>`:''}<div class="cols">${fileCard(m,0,calendar)}${fileCard(m,1,calendar)}</div><div class="card"><h3>Kelengkapan lokal</h3>${table(['Lokal','Tempat','Wajib','Jam 1','Jam 2','Lengkap'],coverage)}</div>${issues.length?`<div class="card"><h3>PIN tidak ditemukan di Data Induk (${issues.length})</h3><p class="tiny muted">Periksa PIN pada Data Induk.</p>${table(['PIN','Nama mesin','Kelompok','File'],issues)}</div>`:''}`}
+// Read cached values without keeping a DOM for the entire worksheet.
+function fqSheetRows(xml,shared){
+ const rows=[];
+ for(const item of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+  const ref=/\br="([A-Z]+)(\d+)"/.exec(item[1]);if(!ref)continue;
+  const y=Number(ref[2])-1;let col=0;for(const c of ref[1])col=col*26+c.charCodeAt(0)-64;
+  if(y<0||y>10000||col>128)continue;
+  const type=/\bt="([^"]+)"/.exec(item[1])?.[1],body=item[2]||'';
+  let v=/<v(?:\s[^>]*)?>([^<]*)<\/v>/.exec(body)?.[1]??'';
+  if(type==='s')v=v?shared[+v]??'':'';
+  else if(type==='inlineStr'||type==='str')v=new DOMParser().parseFromString('<root>'+body+'</root>','application/xml').querySelector(type==='str'?'v':'is')?.textContent||'';
+  if(v!=='')(rows[y]??=[])[col-1]=v
+ }
+ return rows
+}
+async function fqReadBook(file){
+ const b=await file.arrayBuffer(),sheets=[];
+ for(const name of ['DATA INDUK','LAPORAN RINCI','REKAP AWAL','DATA INPUT FINGER 1','DATA INPUT FINGER 2']){
+  sheets.push(await xlsxRows(b,name));await new Promise(r=>setTimeout(r,1))
+ }
+ return sheets
+}
+function fqSimulate(m,book,name,opts){
+ const [induk,lap,raw,...slots]=book,trial=clone(m),notes=[],diff=[],issues=[];
+ if(str(raw[1]?.[35]).toUpperCase()!=='GHOIB'||!str(lap[1]?.[13]).toUpperCase().includes('TELAT'))throw Error('Format rekap berbeda. Periksa kolom AJ dan N.');
+ const master=parseMasterRows(induk,m.master).rows;
+ if(opts.master){
+  if(m.master.length||m.files.flat().length||Object.keys(m.adjust).length)throw Error('Data induk Excel hanya untuk bulan kosong. Gunakan menu Data Induk untuk perubahan.');
+  trial.master=master
+ }
+ notes.push(master.length+' nama di Excel · '+trial.master.length+' di bulan tujuan');
+ const named=r=>r&&/^\d+$/.test(str(r[0]))&&str(r[1])&&str(r[1])!=='0'&&!str(r[1]).startsWith('#');
+ const original=new Map(raw.filter(named).map(r=>[pin(r[0]),r]));
+ if(opts.finger){
+  if(opts.calendar){trial.holidays=[];trial.workdays=[];trial.localDays={};notes.push('Jadwal mengikuti kolom libur Excel. Pengecualian tanggal lama dilepas.')}
+  if(m.files.flat().length)throw Error('Finger sudah tersedia. Impor ganda dibatalkan.');
+  if((m.startDay||1)!==1)throw Error('Tanggal Excel sudah Hijriyah. Atur tanggal pertama ke 1 dahulu.');
+  trial.files=slots.map((sheet,j)=>{
+   if(+sheet[1]?.[5]!==1)throw Error('Tanggal finger harus dimulai dari 1.');
+   const rows=[];
+   for(const r of sheet.slice(2)){
+    if(!r||!/^\d+$/.test(str(r[0])))continue;
+    const days=Array.from({length:m.days},(_,i)=>statusCode(r[i+5]));
+    if(!days.some(v=>v==='P'||v==='A'))continue;
+    if(!named(r)){if(days.includes('P'))issues.push('PIN '+r[0]+' · Jam '+(j+1)+' tanpa nama, dilewati');continue}
+    rows.push({pin:pin(r[0]),nama:str(r[1]),kelas:str(r[3]),khos:khosFromKamar(r[2]),days})
+   }
+   if(!rows.length)throw Error('Finger kosong pada jam '+(j+1));
+   notes.push('Jam '+(j+1)+' · '+rows.length+' PIN');
+   return [{name:name+' · Jam '+(j+1),headers:Array.from({length:m.days},(_,i)=>String(i+1)),rows}]
+  })
+ }
+ if(opts.finger){
+  const all=trial.files.flat().flatMap(f=>f.rows),used=Array.from({length:m.days},(_,i)=>all.some(r=>r.days[i]!=null));
+  const first=used.indexOf(true),last=used.lastIndexOf(true);
+  if(first<0)throw Error('Tidak ada tanggal terbaca.');
+  if(first>0||last<m.days-1){
+   trial.startDay=first+1;trial.countFrom=Math.max(trial.countFrom||1,first+1);trial.partial=true;
+   for(const f of trial.files.flat()){
+    f.headers=f.headers.slice(first,last+1);
+    for(const row of f.rows)row.days=row.days.slice(first,last+1)
+   }
+   notes.push('Rentang finger '+(first+1)+'–'+(last+1)+' Hijriyah')
+  }
+ }
+ const db={...state,months:{...state.months,[state.current]:trial}},plan=fxPlan(trial,db);
+ const fields=['pin','nama','kelas','khos'],rows=[fields,...lap.slice(3).filter(r=>named(r)&&str(r[6])&&str(r[6])!=='0'&&(!str(r[11])||str(r[11])==='0')).map(r=>[r[0],r[1],r[4],r[2],r])];
+ const {out,moved}=fxImportRows(trial,plan,rows,k=>fields.indexOf(k),issues);
+ const matches=new Map(),eligible=new Map(plan.master.filter(s=>s.lokal&&!s.status).map(s=>[s.pin,s]));
+ let man=0,perm=0,kept=0;
+ const num=v=>/^\d+$/.test(str(v))&&+v<=30;
+ for(const [p,row] of out){
+  if(!eligible.has(p))continue;
+  const r=row[4],src=pin(r[0]),a=original.get(src),dest=plan.adjust.get(p)||p;
+  matches.set(p,r);
+  const old=trial.adjust[dest]||{},o={...old},pv=[r[15],r[16],r[13],r[14]];
+  if(opts.perm&&pv.some(v=>str(v)!=='')){
+   if(pv.some(v=>str(v)!==''&&!num(v)))issues.push(p+' · izin tidak valid');
+   else if(PERM.some(([k])=>int(old[k])>0))kept++;
+   else{PERM.forEach(([k],i)=>{if(str(pv[i])!=='')o[k]=+pv[i]});perm++}
+  }
+  if(opts.manual&&a&&+a[4]===9&&+eligible.get(p).lokal!==9)issues.push(p+' · lokal berubah, periksa manual');
+  if(opts.manual&&a&&+a[4]===9&&+eligible.get(p).lokal===9){
+   if(old.manual)kept++;
+   else if(fxLabel(a[1])!==fxLabel(r[1])||![35,36,37,38,39].every(i=>num(a[i]))||!+a[39]||+a[39]>m.days||+a[35]+ +a[36]+ +a[37]+ +a[38]!==+a[39]||!num(r[17])||!num(r[18])||+r[17]+ +r[18]+ +a[37]+ +a[38]+int(o.iw)+int(o.inw)!==+a[39]||int(o.it)||int(o.ib)){
+    issues.push(p+' · periksa hari aktif dan izin manual')
+   }else{
+    Object.assign(o,{manual:true,fullManual:true,manual9:true,izin9:true,active:+a[39],hadir:+r[18]+int(o.iw)+int(o.inw),ghoib:+r[17],blorot:+a[37],telat:+a[38]});man++
+   }
+  }
+  if(!fqDeep(old,o))trial.adjust[dest]=o
+ }
+ notes.push(man+' manual Lokal 9 · '+perm+' baris izin · '+kept+' isian lama dipertahankan');
+ const results=calcMonthRaw(trial,db);
+ for(const s of results){
+  const r=matches.get(s.pin);
+  if(!r||s.exempt||!s.lokal)continue;
+  if(!s.complete)diff.push(s.pin+' · '+s.nama+' · belum lengkap');
+  else if(num(r[17])&&s.n.G!==+r[17])diff.push(s.pin+' · '+s.nama+' · ghoib Excel '+r[17]+' / aplikasi '+s.n.G+' · hari aktif '+str(r[12])+' / '+s.n.active)
+ }
+ return {trial,notes,issues,diff,moves:[...moved.values()]}
+}
+async function fqWorkbook(file){
+ if(!file)return;
+ const m=month(),serial=serialFQ;
+ if(!m||busy||directBusy||pendingPins().length||masterPending())return toast('Selesaikan perubahan dahulu.');
+ busy=true;
+ try{
+  modal('<h2>Membaca lima lembar Excel…</h2>');
+  const book=await fqReadBook(file);
+  if(month()!==m||serialFQ!==serial)throw Error('Bulan berubah. Pilih kembali file.');
+  const empty=!m.files.flat().length;
+  modal('<h2>Simulasi · '+esc(monthName(m))+'</h2><p>'+esc(file.name)+'</p><p>Pastikan bulan sesuai. Data yang sudah terisi dipertahankan. PIN tanpa nama dilewati. Hitungan mengikuti jadwal aplikasi, termasuk aturan tanggal 30. Selisih tidak ditimpa otomatis.</p>'+
+   [['master','Data Induk bulan kosong',!m.master.length],['finger','Finger Jam 1 dan 2',empty],['calendar','Gunakan libur Excel saat impor finger dan ganti jadwal tanggal lama',false],['manual','Manual Lokal 9',true],['perm','Izin',true]].map(([id,label,on])=>'<p><label><input type="checkbox" id="xl'+id+'" '+(on?'checked':'')+'>'+label+'</label></p>').join('')+
+   '<button id="simulate240">Periksa</button> <button onclick="closeModal()">Batal</button><div id="audit240"></div>');
+  const options=()=>Object.fromEntries(['master','finger','calendar','manual','perm'].map(k=>[k,$('xl'+k).checked]));
+  $('simulate240').onclick=()=>{
+   try{
+    const opts=options(),v=fqSimulate(m,book,file.name,opts);
+    $('audit240').innerHTML='<p>'+v.notes.map(esc).join('<br>')+'</p>'+[['PIN berubah',v.moves],['Perlu tinjauan',v.issues],['Audit ghoib dan kelengkapan',v.diff]].map(([title,list])=>'<details><summary>'+title+' ('+list.length+')</summary>'+list.map(esc).join('<br>')+'</details>').join('')+
+     (m.lockedFQ||fqDeep(v.trial,m)?'<p>Tidak ada perubahan atau bulan terkunci.</p>':'<button class="primary" id="apply240">Terapkan ke bulan ini</button>');
+    if($('apply240'))$('apply240').onclick=async()=>{
+     if(month()!==m||serialFQ!==serial||!fqDeep(opts,options())||directBusy)return toast('Data berubah. Ulangi simulasi.');
+     if(!confirm('Terapkan hasil ke '+monthName(m)+'? Periksa daftar selisih dahulu.'))return;
+     try{fqCheckpoint()}catch(e){return toast(e.message)}
+     state.months[state.current]=v.trial;closeModal();const ok=await persist();render();toast(ok?'Impor tersimpan di HP':'Gagal menyimpan. Unduh backup.')
+    }
+   }catch(e){$('audit240').textContent=e.message}
+  }
+ }catch(e){closeModal();toast(e.message)}finally{busy=false}
+}
+function importView(m){let rows=calcMonth(m),plan=fxPlan(m,state),known=new Set(plan.master.map(s=>s.pin)),issues=[];for(let slot=0;slot<2;slot++)for(let f of m.files[slot])for(let r of f.rows)if(!known.has(plan.route.get(r.pin)||r.pin))issues.push([esc(r.pin),esc(r.nama),'Jam '+(slot+1),esc(f.name)]);let calendar;try{calendar=fingerCalendar(m.files)}catch(e){calendar={byFile:new Map(),first:null,last:null,error:e.message}}let a=indexFiles(m.files[0],calendar,plan.route),b=indexFiles(m.files[1],calendar,plan.route);let coverage=Array.from({length:8},(_,i)=>{let rr=rows.filter(r=>r.lokal===String(i+1)&&!r.exempt);return [String(i+1),esc(LOC[i+1]),rr.length,rr.filter(r=>a.has(r.pin)).length,rr.filter(r=>b.has(r.pin)).length,rr.filter(r=>r.complete).length]});return `${fxBanner(m)}<details class="card"><summary>Impor dan audit Excel asli</summary><p>File .xlsx dengan lima lembar rekap. Periksa hasil sebelum menerapkan.</p><input type="file" accept=".xlsx" onchange="fqWorkbook(this.files[0]);this.value=''"></details>${calendar.error?`<div class="card"><b>${esc(calendar.error)}</b></div>`:calendar.first!==null?`<div class="card"><b>${m.startDay||1} Hijriyah = ${esc(calendarLabel(calendar))} ${calendar.dayOnly?"pada berkas":"Masehi"}</b> · ${esc(calendarLabel(calendar,Math.min(m.days-1,calendar.last-calendar.first)))} akhir rentang</div>`:''}<div class="cols">${fileCard(m,0,calendar)}${fileCard(m,1,calendar)}</div><div class="card"><h3>Kelengkapan lokal</h3>${table(['Lokal','Tempat','Wajib','Jam 1','Jam 2','Lengkap'],coverage)}</div>${issues.length?`<div class="card"><h3>PIN tidak ditemukan di Data Induk (${issues.length})</h3><p class="tiny muted">Periksa PIN pada Data Induk.</p>${table(['PIN','Nama mesin','Kelompok','File'],issues)}</div>`:''}`}
 function pct(n,d){return d?(100*n/d).toFixed(1)+'%':'—'}
 function rowStatus(r){return !r.lokal?badge('Tanpa lokal'):r.exempt?badge("Ma'dzur"):r.errors.length?badge(r.errors.join('; '),'bad'):r.complete?badge(r.mix?fqMixText(r.mix):r.manual?'Manual':r.partial?'Sesuai rentang':'Lengkap','ok'):badge('Belum lengkap','warn')}
 function dashboard(m){return fqHome(m)}
@@ -1926,10 +2063,12 @@ function fxImportInfo(moved,pins){
  const lines=pins.filter(p=>moved.has(p)).map(p=>moved.get(p));
  return lines.length?'\nPIN lama ke PIN bulan ini ('+lines.length+')\n'+lines.join('\n'):''
 }
-async function importPerm(f){if(!f)return;if(pendingManual().length){toast('Simpan atau batalkan data manual terlebih dahulu.');return}try{let m=month(),rows=await fileRows(f),h=rows[0].map(x=>str(x).toLowerCase()),ix=k=>h.indexOf(k),map=new Map(calcMonth(m).map(r=>[r.pin,r])),good=[],bad=[];if(ix('pin')<0||PERM.some(([k])=>ix(k)<0))throw Error('Gunakan format hasil Export izin CSV');const {out,moved}=fxImportRows(m,fxPlan(m,state),rows,ix,bad);for(const [p,row] of out){let r=map.get(p);if(!r||!r.lokal||r.exempt){bad.push(p+': tidak wajib / tidak ditemukan');continue}let o=Object.fromEntries(PERM.map(([k])=>[k,str(row[ix(k)])===''?0:Number(row[ix(k)])]));if(r.mix&&str(row[ix('lokal')]))o.izin9=+row[ix('lokal')]===9;
+async function importPerm(f){if(!f)return;if(pendingManual().length){toast('Simpan atau batalkan data manual terlebih dahulu.');return}try{let m=month(),rows=await fileRows(f),h=rows[0].map(x=>str(x).toLowerCase()),ix=k=>h.indexOf(k),map=new Map(calcMonth(m).map(r=>[r.pin,r])),good=[],bad=[];if(ix('pin')<0||PERM.some(([k])=>ix(k)<0))throw Error('Gunakan format hasil Export izin CSV');const {out,moved}=fxImportRows(m,fxPlan(m,state),rows,ix,bad);for(const [p,row] of out){let r=map.get(p);if(!r||!r.lokal||r.exempt){bad.push(p+': tidak wajib / tidak ditemukan');continue}let o=Object.fromEntries(PERM.map(([k])=>[k,str(row[ix(k)])===''?currentPerm(m,p)[k]:Number(row[ix(k)])]));if(r.mix&&str(row[ix('lokal')]))o.izin9=+row[ix('lokal')]===9;
  let err=validatePerm(m,r,o);if(err)bad.push(p+': '+err);else good.push([p,o])}if(month()!==m)return;if(good.length&&confirm('Muat '+good.length+' baris izin sebagai perubahan? '+bad.length+' ditolak.'+fxImportInfo(moved,good.map(x=>x[0])))){for(let [p,o] of good)permDrafts.set(draftKey(p),o);renderView()}toast(good.length+' baris valid; '+bad.length+' ditolak'+(bad.length?'\n'+bad.slice(0,5).join('\n'):''))}catch(e){toast(e.message)}}
 function exportManual(){let m=month(),rr=calcMonth(m).filter(r=>r.lokal&&!r.exempt&&(+r.lokal===9||!r.complete||r.manual));csvOut('Manual-'+monthName(m),[['PIN','NAMA','LOKAL','KHOS','manual',...adjFields.map(x=>x[0])],...rr.map(r=>{let a=fxAdj(m,r.pin);return [r.pin,r.nama,a.manual9?9:r.lokal,r.khos,1,...adjFields.map(([k],i)=>a[k]??(i<5?'':0))]})])}
 async function importManual(f){if(!f)return;if(pendingPins().length){toast('Simpan atau batalkan perubahan terlebih dahulu.');return}try{let m=month(),rows=await fileRows(f);if(month()!==m)return;let h=rows[0].map(x=>str(x).toLowerCase()),idx=k=>h.indexOf(k),plan=fxPlan(m,state),changes=Object.create(null),valid=[],err=[];if(idx('pin')<0||idx('manual')<0||adjFields.some(([k])=>idx(k)<0))throw Error('Gunakan format CSV hasil export manual');const {out,moved}=fxImportRows(m,plan,rows,idx,err);for(const [p,r] of out){let o={manual:['1','true','ya'].includes(str(r[idx('manual')]).toLowerCase())};if(o.manual&&adjFields.slice(0,5).some(([k])=>str(r[idx(k)])==='')){err.push(p+': data manual kosong');continue}if(adjFields.some(([k])=>str(r[idx(k)])!==''&&(!/^\d+$/.test(str(r[idx(k)]))||+r[idx(k)]>30))){err.push(p+': angka tidak valid');continue}for(let [k] of adjFields)o[k]=int(r[idx(k)]);if(o.manual&&(o.active>m.days||o.hadir+o.ghoib+o.blorot+o.telat!==o.active)){err.push(p+': jumlah hari tidak sesuai');continue}if(o.manual&&+r[idx('lokal')]===9){o.manual9=true;o.izin9=true}
+ const prior=m.adjust[plan.adjust.get(p)||p]||{};
+ if(PERM.some(([k])=>int(prior[k])>0)){for(const [k] of PERM)o[k]=int(prior[k]);if(prior.izin9!==undefined)o.izin9=prior.izin9}
  valid.push(p);changes[plan.adjust.get(p)||p]=o}if(Object.keys(changes).length&&confirm('Import '+Object.keys(changes).length+' koreksi? '+err.length+' baris ditolak.'+fxImportInfo(moved,valid))){Object.assign(m.adjust,changes);await persist();renderView()}toast('Import: '+Object.keys(changes).length+' baris valid, '+err.length+' ditolak.'+(err.length?'\n'+err.slice(0,8).join('\n'):''))}catch(e){toast(e.message)}}
 const CMP_METRICS=[['hadir','Hadir','#1F4E3D'],['izin','Izin','#C5A35D'],['G','Ghoib','#BC7063']];
 let cmpSelected='TOTAL',cmpMode='rate';
@@ -1956,7 +2095,84 @@ function adminAccessCard(){
  if(role!=='Super Admin')return '';
  return `<div class="card no-print"><h2>Kelola akses</h2><p>Setujui atau cabut akses baca pengurus setelah mereka masuk dengan Google. Pilih Tambah admin hanya untuk akun yang boleh mengedit data.</p><button class="primary" onclick="FQAdmin.addAdmin()">Kelola akses</button></div>`;
 }
-function settingsView(){return `<div class="cols"><div class="card phoneAccount"><div><strong>${esc(role||'Admin')}</strong><small>Fathul Qorib · 2.3.6</small></div><button onclick="FQAdmin.leave()">Keluar</button></div>${typeof FQAdmin.signOut==='function'?'<button class="accountLogout" onclick="FQAdmin.signOut()">Keluar akun</button>':''}${month()?'<div class="card"><h2>'+esc(monthName(month()))+'</h2><button onclick="monthDialog(true)">Pengaturan bulan</button></div>':''}${adminAccessCard()}<div class="card"><h2>Sinkronisasi</h2>${fqProbeCard()}<button class="primary" onclick="syncCloud()">Sinkronkan sekarang</button></div>${archiveTools()}<div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
+function fqMergeHistory(base,left,right){
+ const seen=new Map(),log=[];
+ for(const list of [base||[],left||[],right||[]])for(const e of list){
+  if(seen.has(e.id)){if(!fqDeep(e,seen.get(e.id)))throw Error('Isi riwayat PIN berbeda. Cadangan tersimpan.');continue}
+  seen.set(e.id,e);log.push(e)
+ }
+ if(!fxValid(log))throw Error('Riwayat PIN tidak valid');
+ const targets=new Map();
+ for(const e of fxActive({fixLog:log}))if(e.to){
+  if(targets.has(e.from)&&targets.get(e.from)!==e.to)throw Error('Bentrok tujuan PIN '+e.from+'. Periksa riwayat PIN.');
+  targets.set(e.from,e.to)
+ }
+ for(const to of targets.values())if(targets.has(to))throw Error('Tautan bertingkat pada PIN '+to+'. Tinjau dahulu.');
+ return log
+}
+function fqKeepLog(next,local,remote,base){
+ const log=fqMergeHistory(base?.fixLog,local.fixLog,remote.fixLog);
+ if(log.length)next={...next,fixLog:log};
+ return next
+}
+function fqCheckpoint(){
+ if(!mobileFQ||!hasFQ(state)||typeof FQAdmin.checkpoint!=='function')return;
+ if(!FQAdmin.checkpoint(JSON.stringify(state)))throw Error('Cadangan lokal gagal. Periksa ruang penyimpanan HP.')
+}
+function fqCopies(){
+ const list=JSON.parse(FQAdmin.copyList());
+ modal('<h2>Cadangan di HP</h2><p>Tiga salinan terakhir sebelum sinkronisasi atau penggantian data. Unduh sebelum keluar akun atau menghapus aplikasi.</p>'+list.map(x=>'<p><button onclick="fqDownloadCopy('+Number(x.i)+')">Unduh JSON · '+esc(new Date(x.time).toLocaleString('id-ID'))+'</button></p>').join('')+'<button onclick="closeModal()">Tutup</button>')
+}
+function fqDownloadCopy(i){
+ const data=FQAdmin.readCopy(i);
+ if(!data)return toast('Cadangan tidak tersedia');
+ download('Cadangan-FQ-'+Date.now()+'.json',data)
+}
+let fqGuards=new Map();
+function fqRememberLocks(){
+ fqGuards=new Map(Object.entries(state.months).filter(([,m])=>m.lockedFQ).map(([id,m])=>[id,clone(m)]))
+}
+function fqGuard(){
+ let changed=false;
+ for(const [id,m] of fqGuards)if(!fqDeep(m,state.months[id])){state.months[id]=clone(m);changed=true}
+ if(changed){toast('Bulan dikunci. Perubahan bulan tersebut dibatalkan.');setTimeout(render,0)}
+ return changed
+}
+async function fqToggleLock(){
+ const m=month();if(!m||role!=='Super Admin'||directBusy||pendingPins().length||masterPending())return toast('Selesaikan edit dan sinkronisasi dahulu.');
+ if(!confirm((m.lockedFQ?'Buka kunci ':'Kunci laporan ')+monthName(m)+'?'))return;
+ try{fqCheckpoint()}catch(e){return toast(e.message)}
+ if(m.lockedFQ)delete m.lockedFQ;
+ else m.lockedFQ={at:Date.now(),auto:clone(fxPlan(m,state).auto),fixLog:clone(state.fixLog||[]),settings:clone(state.settings)};
+ fqRememberLocks();await persist();render()
+}
+function fqAudit(m){
+ const rows=calcMonth(m),scan=fxScan(m),incomplete=rows.filter(r=>r.lokal&&!r.exempt&&!r.complete);
+ const manual=incomplete.filter(r=>+r.lokal===9&&!r.manual);
+ return monthName(m)+' · '+scan.items.length+' Fix Data · '+incomplete.length+' belum lengkap · '+manual.length+' manual kosong · '+rows.filter(r=>r.izinReview?.excess).length+' izin berlebih'
+}
+function fqHistory(){
+ modal('<h2>Riwayat santri</h2><input type="search" id="find240" placeholder="PIN lama / nama / kamar / kelas / KHOS"><div id="hits240"></div><button onclick="closeModal()">Tutup</button>');
+ const records=[];
+ for(const m of Object.values(state.months).sort((a,b)=>a.year-b.year||a.month-b.month)){
+  const plan=fxPlan(m,state),aliases=new Map();
+  for(const [p,to] of plan.route)if(p!==to)aliases.set(to,[...(aliases.get(to)||[]),p]);
+  for(const r of calcMonth(m)){
+   const old=aliases.get(r.pin)||[];
+   records.push({id:r.identityPin,search:[r.pin,...old,r.nama,r.kelas,r.kamar,r.khos].map(fxLabel),text:monthName(m)+' · '+fxPerson(r)+(old.length?' · PIN terkait '+old.join(', '):'')+' · '+(r.status||(!r.complete?'Belum lengkap':r.hadir+' hadir, '+r.izin+' izin, '+r.n.G+' ghoib'))})
+  }
+ }
+ $('find240').oninput=e=>{
+  const q=fxLabel(e.target.value),ids=new Set(records.filter(r=>q&&r.search.some(v=>/^\d+$/.test(q)?v===q:v.includes(q))).map(r=>r.id));
+  const rows=records.filter(r=>ids.has(r.id));
+  $('hits240').innerHTML='<p>'+rows.length+' baris · maksimal 80 ditampilkan</p>'+rows.slice(0,80).map(r=>'<p>'+esc(r.text)+'</p>').join('')
+ }
+}
+function fqTools240(){
+ const m=month();
+ return '<section class="card"><h2>Kontrol laporan</h2>'+(m?'<p>'+esc(fqAudit(m))+'</p><button onclick="fqHistory()">Riwayat santri</button> '+(role==='Super Admin'?'<button onclick="fqToggleLock()">'+(m.lockedFQ?'Buka kunci bulan':'Kunci bulan')+'</button>':''):'')+(mobileFQ&&typeof FQAdmin.copyList==='function'?' <button onclick="fqCopies()">Cadangan otomatis</button>':'')+'</section>'
+}
+function settingsView(){return `<div class="cols"><div class="card phoneAccount"><div><strong>${esc(role||'Admin')}</strong><small>Fathul Qorib · 2.4.0</small></div><button onclick="FQAdmin.leave()">Keluar</button></div>${typeof FQAdmin.signOut==='function'?'<button class="accountLogout" onclick="FQAdmin.signOut()">Keluar akun</button>':''}${month()?'<div class="card"><h2>'+esc(monthName(month()))+'</h2><button onclick="monthDialog(true)">Pengaturan bulan</button></div>':''}${fqTools240()}${adminAccessCard()}<div class="card"><h2>Sinkronisasi</h2>${fqProbeCard()}<button class="primary" onclick="syncCloud()">Sinkronkan sekarang</button></div>${archiveTools()}<div class="card"><h2>Ta’ziran</h2><form id="tkform"><div class="row">${[['G','Ghoib'],['B','Blorot'],['T','Telat']].map(([k,l])=>`<label style="flex-direction:row"><input type="checkbox" name="tk" value="${k}" ${state.settings.takzir.includes(k)?'checked':''}>${l}</label>`).join('')}</div><label>Minimal nilai untuk kena Ta’ziran<input id="tkmin" type="number" min="1" step="1" required value="${takzirMin()}"></label><label>Batas maksimal nilai (0 = tanpa batas)<input id="tkcap" type="number" min="0" step="1" required value="${state.settings.cap}"></label><p><button class="primary">Simpan</button></p></form></div>${month()?`<div class="card"><h2>Master bulan aktif</h2><p>Bulan lain tidak berubah.</p><button onclick="syncMaster()">Perbarui master bulan aktif</button></div>`:''}</div>`}
 async function chooseFolder(){try{if(!window.showDirectoryPicker)throw Error('Gunakan Chrome/Edge desktop. Alternatif: Unduh backup JSON.');let selected=await window.showDirectoryPicker({mode:'readwrite'});let existing;try{existing=await selected.getFileHandle('absensi-database.json')}catch(e){if(e.name!=='NotFoundError')throw e}if(existing){let raw=JSON.parse(await (await existing.getFile()).text());if(!validState(raw))throw Error('File database yang sudah ada tidak valid. Pilih folder lain agar data asli tidak tertimpa.');if(JSON.stringify(raw)!==JSON.stringify(state)){if(!confirm('Folder ini sudah berisi database berbeda. Muat database folder tersebut? Tekan Batal untuk mempertahankan database saat ini.'))return;clearEntryDrafts();resetMasterWorkspace();state=raw;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||''}}folder=selected;if(db)try{await dbPut('folder',folder)}catch{}await persist();render();toast('Folder dipilih. Database disimpan sebagai absensi-database.json')}catch(e){if(e.name!=='AbortError')toast(e.message)}}
 function syncMaster(){if(month()&&confirm('Ganti snapshot master pada bulan ini?')){month().master=clone(state.master);persist();renderView()}}
 function validState(s){if(!s||!fxValid(s.fixLog)||s.version!==1||!Array.isArray(s.master)||!s.months||typeof s.months!=='object'||!s.settings||!Array.isArray(s.settings.takzir))return false;return Object.values(s.months).every(m=>m&&[29,30].includes(m.days)&&(m.startDay===undefined||Number.isInteger(m.startDay)&&m.startDay>=1&&m.startDay<=m.days)&&(m.countFrom===undefined||Number.isInteger(m.countFrom)&&m.countFrom>=1&&m.countFrom<=m.days)&&m.month>=1&&m.month<=12&&Array.isArray(m.master)&&Array.isArray(m.files)&&m.files.length===2&&m.files.every(a=>Array.isArray(a)&&a.every(f=>Array.isArray(f.rows)&&Array.isArray(f.headers)&&f.rows.every(r=>Array.isArray(r.days))))&&Array.isArray(m.holidays)&&validSchedule(m)&&m.adjust&&typeof m.adjust==='object')}
@@ -2079,10 +2295,10 @@ function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calen
  const bench=Object.values(m.adjust).some(p=>p?.manual)?fqBench(m,plan,a,b,open30,alignedDay):null;
  return plan.master.map(s=>{let mix=null,baseMix=null,x=a.get(s.pin),y=b.get(s.pin),days=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,s.lokal,open30)),raw={H:0,B:0,T:0,G:0,L:0,X:0,'?':0,'!':0};days.forEach((d,j)=>{if(j+1<(m.countFrom||1))return;raw[d]++});let p=m.adjust[plan.adjust.get(s.pin)||s.pin]||{},manual=Boolean(p.manual),exempt=!!s.status,local=!!s.lokal;let n={H:raw.H,B:raw.B,T:raw.T,G:raw.G,active:raw.H+raw.B+raw.T+raw.G,iw:int(p.iw),inw:int(p.inw),it:int(p.it),ib:int(p.ib)};let errors=[];let sourceReady=raw['?']+raw['!']===0&&!!x&&!!y&&+s.lokal!==9;let complete=sourceReady; if(calendar.error&&!manual&&local&&!exempt&&+s.lokal!==9)errors.push(calendar.error);
  if(manual){n.active=int(p.active);n.H=int(p.hadir);n.G=int(p.ghoib);n.B=int(p.blorot);n.T=int(p.telat);if(n.H+n.G+n.B+n.T!==n.active)errors.push('Total manual tidak sama dengan hari aktif');if(n.active>m.days)errors.push('Hari aktif melebihi panjang bulan');complete=errors.length===0;
-  if(complete&&local&&!exempt&&x&&y&&n.active>0&&(p.manual9||+s.lokal===9)){
+  if(complete&&local&&!exempt&&x&&y&&n.active>0&&!p.fullManual&&(p.manual9||+s.lokal===9)){
    const {loc,limit}=bench(s);
    const seq=Array.from({length:m.days},(_,i)=>alignedDay(x,y,i,m,loc,open30));
-   if(seq.some((v,i)=>i+1>=(m.countFrom||1)&&['H','T','B'].includes(v))){
+   if(!(limit&&n.active>=limit)&&seq.some((v,i)=>i+1>=(m.countFrom||1)&&['H','T','B'].includes(v))){
     mix=fqCombine(n,seq,limit,m.countFrom||1);
     if(mix.error){errors.push(mix.error);complete=false;mix=null}
     else baseMix={h:n.H,g:n.G,t:n.T,b:n.B}
@@ -2094,7 +2310,7 @@ function calcMonthRaw(m,db=state){const plan=fxPlan(m,db);let calendar;try{calen
  if(+s.lokal===9&&!manual){n.H=n.T=n.B=n.G=n.active=0}
  const izinReview=local&&!exempt&&!manualIzin?permissionReview(m,days,n.iw+n.inw,baseMix?baseMix.g:manual?int(p.ghoib):raw.G):null;
  const inactive30=m.days===30&&days[29]==='X'&&local&&+s.lokal!==9&&!open30.has(String(s.lokal));
- let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=state.settings.takzir.reduce((v,k)=>v+(n[k]||0),0);if(state.settings.cap>0)tk=Math.min(tk,state.settings.cap);return {...s,mix,baseMix,manualIzin,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
+ let hadir=n.H+n.B+n.T,izin=n.iw+n.inw,tk=(m.lockedFQ?.settings||state.settings).takzir.reduce((v,k)=>v+(n[k]||0),0);if((m.lockedFQ?.settings||state.settings).cap>0)tk=Math.min(tk,(m.lockedFQ?.settings||state.settings).cap);return {...s,mix,baseMix,manualIzin,identityPin:plan.ids.get(s.pin)||s.pin,days,raw,n,hadir,izin,tk,complete,sourceReady,manual,exempt,errors,izinReview,partial:!manual&&raw.X>(inactive30?1:0),missing:raw['?']+raw['!']}})}
 function takzirMin(){const v=Number(state.settings.tkMin);return Number.isInteger(v)&&v>=1?v:1}
 function aggregate(rows){let a={active:0,hadir:0,H:0,B:0,T:0,G:0,izin:0,iw:0,inw:0,tk:0};for(let r of rows){for(let k of ['active','H','B','T','G','iw','inw'])a[k]+=r.n[k];a.hadir+=r.hadir;a.izin+=r.izin;a.tk+=r.tk}return a}
 function globalRecords(m,group){let rr=calcMonth(m).filter(r=>r.lokal),keys=[...new Set(rr.map(r=>r[group]||'—'))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));function rec(k,all){let w=all.filter(r=>!r.exempt),c=w.filter(r=>r.complete);return {k,total:all.length,wajib:w.length,exempt:all.length-w.length,complete:c.length,pending:w.length-c.length,a:aggregate(c)}}return [...keys.map(k=>rec(k,rr.filter(r=>(r[group]||'—')===k))),rec('TOTAL',rr)]}
@@ -2193,7 +2409,7 @@ function makePublication(all){fqKelasBulan();
 }
 
 async function restore(f){if(!f)return;try{let s=await readFQFile(f);if($('restore'))$('restore').value='';if(s?.format==='fathul-qorib-publication-v1')return openFQViewer(s);if(!validState(s))throw Error('Pilih backup dari Pengaturan atau JSON dari Publikasi. Database tidak diubah.');for(const m of Object.values(s.months)){if(!m.master.every(x=>x&&typeof x.pin==='string'&&typeof x.nama==='string')||m.files.flat().some(f=>f.rows.some(x=>!x||typeof x.pin!=='string'||x.days.length!==f.headers.length)))throw Error('Data bulan atau PIN tidak lengkap. Database tidak diubah.');fingerCalendar(m.files)}
-if(confirm('Ganti seluruh database dengan backup? Perubahan Data Induk, izin dan manual yang belum disimpan akan dibuang.')){clearEntryDrafts();resetMasterWorkspace();holdFQ=true;state=s;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';const saved=await persist();render();toast(saved?'Backup dipulihkan':'Backup terbuka sementara. Penyimpanan gagal, simpan salinannya.')}}catch(e){toast(e.message)}}
+if(confirm('Ganti seluruh database dengan backup? Perubahan Data Induk, izin dan manual yang belum disimpan akan dibuang.')){fqCheckpoint();s=fqKeepLog(s,state,s,null);clearEntryDrafts();resetMasterWorkspace();holdFQ=true;state=s;examViewState={muhad:{},maly:{}};state.master=normalizeMasterKhos(state.master);fqKelasBulan();if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';const saved=await persist();render();toast(saved?'Backup dipulihkan':'Backup terbuka sementara. Penyimpanan gagal, simpan salinannya.')}}catch(e){toast(e.message)}}
 const trays={1:'Berkas finger',2:'Perizinan',3:'Data manual',4:'Laporan global',5:'Rincian per santri',6:'Rekap harian',7:'Data Induk',8:'Perbandingan',9:'Ikhtibar Muhadloroh',10:'Ikhtibar Ma’had Aly',11:'Publikasi laporan'};
 const trayTerms={};
 let trayTab='',trayTimer,saveObserver;
@@ -2312,7 +2528,7 @@ function bindGrid(){let m=month(),all=calcMonth(m),map=new Map(all.map(r=>[r.pin
 function cancelEntries(){if(!pendingPins().length||!confirm('Batalkan perubahan izin dan manual yang belum disimpan untuk bulan ini?'))return;pendingDrafts().forEach(([k])=>permDrafts.delete(k));pendingManual().forEach(([k])=>manualDrafts.delete(k));renderView()}
 let entrySaving=false;
 async function saveEntries(){if(entrySaving||!month()||!pendingPins().length)return;entrySaving=true;try{return await saveEntriesImpl()}finally{entrySaving=false}}
-async function saveEntriesImpl(){let m=month(),map=new Map(calcMonth(m).map(r=>[r.pin,r])),pins=pendingPins(),bad=[],changes=[];for(let p of pins){let r=map.get(p);if(!r||!r.lokal||r.exempt){bad.push(p+': bukan peserta wajib');continue}let key=draftKey(p),a=manualBase(m,r),o=currentPerm(m,p);let err=a.error||validatePerm(m,r,o);if(err){bad.push(r.nama+': '+err);continue}let base={...(fxAdj(m,p))};if(manualDrafts.has(key)){if(!a.manual){for(let [k] of MAN)delete base[k];delete base.hadir;delete base.manual;delete base.manual9;delete base.izin9}else Object.assign(base,a)}Object.assign(base,o);changes.push([p,base,key])}if(bad.length){toast('Belum disimpan. Periksa '+bad.length+' baris:\n'+bad.slice(0,6).join('\n'));return}for(let [p,a,key] of changes){m.adjust[fxAdjKey(m,p)]=a;permDrafts.delete(key);manualDrafts.delete(key)}await persist();renderView();toast(changes.length+' baris perubahan disimpan')}
+async function saveEntriesImpl(){let m=month(),map=new Map(calcMonth(m).map(r=>[r.pin,r])),pins=pendingPins(),bad=[],changes=[];for(let p of pins){let r=map.get(p);if(!r||!r.lokal||r.exempt){bad.push(p+': bukan peserta wajib');continue}let key=draftKey(p),a=manualBase(m,r),o=currentPerm(m,p);let err=a.error||validatePerm(m,r,o);if(err){bad.push(r.nama+': '+err);continue}let base={...(fxAdj(m,p))};if(manualDrafts.has(key)){if(!a.manual){for(let [k] of MAN)delete base[k];delete base.hadir;delete base.manual;delete base.manual9;delete base.fullManual;delete base.izin9}else {if(base.active!==a.active)delete base.fullManual;Object.assign(base,a)}}Object.assign(base,o);changes.push([p,base,key])}if(bad.length){toast('Belum disimpan. Periksa '+bad.length+' baris:\n'+bad.slice(0,6).join('\n'));return}for(let [p,a,key] of changes){m.adjust[fxAdjKey(m,p)]=a;permDrafts.delete(key);manualDrafts.delete(key)}await persist();renderView();toast(changes.length+' baris perubahan disimpan')}
 // Ikhtibar: independent settings, aggregate actual days in the academic period.
 const EXAMS={muhad:'Ikhtibar Muhadloroh',maly:"Ikhtibar Ma'had Aly"};
 let examViewState={muhad:{},maly:{}};
@@ -2482,7 +2698,7 @@ function fqSummary(s){
  if(!s)return '0 santri · 0 bulan';
  const ms=Object.values(s.months);
  const n=ms.reduce((sum,m)=>sum+(m.files||[]).reduce((a,f)=>a+f.length,0),0);
- return s.master.length+' santri · '+ms.length+' bulan · '+n+' file finger'
+ return s.master.length+' santri · '+ms.length+' bulan · '+n+' file finger · '+fxActive(s).filter(e=>e.to).length+' pasangan PIN · '+ms.reduce((n,m)=>n+Object.values(m.adjust).filter(a=>a.manual).length,0)+' manual · '+ms.reduce((n,m)=>n+Object.values(m.adjust).filter(a=>['iw','inw','it','ib'].some(k=>+a[k]>0)).length,0)+' berizin'
 }
 function fqClock(t){return t?new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Belum tercatat'}
 function fqProbeContents(){
@@ -2595,7 +2811,7 @@ function publicationView(){
 }
 const mobileFQ=!!window.FQAdmin;
 let baseFQ=null,dirtyFQ=false,holdFQ=false,serialFQ=0,autoFQ,readyFQ=false,accountFQ='',blockedFQ=false,raceRetryFQ=false;
-const equalFQ=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const equalFQ=fqDeep;
 function hasFQ(s){return !!(s&&(s.master.length||Object.keys(s.months).length))}
 function sameFQ(a,b){return !a||!b?a===b:equalFQ({...a,current:''},{...b,current:''})}
 function editingFQ(){return !!(!$('trayBody').hidden||busy||entrySaving||permDrafts.size||manualDrafts.size||masterPending()||masterEditing||$('dlg').open||document.activeElement?.matches('input,textarea,select,[contenteditable]'))}
@@ -2608,14 +2824,16 @@ function chooseFQ(label,a,b,manual,details=''){
 }
 function mergeFQ(base,local,remote,manual){
  if(sameFQ(local,remote))return local;
- if(!base||!remote) return chooseFQ('Dua database tanpa versi awal bersama. Pilihan berlaku untuk SELURUH database.',local,remote,manual);
+ if(!base||!remote) return fqKeepLog(chooseFQ('Tanpa versi awal bersama. Pilih seluruh database. Riwayat PIN digabung terpisah.',local,remote,manual),local,remote,base);
  const pick=(b,l,r,label)=>equalFQ(l,r)||equalFQ(r,b)?l:equalFQ(l,b)?r:chooseFQ(label,l,r,manual);
- const meta=s=>{const {months,current,...rest}=s;return rest};
+ const meta=s=>{const {months,current,fixLog,...rest}=s;return rest};
  const out={...pick(meta(base),meta(local),meta(remote),'Pilih seluruh Data Induk dan pengaturan'),months:{},current:local.current};
  for(const id of new Set([...Object.keys(base.months),...Object.keys(local.months),...Object.keys(remote.months)])){
   if(['__proto__','prototype','constructor'].includes(id))throw Error('Kode bulan tidak sah');
   const [b,l,r]=[base,local,remote].map(s=>s.months[id]);
   const label=monthName(l||r||b);
+  if(r?.lockedFQ&&!equalFQ(b,r)&&!equalFQ(r,l)){if(l?.lockedFQ&&!equalFQ(b,l))throw Error('Bentrok bulan terkunci. Periksa kedua cadangan.');out.months[id]=r;continue}
+  if(l?.lockedFQ&&!equalFQ(b,l)&&!equalFQ(l,r)){if(!equalFQ(b,r))throw Error('Bulan berubah di pusat. Buka kunci untuk menggabungkan.');out.months[id]=l;continue}
   const structure=m=>{const {adjust,...rest}=m;return rest};
   let result;
   if(!b||!l||!r||!equalFQ(structure(b),structure(l))||!equalFQ(structure(b),structure(r))){
@@ -2634,7 +2852,7 @@ function mergeFQ(base,local,remote,manual){
  }
  if(!out.months[out.current])out.current=remote.current in out.months?remote.current:Object.keys(out.months)[0]||'';
  if(!validState(out))throw Error('Hasil gabungan perlu diperiksa.');
- return out;
+ return fqKeepLog(out,local,remote,base);
 }
 async function cacheFQ(){
  const data={rev:revision,state,base:dirtyFQ?baseFQ:null,dirty:dirtyFQ,hold:holdFQ,role,account:accountFQ};
@@ -2645,17 +2863,18 @@ async function cacheFQ(){
 }
 async function persist(){
  if(!readyFQ)return false;
+ const lockedChange=fqGuard();
  serialFQ++;dirtyFQ=true;fqProbePaint();
  clearTimeout(autoFQ);
  if(!holdFQ)autoFQ=setTimeout(()=>syncCloud(false,false,true),4500);
  const saved=await cacheFQ();
  statusFQ(!saved?'Gagal menyimpan lokal · unduh backup':holdFQ?'Periksa lalu tekan Sinkronkan':'Tersimpan lokal · menunggu sinkronisasi');
- return saved;
+ fqRememberLocks();return saved&&!lockedChange;
 }
 function acceptFQ(s){
  state=clone(s);state.master=normalizeMasterKhos(state.master);fqKelasBulan();
  if(!state.months[state.current])state.current=Object.keys(state.months)[0]||'';
- resetMasterWorkspace();examViewState={muhad:{},maly:{}};render();
+ fqRememberLocks();resetMasterWorkspace();examViewState={muhad:{},maly:{}};render();
 }
 async function loadFQ(){
  const r=mobileFQ?await (await fetch('/central',{cache:'no-store',credentials:'omit'})).json():await deskRequest('load','');
@@ -2669,7 +2888,7 @@ async function syncCloud(publish=false,all=false,automatic=false){
  if(editingFQ()){if(!automatic)toast('Simpan formulir atau tutup dialog dahulu.');return}
  if(!mobileFQ&&!deskToken){if(!automatic)deskLogin();return}
  if(!navigator.onLine){statusFQ('Offline · periksa koneksi');return}
- if(publish&&!confirm('Sinkronkan dan terbitkan laporan kepada pengurus?'))return;
+ if(publish&&!confirm((all?Object.values(state.months):[month()]).filter(Boolean).map(fqAudit).join('\n')+'\nSinkronkan dan terbitkan laporan kepada pengurus?'))return;
  const serial=serialFQ;
  directBusy=true;$('cloudSave').disabled=true;
  try{
@@ -2681,6 +2900,13 @@ async function syncCloud(publish=false,all=false,automatic=false){
    if(serial!==serialFQ||editingFQ())return statusFQ('Pusat berubah · selesaikan edit dahulu');
    if(!r.state&&revision)throw Error('Pusat kosong tak terduga · cek database pemilik');
    if(r.state){
+    if(!sameFQ(state,r.state)){
+     fqCheckpoint();
+     if(!dirtyFQ&&state.fixLog?.length){
+      const serverIds=new Set((r.state.fixLog||[]).map(e=>e.id));
+      if(state.fixLog.some(e=>!serverIds.has(e.id))){dirtyFQ=true;holdFQ=true;await cacheFQ();if(automatic)return statusFQ('Riwayat PIN lokal berbeda · tekan Sinkronkan')}
+     }
+    }
     let next=dirtyFQ?mergeFQ(baseFQ,state,r.state,!automatic):r.state;
     if(!next)throw Error('Periksa data sebelum melanjutkan');
     if(state.current&&next.months[state.current])next={...next,current:state.current};
@@ -2699,7 +2925,7 @@ async function syncCloud(publish=false,all=false,automatic=false){
    if(!revision||holdFQ){
     if(automatic||!confirm('Kirim database kerja ini ke pusat? '+state.master.length+' santri, '+Object.keys(state.months).length+' bulan.'))return statusFQ('Periksa lalu tekan Sinkronkan');
    }
-   const snapshot=JSON.stringify(state);
+   fqCheckpoint();const snapshot=JSON.stringify(state);
    statusFQ('Mengirim perubahan…');
    const result=await callApi('save',snapshot);
    raceRetryFQ=false;revision=result.rev;baseFQ=JSON.parse(snapshot);

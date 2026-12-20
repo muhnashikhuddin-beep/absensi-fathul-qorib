@@ -197,6 +197,27 @@ public class AdminActivity extends Activity {
  }
  public class Bridge {
   @JavascriptInterface public void addAdmin(){runOnUiThread(()->addAdminDialog());}
+  private int backupIndex(){
+   int index=0;
+   for(int i=1;i<3;i++)if(file(draftName+"-copy"+i).getBaseFile().lastModified()<file(draftName+"-copy"+index).getBaseFile().lastModified())index=i;
+   return index;
+  }
+  @JavascriptInterface public synchronized boolean checkpoint(String data){
+   if(closing||token.isEmpty()||data==null||data.length()>14000000)return false;
+   return writePrivate(draftName+"-copy"+backupIndex(),data);
+  }
+  @JavascriptInterface public String copyList(){
+   JSONArray list=new JSONArray();
+   if(!closing&&!token.isEmpty())try{for(int i=0;i<3;i++){
+    long time=file(draftName+"-copy"+i).getBaseFile().lastModified();
+    if(time>0)list.put(new JSONObject().put("i",i).put("time",time));
+   }}catch(Exception ignored){}
+   return list.toString();
+  }
+  @JavascriptInterface public String readCopy(int i){
+   if(!closing&&!token.isEmpty()&&i>=0&&i<3)try{return readPrivate(draftName+"-copy"+i);}catch(Exception ignored){}
+   return "";
+  }
   @JavascriptInterface public String draft(){
    if(closing||token.isEmpty())return "";
    try{return readPrivate(draftName);}catch(FileNotFoundException ex){return "";}catch(Exception ex){return "invalid";}
@@ -316,7 +337,7 @@ public class AdminActivity extends Activity {
    .setNegativeButton("Tidak",null).setPositiveButton("Ya",(d,i)->closeApp()).show();
  }
  void confirmLogout(){
-  new AlertDialog.Builder(this).setTitle("Keluar dari akun?").setMessage("Sesi dan draf lokal akan dihapus. Sinkronkan dahulu.").setNegativeButton("Tidak",null).setPositiveButton("Ya",(d,i)->{loggingOut=true;closing=true;file("session-supabase").delete();file(draftName).delete();closeApp();}).show();
+  new AlertDialog.Builder(this).setTitle("Keluar dari akun?").setMessage("Sesi dan draf lokal akan dihapus. Sinkronkan dahulu.").setNegativeButton("Tidak",null).setPositiveButton("Ya",(d,i)->{loggingOut=true;closing=true;file("session-supabase").delete();file(draftName).delete();for(int slot=0;slot<3;slot++)file(draftName+"-copy"+slot).delete();closeApp();}).show();
  }
  public void onBackPressed(){if(web==null){confirmExit();return;}web.evaluateJavascript("typeof adminBack==='function' && adminBack()",v->{if(!"true".equals(v))confirmExit();});}
  protected void onDestroy(){
