@@ -6,30 +6,132 @@ import android.widget.*;
 import android.view.*;
 import android.content.*;
 import android.net.Uri;
+import org.json.*;
+import android.security.keystore.*;
+import android.util.AtomicFile;
+import java.security.KeyStore;
+import javax.crypto.*;
+import javax.crypto.spec.GCMParameterSpec;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
- static final String HOME="https://script.google.com/macros/s/AKfycbxwvW4sFmD-HmA-g0wzFtHDQ47AcFLLtcRm9j-U5UizWiDix_JH4SYYcmQrE1lJXJGe/exec";
- String endpoint(){return getPreferences(0).getString("exec",HOME);}
- void connect(){
-  EditText field=new EditText(this);
-  field.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-  field.setMaxLines(5);field.setTextSize(14);field.setText(endpoint());field.setSelectAllOnFocus(true);
-  LinearLayout box=new LinearLayout(this);box.setPadding(dp(18),0,dp(18),0);box.addView(field,-1,-2);
-  AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Sambungan data")
-   .setMessage("Gunakan alamat laporan yang Anda percaya. Pilih Bawaan lalu Simpan untuk kembali ke laporan awal.")
-   .setView(box).setNegativeButton("Batal",null).setNeutralButton("Bawaan",null).setPositiveButton("Simpan",null).show();
-  dialog.getButton(-3).setOnClickListener(v->{field.setText(HOME);field.setSelection(0);});
-  dialog.getButton(-1).setOnClickListener(v->{
-   String url=field.getText().toString().trim().replaceFirst("/$","");
-   if(!url.matches("https://script[.]google[.]com/(?:a/[-a-zA-Z0-9.]+/)?macros/s/[-A-Za-z0-9_]+/exec")){
-    field.setError("Gunakan https://script.google.com/macros/s/…/exec");return;
-   }
-   getPreferences(0).edit().putString("exec",url).apply();
-   dialog.dismiss();recreate();
-  });
+ private volatile String viewerToken="";
+ private AtomicFile file(String name){return new AtomicFile(new File(getNoBackupFilesDir(),name));}
+ private Cipher cipher(String name,byte[] iv)throws Exception{
+  KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);
+  String alias="fq-viewer-v1";
+  if(!ks.containsAlias(alias)){
+   KeyGenerator gen=KeyGenerator.getInstance("AES","AndroidKeyStore");
+   gen.init(new KeyGenParameterSpec.Builder(alias,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT)
+    .setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).build());
+   gen.generateKey();
+  }
+  Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
+  if(iv==null)c.init(Cipher.ENCRYPT_MODE,ks.getKey(alias,null));
+  else c.init(Cipher.DECRYPT_MODE,ks.getKey(alias,null),new GCMParameterSpec(128,iv));
+  c.updateAAD(name.getBytes(StandardCharsets.UTF_8));return c;
+ }
+ private synchronized boolean writePrivate(String name,String data){
+  AtomicFile f=file(name);FileOutputStream out=null;
+  try{
+   Cipher c=cipher(name,null);
+   byte[] encrypted=c.doFinal(data.getBytes(StandardCharsets.UTF_8));
+   if(c.getIV().length!=12)return false;
+   out=f.startWrite();out.write(c.getIV());out.write(encrypted);f.finishWrite(out);return true;
+  }catch(Exception ex){if(out!=null)f.failWrite(out);return false;}
+ }
+ private synchronized String readPrivate(String name)throws Exception{
+  byte[] bytes=file(name).readFully();
+  Cipher c=cipher(name,java.util.Arrays.copyOf(bytes,12));
+  return new String(c.doFinal(bytes,12,bytes.length-12),StandardCharsets.UTF_8);
+ }
+ static final String REDIRECT="id.alanwar.fathulqorib.absensi://login/callback";
+ static final String SESSION="viewer-session", PENDING="viewer-pending";
+ private volatile long expires;
+ private boolean busy;
+ private static String b64(byte[] data){return android.util.Base64.encodeToString(data,android.util.Base64.NO_WRAP|android.util.Base64.URL_SAFE|android.util.Base64.NO_PADDING);}
+ void beginGoogle(){
+  try{
+   byte[] seed=new byte[48];new java.security.SecureRandom().nextBytes(seed);
+   String verifier=b64(seed);
+   String challenge=b64(java.security.MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII)));
+   if(!writePrivate(PENDING,new JSONObject().put("v",verifier).put("time",System.currentTimeMillis()).toString()))throw new IOException();
+   Uri url=Uri.parse(FqSupabase.ROOT+"/auth/v1/authorize").buildUpon().appendQueryParameter("provider","google")
+    .appendQueryParameter("redirect_to",REDIRECT).appendQueryParameter("code_challenge",challenge)
+    .appendQueryParameter("code_challenge_method","s256").build();
+   startActivity(new Intent(Intent.ACTION_VIEW,url));
+  }catch(Exception e){Toast.makeText(this,"Gagal memulai login Google.",Toast.LENGTH_LONG).show();}
+ }
+ private synchronized String activeToken()throws Exception{
+  if(!viewerToken.isEmpty()&&System.currentTimeMillis()<expires)return viewerToken;
+  JSONObject auth=FqSupabase.send("/auth/v1/token?grant_type=refresh_token",new JSONObject().put("refresh_token",readPrivate(SESSION)),"");
+  return remember(auth);
+ }
+ private synchronized String remember(JSONObject auth)throws Exception{
+  if(!auth.has("access_token")){
+   if(auth.optInt("status")==400||auth.optBoolean("expired"))file(SESSION).delete();
+   viewerToken="";throw new IOException("Masuk kembali dengan Google.");
+  }
+  if(!writePrivate(SESSION,auth.getString("refresh_token")))throw new IOException();
+  expires=System.currentTimeMillis()+Math.max(0,auth.optInt("expires_in",3600)-90)*1000L;
+  viewerToken=auth.getString("access_token");return viewerToken;
+ }
+ private boolean handleGoogle(Intent i){
+  Uri uri=i.getData();
+  if(uri==null||!REDIRECT.equals(uri.buildUpon().clearQuery().fragment(null).build().toString()))return false;
+  setIntent(new Intent());if(busy)return true;
+  try{
+   JSONObject p=new JSONObject(readPrivate(PENDING));file(PENDING).delete();
+   long age=System.currentTimeMillis()-p.getLong("time");String code=uri.getQueryParameter("code");
+   if(age<0||age>600000||code==null||code.length()>1024)throw new IOException();
+   verify(new JSONObject().put("auth_code",code).put("code_verifier",p.getString("v")));
+  }catch(Exception e){if(web==null)loginPanel("Login dibatalkan atau kedaluwarsa. Silakan ulangi.");}
+  return true;
+ }
+ protected void onNewIntent(Intent i){super.onNewIntent(i);if(web==null)handleGoogle(i);}
+ void verify(JSONObject exchange){
+  if(busy)return;busy=true;
+  TextView wait=new TextView(this);wait.setGravity(Gravity.CENTER);wait.setText("Memeriksa akses pengurus…");setContentView(wait);
+  new Thread(()->{
+   String message=null;
+   try{
+    String access=exchange==null?activeToken():remember(FqSupabase.send("/auth/v1/token?grant_type=pkce",exchange,""));
+    JSONObject r=FqSupabase.rpc(access,"viewerCheck","",new JSONObject());
+    if(!r.optBoolean("ok")){
+     message=r.optInt("status")==400?"Akses belum disetujui. Hubungi Super Admin, lalu ketuk Periksa lagi.":"Sesi tidak valid atau layanan sedang terganggu.";
+     if(r.optBoolean("expired")){file(SESSION).delete();viewerToken="";}
+    }
+   }catch(Exception ex){message="Sesi belum dapat diperiksa. Periksa koneksi atau masuk lagi.";}
+   String error=message;
+   runOnUiThread(()->{busy=false;if(isFinishing()||isDestroyed())return;
+    if(error!=null)loginPanel(error);else openViewer();});
+  }).start();
+ }
+ void showViewer(){
+  if(file(SESSION).getBaseFile().exists())verify(null);else loginPanel("Gunakan akun Google yang telah disetujui Super Admin.");
+ }
+ void loginPanel(String msg){
+  LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.CENTER_VERTICAL);
+  box.setPadding(dp(24),dp(24),dp(24),dp(24));
+  TextView title=new TextView(this);title.setText("Laporan Absensi Fathul Qorib");title.setTextSize(23);title.setTextColor(0xff07554f);box.addView(title);
+  TextView info=new TextView(this);info.setText(msg);info.setPadding(0,dp(16),0,dp(16));box.addView(info);
+  if(file(SESSION).getBaseFile().exists()){
+   Button retry=new Button(this);retry.setText("Periksa lagi");retry.setOnClickListener(v->verify(null));box.addView(retry);
+   Button out=new Button(this);out.setText("Keluar dari akun");out.setOnClickListener(v->connect());box.addView(out);
+  }
+  Button go=new Button(this),admin=new Button(this);go.setText("Masuk dengan Google");admin.setText("Masuk sebagai Admin");
+  go.setOnClickListener(v->beginGoogle());admin.setOnClickListener(v->startActivityForResult(new Intent(this,AdminActivity.class),71));
+  box.addView(go);box.addView(admin);setContentView(box);
+ }
+ synchronized void connect(){
+  file(SESSION).delete();file(PENDING).delete();expires=0;
+  String prev=viewerToken;viewerToken="";releaseViewer();
+  if(!prev.isEmpty())new Thread(()->{try{FqSupabase.send("/auth/v1/logout?scope=local",new JSONObject(),prev);}catch(Exception ignored){}}).start();
+  showViewer();
  }
  ComponentName alias(int n){return new ComponentName(this,getPackageName()+".Icon"+n);}
  void icons(){
-  String[] labels={"Hadir · Hijau","Kitab · Biru","Kalender · Marun"};
+  String[] labels={"FQ · Hijau","Kitab · Biru","Kalender · Marun"};
   int[] images={R.drawable.hadir,R.drawable.kitab,R.drawable.kalender};
   android.content.pm.PackageManager pm=getPackageManager();
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);
@@ -57,10 +159,13 @@ public class MainActivity extends Activity {
   runOnUiThread(()->{
    if(isFinishing()||isDestroyed())return;
    new AlertDialog.Builder(this).setTitle("Pengaturan")
-    .setItems(new String[]{"Sambungan data","Ikon aplikasi","Salin ringkasan"},(dialog,index)->{
+    .setItems(new String[]{"Keluar dari akun pengurus","Ikon aplikasi","Salin ringkasan","Masuk sebagai Admin"},(dialog,index)->{
       if(index==0)connect();
       else if(index==1)icons();
-      else web.evaluateJavascript("copyDesignSummary()",null);
+      else if(index==2)web.evaluateJavascript("copyDesignSummary()",null);else {
+       startActivityForResult(new Intent(this,AdminActivity.class),71);
+       releaseViewer();
+      }
     }).setNegativeButton("Tutup",null).show();
   });
  }
@@ -83,38 +188,61 @@ public class MainActivity extends Activity {
  WebResourceResponse data(Uri request)throws Exception{
   String method=request.getQueryParameter("method"),args=request.getQueryParameter("args");
   if(method==null||!method.matches("getBootstrap|getProfile|getReport")||args==null||args.length()>1600)return fail("Permintaan tidak valid.");
-  java.net.URL url=new java.net.URL(endpoint()+"?fq=2&method="+method+"&args="+Uri.encode(args));
-  for(int hop=0;hop<4;hop++){
-   if(!"https".equals(url.getProtocol())||!("script.google.com".equals(url.getHost())||"script.googleusercontent.com".equals(url.getHost())))return fail("Akses laporan dibatasi. Periksa sambungan data.");
-   java.net.HttpURLConnection conn=(java.net.HttpURLConnection)url.openConnection();
-   try{
-    conn.setInstanceFollowRedirects(false);conn.setConnectTimeout(12000);conn.setReadTimeout(42000);conn.setUseCaches(false);
-    int status=conn.getResponseCode();
-    if(status>=300&&status<400){url=new java.net.URL(url,conn.getHeaderField("Location"));continue;}
-    if(status!=200)return fail("Server tidak dapat diakses ("+status+").");
-    String mime=conn.getContentType();
-    if(mime==null||!mime.startsWith("application/json"))return fail("Sambungan masih menampilkan halaman web. Minta admin mengaktifkan API laporan versi 1.2.");
-    java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
-    try(java.io.InputStream in=conn.getInputStream()){
-     byte[] block=new byte[16384];int n;
-     while((n=in.read(block))!=-1){
-      if(bytes.size()+n>24000000)return fail("Laporan terlalu besar.");
-      bytes.write(block,0,n);
+  JSONArray a=new JSONArray(args);
+  boolean boot=method.equals("getBootstrap"),profile=method.equals("getProfile");
+  JSONObject p=new JSONObject();
+  if(!boot)p.put(profile?"sid":"key",a.getString(0));
+  JSONObject r=FqSupabase.rpc(activeToken(),boot?"index":profile?"profile":"report",boot?"":a.optString(1,""),p);
+  if(!r.optBoolean("ok"))return fail("Laporan belum dapat dimuat. Periksa hak akses atau masuk kembali.");
+  if(boot){
+   if(r.isNull("revision"))r.put("revision","empty");
+   JSONArray reports=r.getJSONArray("reports");
+   for(int i=0;i<reports.length();i++){
+    JSONObject c=reports.getJSONObject(i).optJSONObject("compare");if(c==null)continue;
+    for(String g:new String[]{"lokal","kelas","khos"}){
+     JSONArray arr=c.optJSONArray(g);if(arr==null)continue;
+     for(int j=0;j<arr.length();j++){
+      JSONObject item=arr.getJSONObject(j),values=item.optJSONObject("a");
+      if(values!=null)for(String k:new String[]{"active","hadir","izin","G"})item.put(k,values.opt(k));
      }
     }
-    return response("application/json",new java.io.ByteArrayInputStream(bytes.toByteArray()));
-   }finally{conn.disconnect();}
-  }
-  return fail("Periksa alamat laporan.");
+   }
+   r=new JSONObject().put("ok",true).put("data",r.put("admin",false).put("gzip",false).put("reads",1).put("packets",new JSONArray()));
+  }else if(!profile)r.put("data",r.getJSONObject("data").toString());
+  return response("application/json",new java.io.ByteArrayInputStream(r.toString().getBytes("UTF-8")));
  }
  public void onCreate(Bundle state){
   super.onCreate(state);getWindow().setStatusBarColor(0xff07554f);
+  if(handleGoogle(getIntent()))return;
+  if(state==null&&!file(SESSION).getBaseFile().exists()&&AdminActivity.remembered(this)){
+   startActivityForResult(new Intent(this,AdminActivity.class),71);return;
+  }
+  showViewer();
+ }
+ void releaseViewer(){
+  WebView old=web;web=null;
+  if(old!=null){
+   if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);
+   old.destroy();
+  }
+ }
+ protected void onActivityResult(int req,int result,Intent data){
+  super.onActivityResult(req,result,data);
+  if(req==71&&result==RESULT_OK){finishAndRemoveTask();return;}
+  if(req==71&&web==null&&!isFinishing())showViewer();
+ }
+ void openViewer(){
+  releaseViewer();
   web=new WebView(this);setContentView(web);
   WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);
   settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);
   settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
   web.addJavascriptInterface(this,"AndroidFQ");
   web.setWebViewClient(new WebViewClient(){
+   public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
+    if(v==web){releaseViewer();Button retry=new Button(MainActivity.this);retry.setText("Buka kembali laporan");retry.setOnClickListener(x->showViewer());setContentView(retry);}
+    return true;
+   }
    public boolean shouldOverrideUrlLoading(WebView v,String s){return true;}
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
    public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
@@ -128,10 +256,15 @@ public class MainActivity extends Activity {
   });
   web.loadUrl(ORIGIN+"/index.html");
  }
+ protected void onResume(){
+  super.onResume();
+  if(web!=null&&!busy){releaseViewer();showViewer();}
+ }
  public void onBackPressed(){
+  if(web==null){finish();return;}
   web.evaluateJavascript("typeof fqHandleBack==='function' && fqHandleBack()",result->{
    if(!"true".equals(result))finish();
   });
  }
- public void onDestroy(){web.removeJavascriptInterface("AndroidFQ");web.destroy();super.onDestroy();}
+ public void onDestroy(){releaseViewer();super.onDestroy();}
 }

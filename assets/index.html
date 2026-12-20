@@ -358,7 +358,62 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .day-card .day-grid button.day-outside{background:#f2f3f1;color:#747b77;border-style:dashed}
 .day-card .day-grid button.day-outside.selected{border-color:var(--green)}
 .day-card .outside{border-left:3px solid var(--green);padding-left:10px}
-</style></head><body><div id="appbar"><header><div class="title-wrap"><div class="brand-copy"><div class="eyebrow">Laporan absensi</div><h1>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div></div><div class="header-actions"><button id="copy-summary" style="display:none" aria-label="Salin ringkasan" title="Salin ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button><button id="preferences" title="Pengaturan" aria-label="Pengaturan" style="font-size:22px">⋮</button><button id="refresh" aria-label="Segarkan laporan" title="Segarkan laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg></button><span class="role" id="role">Memuat laporan…</span></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthpanel"><label class="period"><span id="period-icon"></span><select id="monthpick" aria-label="Pilih bulan"></select><select id="examkey" aria-label="Periode Ikhtibar" hidden></select><span id="period-caret"></span></label><button type="button" id="published" title="Informasi waktu muat"></button></section><div id="mobile-subnav" hidden></div><section class="fq-search-area" id="fq-search-area" hidden><div class="fq-search"><span id="search-icon"></span><input id="fq-search" type="search" placeholder="Cari nama atau kelas" aria-label="Cari nama atau kelas"><button id="fq-clear" aria-label="Hapus pencarian" hidden>×</button></div><button id="show-filters" aria-controls="filter-slot">Filter</button></section></div><main><div id="msg" role="status"></div><div id="view" aria-busy="true"></div></main><div id="mobile-bottom" class="mobile-bottom" aria-label="Menu utama"><div class="mobile-nav-items"><button data-mobile="home"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Beranda</button><button data-mobile="report"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Laporan</button><button data-mobile="exam"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></span>Ikhtibar</button><button data-mobile="profile"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-3c0-6 16-6 16 0v3"/></svg></span>Per Santri</button></div></div><dialog id="fq-sheet" aria-label="Rincian santri"><div class="fq-sheet-top"><strong>Rincian santri</strong><div class="fq-handle" aria-hidden="true"></div><button type="button" id="fq-sheet-close" aria-label="Tutup rincian">×</button></div><div class="fq-sheet-body" id="fq-sheet-body"></div></dialog><div id="fq-toast" role="status" aria-live="polite"></div><div id="busy" role="status" aria-live="polite" aria-atomic="true"><div class="fq-loading-card"><span class="fq-spinner" aria-hidden="true"></span><span id="busytext">Memuat laporan…</span></div></div><script>
+</style><style>#appbar header h1{display:flex;align-items:center;gap:7px;white-space:nowrap}#appbar .fqMonogram{flex:none;display:block}@media(max-width:460px){#appbar header h1{font-size:clamp(18px,6.35vw,28px);gap:6px}#appbar .fqMonogram{width:28px;height:28px}}</style><style>@media screen{
+.accountLogout{color:#922d35;justify-self:start;align-self:center}
+body table{border-collapse:separate!important;border-spacing:0;--pinWidth:clamp(96px,33vw,166px)}
+body table thead{position:sticky;top:0;z-index:6}
+body table thead tr th{position:static!important;white-space:normal!important;line-height:1.3;overflow-wrap:break-word;background-color:#e7f0eb!important}
+body table thead th button{white-space:normal!important;line-height:1.3;max-width:8em}
+body table thead th button.fq-exam-sort-button{max-width:6.3em;padding:3px 0;gap:3px}
+body table:not(.master-table)>thead>tr:first-child>th:first-child:not([colspan]),
+body table:not(.master-table)>tbody>tr>:first-child:not([colspan]),
+body table.master-table tr>:nth-child(4){
+ position:sticky!important;left:0!important;z-index:3!important;
+ width:var(--pinWidth)!important;min-width:var(--pinWidth)!important;max-width:var(--pinWidth)!important;
+ white-space:normal!important;overflow-wrap:anywhere;text-align:left;box-shadow:1px 0 #ceded6,4px 0 5px -4px #19443266;
+}
+body table:not(.master-table) tbody tr>:first-child:not([colspan]),body table.master-table tbody tr>:nth-child(4){background-color:white!important}
+body table:not(.master-table) tbody tr:nth-child(even)>:first-child:not([colspan]),body table.master-table tbody tr:nth-child(even)>:nth-child(4){background-color:#f6faf8!important}
+body table tbody tr.dirty>:first-child:not([colspan]),body table.master-table tbody tr.dirty>:nth-child(4){background-color:#fff9e9!important}
+body table tbody tr>:first-child :is(.person,strong,small,b,.ex-person),body table.master-table .master-name :is(input,button){white-space:normal!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere}
+body table.master-table .master-name input{width:100%!important}
+body .scroll{scroll-padding-inline-start:clamp(100px,34vw,172px)}
+@media(max-width:600px){
+ body table thead tr th{padding:8px 5px}
+ body table.exam-table tr>*{padding-inline:6px!important}
+ body table.exam-table tr>th:not(:first-child){min-width:54px}
+}
+}
+@media screen and (max-width:600px){
+ body table.exam-table{--pinWidth:clamp(92px,28vw,142px)}
+ body table.exam-table tr>th:nth-child(2){min-width:72px}
+ body table.exam-table tr>:nth-child(n+5){padding-inline:3px!important;min-width:clamp(48px,calc((72vw - 112px) / 3),64px)!important}
+ body table.exam-table tr>th:nth-child(8){min-width:60px!important}
+ body table.exam-table tr>th:nth-child(2) button{max-width:5em}
+}
+</style><style>
+.fqBreakdown{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;color:#4d6059;font:500 12px/1.45 sans-serif;margin-top:7px}
+.fqBreakdown>span{white-space:nowrap}
+body .fqReview{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;white-space:normal;background:#eef5f1;color:#18553f;border:1px solid #d6e6dc;border-radius:10px;font-size:13px;font-weight:650;padding:10px 12px;min-height:44px;margin-top:10px;line-height:1.4}
+.fqReview:after{content:"›";font-size:19px}
+body .fqReview.active{margin:8px 0 12px}
+.fqReview.active:after{content:"×"}
+body .fqCause{display:block;color:#8b461a;white-space:normal;line-height:1.4}
+</style><style>
+body .fqStack{display:flex;position:relative;height:11px;margin-top:9px;border-radius:7px;background:#edf1ee}
+.fqStack>span{flex-shrink:0;height:100%}
+.fqStack>span:first-of-type{border-radius:7px 0 0 7px}
+.fqStack>span:last-of-type{border-radius:0 7px 7px 0}
+.fqStack>span:only-of-type{border-radius:7px}
+.fqStack>i{position:absolute;top:-3px;height:17px;border-left:2px dashed #17332c;box-shadow:-1px 0 #fff}
+body .fqBreakdown{font-size:clamp(11px,3.15vw,13px);color:#344d43;gap:3px}
+body .fqBreakdown>span{display:flex;align-items:center;gap:4px}
+.fqBreakdown i{display:inline-block;width:8px;height:8px;border-radius:50%}
+</style><style>#mobile-bottom #mobile-subnav{background:white;padding:0 10px;height:45px;border-bottom:1px solid #e2ebe6}
+#mobile-bottom #mobile-subnav[hidden]{display:none}
+@media screen{body.hasRoutes main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
+@media screen and (max-height:500px){#mobile-bottom #mobile-subnav{height:36px}#mobile-bottom .mobile-nav-items button{min-height:40px;padding:4px}#mobile-bottom .mobile-nav-items button span{display:none}#appbar{position:static!important}}
+</style><style>.cmpStrip{height:6px;display:flex;border-radius:4px;overflow:hidden;background:#e5ebe7;margin:0 0 9px}.cmpStrip>span{display:block;flex:0 1 auto}.cmpStrip,body .fqStack,.fqStrip,.att-track{gap:1px;background:#fff}.fqStack>span{flex-shrink:1}</style></head><body><div id="appbar"><header><div class="title-wrap"><div class="brand-copy"><div class="eyebrow">Laporan absensi</div><h1><svg class="fqMonogram" aria-hidden="true" viewBox="0 0 400 400" width="32" height="32"><path fill="#00612A" d="M100,0H300C359,0 400,41 400,100V300C400,359 359,400 300,400H100C41,400 0,359 0,300V100C0,41 41,0 100,0Z"/><path fill="#FFFFFF" d="M46,115H165V153H89V186H152V222H89V292H46Z"/><path fill="#FFFFFF" d="M258,112C311,112 353,151 353,202C353,219 348,234 340,247L312,219C314,214 315,208 315,202C315,172 291,150 260,150C229,150 205,173 205,203C205,231 225,254 254,257L282,285L277,294C273,295 266,295 260,295C207,295 165,255 165,204C165,152 206,112 258,112Z"/><path fill="#F4B821" d="M247,233H278Q284,233 288,238L310,261L356,213Q363,205 370,212L378,221Q384,227 378,234L319,299Q310,309 301,300L244,240Q238,233 247,233Z"/></svg>Fathul Qorib</h1><small>Kemaarifan PP. Al Anwar 1<br>Karangmangu · Sarang · Rembang</small></div></div><div class="header-actions"><button id="copy-summary" style="display:none" aria-label="Salin ringkasan" title="Salin ringkasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button><button id="preferences" title="Pengaturan" aria-label="Pengaturan" style="font-size:22px">⋮</button><button id="refresh" aria-label="Segarkan laporan" title="Segarkan laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg></button><span class="role" id="role">Memuat laporan…</span></div></header><button id="fq-mobile-menu" class="fq-mobile-nav" type="button" aria-controls="nav" aria-expanded="false"><span>Dashboard</span><span aria-hidden="true">☰ Menu</span></button><nav id="nav"></nav><section id="monthpanel"><label class="period"><span id="period-icon"></span><select id="monthpick" aria-label="Pilih bulan"></select><select id="examkey" aria-label="Periode Ikhtibar" hidden></select><span id="period-caret"></span></label><button type="button" id="published" title="Informasi waktu muat"></button></section><div id="mobile-subnav" hidden></div><section class="fq-search-area" id="fq-search-area" hidden><div class="fq-search"><span id="search-icon"></span><input id="fq-search" type="search" placeholder="Cari nama atau kelas" aria-label="Cari nama atau kelas"><button id="fq-clear" aria-label="Hapus pencarian" hidden>×</button></div><button id="show-filters" aria-controls="filter-slot">Filter</button></section></div><main><div id="msg" role="status"></div><div id="view" aria-busy="true"></div></main><div id="mobile-bottom" class="mobile-bottom" aria-label="Menu utama"><div class="mobile-nav-items"><button data-mobile="home"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span>Beranda</button><button data-mobile="report"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Laporan</button><button data-mobile="exam"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></span>Ikhtibar</button><button data-mobile="profile"><span aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-3c0-6 16-6 16 0v3"/></svg></span>Per Santri</button></div></div><dialog id="fq-sheet" aria-label="Rincian santri"><div class="fq-sheet-top"><strong>Rincian santri</strong><div class="fq-handle" aria-hidden="true"></div><button type="button" id="fq-sheet-close" aria-label="Tutup rincian">×</button></div><div class="fq-sheet-body" id="fq-sheet-body"></div></dialog><div id="fq-toast" role="status" aria-live="polite"></div><div id="busy" role="status" aria-live="polite" aria-atomic="true"><div class="fq-loading-card"><span class="fq-spinner" aria-hidden="true"></span><span id="busytext">Memuat laporan…</span></div></div><script>
 'use strict';
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOC=['','Mushola Lt.1','Aula NH Baru Lt.3','Aula NH Baru Lt.4','Aula NH Baru Lt.5','Maktabah Lt.3','AS Langitan','Musholla DH Utara','Mushola DH Selatan','Masjid DIS'];
@@ -406,7 +461,12 @@ function fqRecords(headers,rows,opts={}){
  const items=rows.map((r,i)=>({r,total:!!opts.total&&i===rows.length-1}));if(opts.total&&items.length)items.unshift(items.pop());
  return `<div class="fq-mobile-records">${items.length?items.map(({r,total})=>`<details class="fq-record${total?' fq-total':''}"><summary><div class="fq-record-title"><span>${r[0]}</span><span class="fq-chevron" aria-hidden="true">⌄</span></div><div class="fq-record-preview">${preview.map(i=>fqField(headers[i],r[i])).join('')}</div></summary><div class="fq-record-grid">${headers.slice(1).map((h,i)=>fqField(h,r[i+1])).join('')}</div></details>`).join(''):'<p class="muted">Tidak ada data.</p>'}</div>`;
 }
-function fqComparisonCards(ms,keys,g){const ordered=[...keys];const i=ordered.indexOf('TOTAL');if(i>=0)ordered.unshift(ordered.splice(i,1)[0]);return `<div class="fq-mobile-records">${ordered.map(k=>`<details class="fq-record${k==='TOTAL'?' fq-total':''}" ${k==='TOTAL'?'open':''}><summary><div class="fq-record-title"><span>${esc(cmpName(k,g))}</span><span class="fq-chevron" aria-hidden="true">⌄</span></div></summary>${ms.map(m=>`<div class="fq-cmp-month"><strong>${esc(m.label)}</strong><div class="fq-record-preview">${CMP_METRICS.map(([metric,l])=>{const v=m.groups.get(k),rate=cmpRate(v,metric);return fqField(l,cmpFmt(rate)+(rate===null?'':`<small>${cmpCount(v[metric])}</small>`))}).join('')}</div></div>`).join('')}</details>`).join('')}</div>`}
+function cmpStrip(v){
+ if(!v||!(v.active>0))return '';
+ const bars=CMP_METRICS.map(([key,,color])=>v[key]>0?`<span style="width:${cmpRate(v,key)}%;background:${color}"></span>`:'').join('');
+ return `<div class="cmpStrip" aria-hidden="true">${bars}</div>`
+}
+function fqComparisonCards(ms,keys,g){const ordered=[...keys];const i=ordered.indexOf('TOTAL');if(i>=0)ordered.unshift(ordered.splice(i,1)[0]);return `<div class="fq-mobile-records">${ordered.map(k=>`<details class="fq-record${k==='TOTAL'?' fq-total':''}" ${k==='TOTAL'?'open':''}><summary><div class="fq-record-title"><span>${esc(cmpName(k,g))}</span><span class="fq-chevron" aria-hidden="true">⌄</span></div></summary>${ms.map(m=>`<div class="fq-cmp-month"><strong>${esc(m.label)}</strong>${cmpStrip(m.groups.get(k))}<div class="fq-record-preview">${CMP_METRICS.map(([metric,l])=>{const v=m.groups.get(k),rate=cmpRate(v,metric);return fqField(l,cmpFmt(rate)+(rate===null?'':`<small>${cmpCount(v[metric])}</small>`))}).join('')}</div></div>`).join('')}</details>`).join('')}</div>`}
 function fqMenuUpdate(name,hide=false){const b=document.getElementById('fq-mobile-menu');if(!b)return;b.hidden=hide;b.querySelector('span').textContent=name;document.getElementById('appbar').classList.remove('fq-menu-open');b.setAttribute('aria-expanded','false')}
 function fqMenuInit(){const b=document.getElementById('fq-mobile-menu');b.onclick=()=>{const open=document.getElementById('appbar').classList.toggle('fq-menu-open');b.setAttribute('aria-expanded',String(open))};}
 function desktopTable(headers,rows,opts={}){return `<div class="fq-desktop-records scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr class="${opts.total&&i===rows.length-1?'total':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">Tidak ada data</td></tr>`}</tbody></table></div>`}
@@ -525,7 +585,7 @@ function detailTable(rows,r){
    tk==='unknown'?'—':num(s.tk),esc(pubTkLabel(tk)),esc(s.status)];
  }));
 }
-const CMP_METRICS=[['hadir','Hadir','#1F4E3D'],['izin','Izin','#8FA399'],['G','Ghoib','#525754']];
+const CMP_METRICS=[['hadir','Hadir','#1F4E3D'],['izin','Izin','#C5A35D'],['G','Ghoib','#BC7063']];
 let cmpSelected='TOTAL',cmpMode='rate';
 function cmpNorm(k){return String(k??'').trim().replace(/\s+/g,' ').toUpperCase()||'—'}
 function cmpData(ms,read){return ms.map(m=>{const groups=new Map();for(const row of read(m)||[]){const k=cmpNorm(row.k),a=row.a||row,v=groups.get(k)||{active:0,hadir:0,izin:0,G:0};for(const key of Object.keys(v))v[key]+=Number(a[key])||0;groups.set(k,v)}return {label:m.label,year:Number(m.year),month:Number(m.month),groups}}).sort((a,b)=>a.year-b.year||a.month-b.month)}
@@ -597,7 +657,7 @@ function profileCards(rows){
  return `<div class="profile-list">${rows.map(x=>`<button type="button" class="person-row" ${validSid(x.sid)?`data-profile="${esc(x.sid)}"`:'disabled'}><span class="fq-avatar">${esc(initials(x.nama))}</span><span class="fq-person-identity"><strong>${esc(x.nama)}</strong><small>${esc([x.kelas,x.khos,x.lokal?'Lokal '+x.lokal:''].filter(Boolean).join(' · '))}</small></span><span class="person-arrow">›</span></button>`).join('')||'<p>Tidak ada santri sesuai pencarian.</p>'}</div>`;
 }
 let order='nama',showFilters=false;
-const colorMark=['#1F4E3D','#8FA399','#525754'];
+const colorMark=CMP_METRICS.map(m=>m[2]);
 function shortPct(value,total){return total>0&&Number.isFinite(value)?decimals.format(value*100/total)+'%':'—'}
 const opt=(k,l,s)=>`<option value="${esc(k)}" ${s===k?'selected':''}>${esc(l)}</option>`;
 function sortField(n){
@@ -650,7 +710,7 @@ function metrics(values,den,units='hari'){
 }
 function cardData(x,r,exam){
  const good=exam?examBucket(x)==='pass':pubTkStatus(r,x)==='no';
- const label=exam?(fqExamStatuses.find(([key])=>key===fqExamStatus(x))?.[1]||x.status||'Belum dinilai'):({yes:'Kena ta’ziran',no:'Tidak kena',unknown:'Belum dinilai'})[pubTkStatus(r,x)];
+ const label=exam?(fqExamStatuses.find(([key])=>key===fqExamStatus(x))?.[1]||x.status||'Belum dinilai'):x.status==='Belum lengkap'?'Belum lengkap':({yes:'Kena ta’ziran',no:'Tidak kena',unknown:'Belum dinilai'})[pubTkStatus(r,x)];
  return {good,label,values:exam?[x.h,x.i,x.g]:[x.hadir,x.izin,x.G],meta:[x.kelas?'Kelas '+x.kelas:'',x.lokal?'Lokal '+x.lokal:'',x.khos,exam&&x.maly?'M. Aly '+x.maly:''].filter(Boolean).join(' · ')};
 }
 function compactCards(rows,r,exam=false){
@@ -725,8 +785,8 @@ function dayReason(x){
 }
 
 function details(r){
- const rr=sorted(r.rows).filter(x=>!tkFilter||pubTkStatus(r,x)===tkFilter);
- return filterFields(r.rows,r)+`<div class="ex-tabs rosterTabs"><button data-roster="month" class="${dayView?'':'active'}">Bulanan</button><button data-roster="day" class="${dayView?'active':''}">Harian</button></div>`+(dayView?dailyRoster(r,rr):sortField(rr.length)+studentList(rr,part=>compactCards(part,r),part=>detailTable(part,r)));
+ const rr=sorted(r.rows).filter(x=>(!tkFilter||pubTkStatus(r,x)===tkFilter)&&(!reviewKind||(reviewKind==='corrected'?x.status==='Manual'&&+x.lokal!==9:x.status==='Belum lengkap')));
+ return (reviewKind?`<button class="fqReview active" data-review="">${reviewKind==='corrected'?'Koreksi manual di lokal finger':'Belum lengkap'} · Tampilkan semua</button>`:'')+filterFields(r.rows,r)+`<div class="ex-tabs rosterTabs"><button data-roster="month" class="${dayView?'':'active'}">Bulanan</button><button data-roster="day" class="${dayView?'active':''}">Harian</button></div>`+(dayView?dailyRoster(r,rr):sortField(rr.length)+studentList(rr,part=>compactCards(part,r),part=>detailTable(part,r)));
 }
 function examView(r){
  const o=examSetting(),rr=fqExamOrdered(filtered(r.rows,false).filter(x=>!o.status||o.status===fqExamStatus(x)||o.status==='group-'+examBucket(x)),o.key,o.dir);
@@ -751,12 +811,29 @@ function trendGraph(r){
  const label=records.map(m=>m.label+' '+decimals.format(m.value)+'%').join(', ');
  return `<svg width="116" height="48" viewBox="0 0 116 48" aria-label="Tren kehadiran, ${esc(label)}" role="img"><title>${esc(label)}</title><path d="M4 44H112" fill="none" stroke="#dedfd9"/><polyline points="${points.map(p=>p.join(',')).join(' ')}" stroke="#1F4E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${i===points.length-1?'#1F4E3D':'white'}" stroke="#1F4E3D" stroke-width="2"/>`).join('')}</svg>`;
 }
+
+function fqBreakdown(a,avg){
+ const items=CMP_METRICS.map(([key,label,color])=>[label,a[key],color]);
+ const valid=a.active>0;
+ const pct=n=>valid&&Number.isFinite(n)?(100*n/a.active).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
+ const bars=valid?items.filter(([,n])=>n>0).map(([,n,c])=>`<span style="width:${100*n/a.active}%;background:${c}"></span>`).join(''):'';
+ const mark=valid&&Number.isFinite(avg)?`<i style="left:${avg}%"></i>`:'';
+ return `<span class="fqStack" aria-hidden="true">${bars}${mark}</span><span class="fqBreakdown">${items.map(([name,n,c])=>`<span><i style="background:${c}"></i>${name} ${pct(n)}</span>`).join('')}</span>`
+}
+
+let reviewKind='';
+function fqReadButtons(r){
+ const pending=r.rows.filter(x=>x.status==='Belum lengkap').length;
+ const manual=r.rows.filter(x=>x.status==='Manual'&&+x.lokal!==9).length;
+ return (pending?'<button class="fqReview" data-review="incomplete">'+pending+' santri belum lengkap</button>':'')+
+ (manual?'<button class="fqReview" data-review="corrected">Lihat Data Manual ('+manual+')</button>':'')
+}
 let fqAxis='lokal';function dashboard(r){
  const groups=r.groups?.[fqAxis]||[],a=groups.find(x=>x.k==='TOTAL')||groups[groups.length-1];
  if(!a?.a)return '<div class="card fq-empty">Belum ada rekap kelompok.</div>';
  const v=[a.a.hadir,a.a.izin,a.a.G],average=dailyAverage(a,'hadir');
  const days=a.complete>0&&a.a.active>0?a.a.active/a.complete:null;
- const coverage=[num(a.total)+' santri',days===null?'':(Number.isInteger(days)?num(days):'rata-rata '+dailyNumber(days))+' hari aktif',a.pending?num(a.pending)+' belum lengkap':'',a.exempt?num(a.exempt)+' ma’dzur':''].filter(Boolean);
+ const coverage=[num(a.total)+' santri',days===null?'':(Number.isInteger(days)?num(days):'rata-rata '+dailyNumber(days))+' hari aktif',a.exempt?num(a.exempt)+' ma’dzur':''].filter(Boolean);
  const data=groups.filter(x=>x!==a),rate=x=>x.a.active?Math.min(100,100*x.a.hadir/x.a.active):0;
  const title=x=>esc(fqAxis==='lokal'?(LOC[+x.k]||'Lokal '+x.k):(/^\d+$/.test(x.k)?'Kelas '+x.k:x.k));
  return `<section class="overview"><div class="attendance">
@@ -764,10 +841,10 @@ let fqAxis='lokal';function dashboard(r){
  <p>${coverage.join(' · ')}</p>
  <div class="att-track">${v.map((n,i)=>n>0?`<i style="flex:${Number(n)};background:${colorMark[i]}"></i>`:'').join('')}</div>
  <div class="legend">${['Hadir','Izin','Ghoib'].map((s,i)=>`<span><small><i style="background:${colorMark[i]}"></i>${s}</small><b>${shortPct(v[i],a.a.active)}</b></span>`).join('')}</div>
- <div class="avg"><span>Rata-rata hadir per hari</span><b>${average==null?'—':dailyNumber(average)+' santri'}</b></div></section>
+ <div class="avg"><span>Rata-rata hadir per hari</span><b>${average==null?'—':dailyNumber(average)+' santri'}</b></div>${fqReadButtons(r)}</section>
  <section class="fqRanks"><div class="fqLine"><h2>Perbandingan<br>kehadiran</h2><div class="fqSwitch">${['Lokal','Kelas'].map(t=>`<button data-axis="${t.toLowerCase()}" aria-pressed="${fqAxis===t.toLowerCase()}">${t}</button>`).join('')}</div></div>
  <p>Rata-rata global ${shortPct(a.a.hadir,a.a.active)}</p>
- ${data.slice().sort((x,y)=>rate(y)-rate(x)).map(x=>`<button class="fqRank" data-group-key="${esc(x.k)}"><span class="fqLine"><span>${title(x)}</span><b>${shortPct(x.a.hadir,x.a.active)}</b></span><span class="fqMeter"><i style="width:${rate(x)}%"></i>${a.a.active?'<em style="left:'+rate(a)+'%"></em>':''}</span></button>`).join('')}</section>
+ ${data.slice().sort((x,y)=>rate(y)-rate(x)).map(x=>`<button class="fqRank" data-group-key="${esc(x.k)}"><span class="fqLine"><span>${title(x)}</span><b>${shortPct(x.a.hadir,x.a.active)}</b></span>${fqBreakdown(x.a,a.a.active?rate(a):null)}</button>`).join('')}</section>
  <div class="local-title"><h2>Kehadiran per ${fqAxis}</h2><button id="jump-global">Laporan global ${icon('right',14)}</button></div>
  <section class="locals">${data.map((x,j)=>`<button data-group-key="${esc(x.k)}"><span class="number">${String(j+1).padStart(2,'0')}</span><span class="local-name"><b>${title(x)}</b><small>${num(x.total)} santri</small></span><b>${shortPct(x.a.hadir,x.a.active)}</b>${icon('right',16)}</button>`).join('')}</section>`;
 }
@@ -782,7 +859,8 @@ function renderMobileNav(){
   b.onclick=()=>openMenu(({home:TABS[0],report:mobileReport,exam:mobileExam,profile:TABS[6]})[k]);
  });
  const routes=report?[1,2,3]:isExam()?[4,5]:[];
- sub.hidden=!routes.length;
+ if(sub.parentNode!==bar)bar.prepend(sub);
+ sub.hidden=!routes.length;document.body.classList.toggle('hasRoutes',!!routes.length);
  sub.innerHTML=routes.map(i=>`<button type="button" data-sub="${i}" class="${TABS[i]===tab?'active':''}">${['','Global','Rinci','Perbandingan','Muhadloroh','Ma’had Aly'][i]}</button>`).join('');
  sub.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>openMenu(TABS[Number(b.dataset.sub)]));
 }
@@ -980,7 +1058,14 @@ function bindExamAndDaily(){
  if($('daily-prev'))$('daily-prev').onclick=()=>step(1);if($('daily-next'))$('daily-next').onclick=()=>step(-1);
  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{dailyDay=Number(b.dataset.day);again()});document.querySelectorAll('[data-day-jam]').forEach(b=>b.onclick=()=>{dailyJam=b.dataset.dayJam;again()});
 }
-function bind(){bindExamAndDaily();if($('group'))$('group').onchange=e=>{group=e.target.value;cmpSelected='TOTAL';render()};if($('unit'))$('unit').onchange=e=>{unit=e.target.value;render()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;render()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;render()};if($('tkfilter'))$('tkfilter').onchange=e=>{tkFilter=e.target.value;render()};if($('examkey'))$('examkey').onchange=e=>{examKey[type()]=e.target.value;render({transition:true})};if($('q')){$('q').oninput=e=>{query=e.target.value;const pos=e.target.selectionStart;render().then(()=>{const q=$('q');if(q){q.focus();try{if(pos!==null)q.setSelectionRange(pos,pos)}catch(e){}}})}}document.querySelectorAll('[data-filter]').forEach(x=>x.onchange=()=>{filters[x.dataset.filter]=x.value;render()});}
+function bind(){bindExamAndDaily();
+ document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{
+  if(refreshing||busyPublish)return;
+  dayView=false;rosterFilter='';showFilters=false;
+  if(tab==='Dashboard')openMenu(TABS[2]);
+  reviewKind=b.dataset.review; render({scroll:0})
+ });
+ if($('group'))$('group').onchange=e=>{group=e.target.value;cmpSelected='TOTAL';render()};if($('unit'))$('unit').onchange=e=>{unit=e.target.value;render()};if($('cmpselect'))$('cmpselect').onchange=e=>{cmpSelected=e.target.value;render()};if($('cmpmode'))$('cmpmode').onchange=e=>{cmpMode=e.target.value;render()};if($('tkfilter'))$('tkfilter').onchange=e=>{tkFilter=e.target.value;render()};if($('examkey'))$('examkey').onchange=e=>{examKey[type()]=e.target.value;render({transition:true})};if($('q')){$('q').oninput=e=>{query=e.target.value;const pos=e.target.selectionStart;render().then(()=>{const q=$('q');if(q){q.focus();try{if(pos!==null)q.setSelectionRange(pos,pos)}catch(e){}}})}}document.querySelectorAll('[data-filter]').forEach(x=>x.onchange=()=>{filters[x.dataset.filter]=x.value;render()});}
 function loadBundle(known){
  return rpc('getBootstrap',monthKey,canZip,known,isExam()?examKey[type()]:'');
 }
@@ -1054,7 +1139,7 @@ function flushNavQueue(){
   }catch(e){historyUsable=false}
  }
 }
-function resetMenuFilters(){query='';tkFilter='';filters={lokal:'',kelas:'',khos:''}}
+function resetMenuFilters(){reviewKind='';query='';tkFilter='';filters={lokal:'',kelas:'',khos:''}}
 function setNativeLevel(){try{window.FQNative?.postMessage(String(tab==='Dashboard'?0:profileSid?2:1))}catch(e){}}
 function applyNav(level,next,sid=''){
  const old=tab,wasProfile=!!profileSid;navLevel=level;tab=level?next:'Dashboard';profileSid=level===2?sid:'';
