@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Uji pencocokan PIN
-        run: node tests/pin.cjs && node tests/impor.cjs && node tests/gabung.cjs && node tests/sync.cjs
+        run: node tests/pin.cjs && node tests/impor.cjs && node tests/gabung.cjs && node tests/sync.cjs && node tests/update.cjs
       - name: Cek ketersediaan kunci rilis
         env:
           HAS_KEY: ${{ (secrets.KEYSTORE_B64 != '') && (secrets.KEYSTORE_PASSWORD != '') }}
@@ -37,7 +37,7 @@ jobs:
         run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Absensi-FQ-v2.4.0-${{ github.run_number }}
+          name: Absensi-FQ-v2.4.1-${{ github.run_number }}
           path: out/Absensi-FQ-*.apk
           if-no-files-found: error
 

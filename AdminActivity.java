@@ -115,6 +115,11 @@ public class AdminActivity extends Activity {
   }
   if("logout".equals(op))return FqSupabase.send("/auth/v1/logout?scope=local",new JSONObject(),bearer);
   JSONObject data=("addAdmin".equals(op)||op.endsWith("Viewer"))?new JSONObject().put("email",payload):payload.isEmpty()?new JSONObject():new JSONObject(payload);
+  if(op.matches("allow|revoke|devices|people|patch|save241|previous|versions")){
+   JSONObject q=new JSONObject().put("op",op).put("payload",data);
+   if(op.equals("save241")||op.equals("patch"))q.put("rev",rev).put("request_id",java.util.UUID.randomUUID().toString());
+   return FqSupabase.send("/rest/v1/rpc/fq_manage241",q,bearer);
+  }
   if("pinMap".equals(op)){
    String month=data.getString("p_month");
    if(!month.matches("[0-9]{4}-(0[1-9]|1[0-2])"))throw new IOException();
@@ -132,6 +137,7 @@ public class AdminActivity extends Activity {
    final JSONObject r=result;
    runOnUiThread(()->{
     if(isDestroyed()||isFinishing()||closing)return;
+    if(op.matches("devices|allow|revoke")){deviceResult(r);return;}
     if(op.endsWith("Viewer")){
      notice(r.optBoolean("ok")?(op.equals("approveViewer")?"Pengurus disetujui.":"Akses pengurus dicabut."):"Periksa hak Super Admin, email dan status login Google.");
      return;
@@ -157,9 +163,33 @@ public class AdminActivity extends Activity {
   });
  }
  // Only the native confirmation can submit an address. Never accept it from WebView frames.
+ private void deviceDialog(){
+  new AlertDialog.Builder(this).setTitle("Perangkat pengurus").setItems(new String[]{"Setujui perangkat","Daftar dan cabut akses"},(d,i)->{
+   if(i==1){request("devices","","",0);return;}
+   LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);
+   EditText label=new EditText(this),code=new EditText(this);label.setHint("Nama pengurus dan HP");code.setHint("Tempel kode perangkat");
+   fields.addView(label);fields.addView(code);
+   new AlertDialog.Builder(this).setTitle("Setujui akses baca").setView(fields).setNegativeButton("Batal",null).setPositiveButton("Lanjut",(q,j)->{
+    String n=label.getText().toString().trim(),c=code.getText().toString().trim();
+    if(n.length()<1||n.length()>80||!c.matches("[0-9a-f]{64}")){notice("Periksa nama dan kode 64 karakter.");return;}
+    new AlertDialog.Builder(this).setTitle("Konfirmasi perangkat").setMessage("Sudah memastikan kode ini milik "+n+"? Perangkat dapat membaca semua laporan yang diterbitkan.\n"+c)
+    .setNegativeButton("Batal",null).setPositiveButton("Setujui",(x,k)->request("allow","","{\"label\":"+JSONObject.quote(n)+",\"code\":"+JSONObject.quote(c)+"}",0)).show();
+   }).show();
+  }).show();
+ }
+ private void deviceResult(JSONObject r){
+  if(!r.optBoolean("ok")){notice("Periksa koneksi dan hak Super Admin.");return;}
+  JSONArray list=r.optJSONArray("items");
+  if(list==null||list.length()==0){notice("Belum ada perangkat yang disetujui.");return;}
+  String[] names=new String[list.length()];
+  for(int j=0;j<names.length;j++){JSONObject row=list.optJSONObject(j);names[j]=row.optString("label")+" · "+row.optString("code").substring(0,8);}
+  new AlertDialog.Builder(this).setTitle("Akses aktif · pilih untuk mencabut").setItems(names,(d,j)->{
+   new AlertDialog.Builder(this).setMessage("Cabut akses "+names[j]+"?").setNegativeButton("Batal",null).setPositiveButton("Cabut",(x,k)->request("revoke","","{\"code\":"+JSONObject.quote(list.optJSONObject(j).optString("code"))+"}",0)).show();
+  }).setNegativeButton("Tutup",null).show();
+ }
  private void addAdminDialog(){
-  new AlertDialog.Builder(this).setTitle("Kelola akses").setItems(new String[]{"Setujui pengurus","Cabut akses pengurus","Tambah admin"},(d,i)->{
-   if(i==2){grantAdmin();return;}
+  new AlertDialog.Builder(this).setTitle("Kelola akses").setItems(new String[]{"Setujui pengurus","Cabut akses pengurus","Tambah admin","Perangkat tanpa Google"},(d,i)->{
+   if(i==3){deviceDialog();return;}if(i==2){grantAdmin();return;}
    EditText input=new EditText(this);input.setHint("Email Google pengurus");input.setSingleLine();input.setInputType(33);
    String action=i==0?"Setujui":"Cabut akses";
    new AlertDialog.Builder(this).setTitle(action+" pengurus").setMessage("Pengurus harus sudah pernah masuk dengan Google.").setView(input).setNegativeButton("Batal",null).setPositiveButton("Lanjut",(f,n)->{
@@ -231,7 +261,7 @@ public class AdminActivity extends Activity {
    runOnUiThread(()->{if(!closing){closing=true;file("session-supabase").delete();recreate();}});
   }
   @JavascriptInterface public void call(String op,String rev,String data,int id){
-   if(!token.isEmpty()&&!closing&&op.matches("save|publish|check|pinMap")&&data.length()<=14000000)request(op,rev,data,id);
+   if(!token.isEmpty()&&!closing&&op.matches("save|publish|check|pinMap|people|patch|save241|previous|versions")&&data.length()<=14000000)request(op,rev,data,id);
    else runOnUiThread(()->notice("Data terlalu besar atau sesi berakhir."));
   }
   @JavascriptInterface public void leave(){runOnUiThread(()->confirmExit());}

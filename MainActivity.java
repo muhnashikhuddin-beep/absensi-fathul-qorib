@@ -104,11 +104,51 @@ public class MainActivity extends Activity {
    }catch(Exception ex){message="Sesi belum dapat diperiksa. Periksa koneksi atau masuk lagi.";}
    String error=message;
    runOnUiThread(()->{busy=false;if(isFinishing()||isDestroyed())return;
-    if(error!=null)loginPanel(error);else openViewer();});
+    if(error!=null)loginPanel(error);else {pairedMode=false;openViewer();}});
+  }).start();
+ }
+ static final String DEVICE="fq-reader-device";
+ private volatile boolean pairedMode;
+ private JSONObject deviceRead(String op,String rev,JSONObject p)throws Exception{
+  JSONObject req=new JSONObject().put("secret",readPrivate(DEVICE)).put("op",op).put("payload",p);
+  if(!rev.isEmpty()&&!"empty".equals(rev)&&!"null".equals(rev))req.put("rev",rev);
+  return FqSupabase.send("/rest/v1/rpc/fq_reader241",req,"");
+ }
+ private void pairCode(){
+  try{
+   if(!file(DEVICE).getBaseFile().exists()){
+    byte[] bytes=new byte[32];new java.security.SecureRandom().nextBytes(bytes);
+    if(!writePrivate(DEVICE,b64(bytes)))throw new IOException();
+   }
+   byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(readPrivate(DEVICE).getBytes(StandardCharsets.UTF_8));
+   StringBuilder b=new StringBuilder();for(byte v:digest)b.append(String.format(java.util.Locale.ROOT,"%02x",v&255));
+   String code=b.toString();
+   new AlertDialog.Builder(this).setTitle("Akses baca perangkat")
+    .setMessage("Salin kode, lalu kirim beserta nama Anda ke Super Admin. Setelah disetujui, tekan Periksa akses.\n\n"+code)
+    .setPositiveButton("Salin kode",(d,i)->{
+     ((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Kode perangkat FQ",code));
+     loginPanel("Kode disalin. Kirim ke Super Admin dan tunggu persetujuan.");
+    }).setNeutralButton("Periksa akses",(d,i)->checkDevice()).setNegativeButton("Tutup",null).show();
+  }catch(Exception e){loginPanel("Tidak dapat membaca kunci perangkat.");}
+ }
+ private void checkDevice(){
+  if(busy)return;busy=true;
+  TextView wait=new TextView(this);wait.setGravity(Gravity.CENTER);wait.setText("Memeriksa perangkat…");setContentView(wait);
+  new Thread(()->{
+   String error=null;
+   try{
+    JSONObject r=deviceRead("viewerCheck","",new JSONObject());
+    if(!r.optBoolean("ok"))error=r.optBoolean("pending")?"Akses belum disetujui atau sudah dicabut.":"Gagal memeriksa perangkat.";
+   }catch(Exception e){error="Periksa koneksi lalu ulangi.";}
+   String msg=error;
+   runOnUiThread(()->{busy=false;if(isDestroyed()||isFinishing())return;
+    if(msg==null){pairedMode=true;openViewer();}else loginPanel(msg);
+   });
   }).start();
  }
  void showViewer(){
-  if(file(SESSION).getBaseFile().exists())verify(null);else loginPanel("Gunakan akun Google yang telah disetujui Super Admin.");
+  if(file(DEVICE).getBaseFile().exists()&&(pairedMode||!file(SESSION).getBaseFile().exists())){checkDevice();return;}
+  if(file(SESSION).getBaseFile().exists())verify(null);else loginPanel("Pengurus bisa memakai kode perangkat atau akun Google yang disetujui Super Admin.");
  }
  void loginPanel(String msg){
   LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.CENTER_VERTICAL);
@@ -121,7 +161,11 @@ public class MainActivity extends Activity {
   }
   Button go=new Button(this),admin=new Button(this);go.setText("Masuk dengan Google");admin.setText("Masuk sebagai Admin");
   go.setOnClickListener(v->beginGoogle());admin.setOnClickListener(v->startActivityForResult(new Intent(this,AdminActivity.class),71));
-  box.addView(go);box.addView(admin);setContentView(box);
+  Button pair=new Button(this);pair.setText("Pengurus · kode perangkat");pair.setOnClickListener(v->pairCode());box.addView(pair);
+  if(file(DEVICE).getBaseFile().exists()){
+   Button check=new Button(this);check.setText("Periksa akses perangkat");check.setOnClickListener(v->checkDevice());box.addView(check);
+  }
+  box.addView(go);box.addView(admin);ScrollView scroll=new ScrollView(this);scroll.addView(box);setContentView(scroll);
  }
  synchronized void connect(){
   file(SESSION).delete();file(PENDING).delete();expires=0;
@@ -160,7 +204,8 @@ public class MainActivity extends Activity {
    if(isFinishing()||isDestroyed())return;
    new AlertDialog.Builder(this).setTitle("Pengaturan")
     .setItems(new String[]{"Keluar dari akun pengurus","Ikon aplikasi","Salin ringkasan","Masuk sebagai Admin"},(dialog,index)->{
-      if(index==0)connect();
+      if(index==0&&pairedMode)new AlertDialog.Builder(this).setMessage("Hapus kode perangkat dari HP? Untuk masuk lagi perlu persetujuan baru.").setNegativeButton("Batal",null).setPositiveButton("Keluar",(dd,ii)->{pairedMode=false;file(DEVICE).delete();releaseViewer();showViewer();}).show();
+      else if(index==0)connect();
       else if(index==1)icons();
       else if(index==2)web.evaluateJavascript("copyDesignSummary()",null);else {
        startActivityForResult(new Intent(this,AdminActivity.class),71);
@@ -192,7 +237,7 @@ public class MainActivity extends Activity {
   boolean boot=method.equals("getBootstrap"),profile=method.equals("getProfile");
   JSONObject p=new JSONObject();
   if(!boot)p.put(profile?"sid":"key",a.getString(0));
-  JSONObject r=FqSupabase.rpc(activeToken(),boot?"index":profile?"profile":"report",boot?"":a.optString(1,""),p);
+  JSONObject r=pairedMode?deviceRead(boot?"index":profile?"profile":"report",boot?"":a.optString(1,""),p):FqSupabase.rpc(activeToken(),boot?"index":profile?"profile":"report",boot?"":a.optString(1,""),p);
   if(!r.optBoolean("ok"))return fail("Laporan belum dapat dimuat. Periksa hak akses atau masuk kembali.");
   if(boot){
    if(r.isNull("revision"))r.put("revision","empty");
