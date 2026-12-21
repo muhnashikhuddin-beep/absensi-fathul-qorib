@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Uji pencocokan PIN
-        run: node tests/pin.cjs && node tests/impor.cjs && node tests/gabung.cjs && node tests/sync.cjs && node tests/update.cjs
+        run: node tests/pin.cjs && node tests/impor.cjs && node tests/gabung.cjs && node tests/sync.cjs && node tests/update.cjs && node tests/jadwal.cjs
       - name: Cek ketersediaan kunci rilis
         env:
           HAS_KEY: ${{ (secrets.KEYSTORE_B64 != '') && (secrets.KEYSTORE_PASSWORD != '') }}
