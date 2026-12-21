@@ -37,7 +37,7 @@ jobs:
         run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Absensi-FQ-v2.4.1-${{ github.run_number }}
+          name: Absensi-FQ-v2.4.2-${{ github.run_number }}
           path: out/Absensi-FQ-*.apk
           if-no-files-found: error
 
